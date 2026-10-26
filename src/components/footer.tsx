@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import Link from "next/link";
 import { site } from "@/data/site";
 
 async function CurrentYear() {
@@ -33,11 +32,6 @@ export default function Footer() {
             <a href={`mailto:${site.email}`} className={link}>
               {site.email}
             </a>
-          </p>
-          <p className="mb-4">
-            <Link href="/contact" className={link}>
-              Contact page
-            </Link>
           </p>
         </div>
       </div>
