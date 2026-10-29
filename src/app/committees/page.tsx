@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/page-hero";
-import { Card, H2, H3, Section, cardGrid } from "@/components/ui";
+import PageHero from "@/app/_components/page-hero";
+import { Card, H2, H3, Section, cardGrid } from "@/app/_components/ui";
 
 export const metadata: Metadata = { title: "Committees" };
 

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
-import Button from "@/components/button";
-import { competitions } from "@/data/competitions";
-import { site } from "@/data/site";
-import { sponsorCount, tiers, type TierKey } from "@/data/sponsors";
+import Button from "@/app/_components/button";
+import { competitions } from "@/app/_data/competitions";
+import { site } from "@/app/_data/site";
+import { sponsorCount, tiers, type TierKey } from "@/app/_data/sponsors";
 
 const ways = [
   {

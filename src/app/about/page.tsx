@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import MailForm from "@/components/mail-form";
-import PageHero from "@/components/page-hero";
-import { Checklist, H2, H3, LinkCard, Section, cardGrid, textLink, twoColumns } from "@/components/ui";
-import { site } from "@/data/site";
+import MailForm from "@/app/_components/mail-form";
+import PageHero from "@/app/_components/page-hero";
+import { Checklist, H2, H3, LinkCard, Section, cardGrid, textLink, twoColumns } from "@/app/_components/ui";
+import { site } from "@/app/_data/site";
 
 export const metadata: Metadata = { title: "About CSA" };
 

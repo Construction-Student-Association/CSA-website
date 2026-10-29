@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Button from "@/components/button";
-import PageHero from "@/components/page-hero";
-import { Card, H2, Section, textLink, twoColumns } from "@/components/ui";
-import { site } from "@/data/site";
+import Button from "@/app/_components/button";
+import PageHero from "@/app/_components/page-hero";
+import { Card, H2, Section, textLink, twoColumns } from "@/app/_components/ui";
+import { site } from "@/app/_data/site";
 
 export const metadata: Metadata = { title: "Construction Connections" };
 
