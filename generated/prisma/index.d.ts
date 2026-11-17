@@ -38,6 +38,90 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
+/**
+ * Model StudentProfile
+ * 
+ */
+export type StudentProfile = $Result.DefaultSelection<Prisma.$StudentProfilePayload>
+/**
+ * Model EmployerProfile
+ * 
+ */
+export type EmployerProfile = $Result.DefaultSelection<Prisma.$EmployerProfilePayload>
+/**
+ * Model Company
+ * 
+ */
+export type Company = $Result.DefaultSelection<Prisma.$CompanyPayload>
+/**
+ * Model Event
+ * 
+ */
+export type Event = $Result.DefaultSelection<Prisma.$EventPayload>
+/**
+ * Model TimeSlot
+ * 
+ */
+export type TimeSlot = $Result.DefaultSelection<Prisma.$TimeSlotPayload>
+/**
+ * Model StudentRegistration
+ * 
+ */
+export type StudentRegistration = $Result.DefaultSelection<Prisma.$StudentRegistrationPayload>
+/**
+ * Model SponsorshipHold
+ * 
+ */
+export type SponsorshipHold = $Result.DefaultSelection<Prisma.$SponsorshipHoldPayload>
+/**
+ * Model Sponsorship
+ * 
+ */
+export type Sponsorship = $Result.DefaultSelection<Prisma.$SponsorshipPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const Role: {
+  STUDENT: 'STUDENT',
+  EMPLOYER: 'EMPLOYER',
+  ADMIN: 'ADMIN'
+};
+
+export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const SponsorshipTier: {
+  SILVER: 'SILVER',
+  GOLD: 'GOLD',
+  PLATINUM: 'PLATINUM'
+};
+
+export type SponsorshipTier = (typeof SponsorshipTier)[keyof typeof SponsorshipTier]
+
+
+export const HoldStatus: {
+  HOLD: 'HOLD',
+  EXPIRED: 'EXPIRED',
+  CONVERTED: 'CONVERTED'
+};
+
+export type HoldStatus = (typeof HoldStatus)[keyof typeof HoldStatus]
+
+}
+
+export type Role = $Enums.Role
+
+export const Role: typeof $Enums.Role
+
+export type SponsorshipTier = $Enums.SponsorshipTier
+
+export const SponsorshipTier: typeof $Enums.SponsorshipTier
+
+export type HoldStatus = $Enums.HoldStatus
+
+export const HoldStatus: typeof $Enums.HoldStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -206,6 +290,86 @@ export class PrismaClient<
     * ```
     */
   get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.studentProfile`: Exposes CRUD operations for the **StudentProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StudentProfiles
+    * const studentProfiles = await prisma.studentProfile.findMany()
+    * ```
+    */
+  get studentProfile(): Prisma.StudentProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.employerProfile`: Exposes CRUD operations for the **EmployerProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmployerProfiles
+    * const employerProfiles = await prisma.employerProfile.findMany()
+    * ```
+    */
+  get employerProfile(): Prisma.EmployerProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.company`: Exposes CRUD operations for the **Company** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Companies
+    * const companies = await prisma.company.findMany()
+    * ```
+    */
+  get company(): Prisma.CompanyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.event`: Exposes CRUD operations for the **Event** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Events
+    * const events = await prisma.event.findMany()
+    * ```
+    */
+  get event(): Prisma.EventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.timeSlot`: Exposes CRUD operations for the **TimeSlot** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TimeSlots
+    * const timeSlots = await prisma.timeSlot.findMany()
+    * ```
+    */
+  get timeSlot(): Prisma.TimeSlotDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.studentRegistration`: Exposes CRUD operations for the **StudentRegistration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StudentRegistrations
+    * const studentRegistrations = await prisma.studentRegistration.findMany()
+    * ```
+    */
+  get studentRegistration(): Prisma.StudentRegistrationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sponsorshipHold`: Exposes CRUD operations for the **SponsorshipHold** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SponsorshipHolds
+    * const sponsorshipHolds = await prisma.sponsorshipHold.findMany()
+    * ```
+    */
+  get sponsorshipHold(): Prisma.SponsorshipHoldDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sponsorship`: Exposes CRUD operations for the **Sponsorship** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Sponsorships
+    * const sponsorships = await prisma.sponsorship.findMany()
+    * ```
+    */
+  get sponsorship(): Prisma.SponsorshipDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -651,7 +815,15 @@ export namespace Prisma {
     Account: 'Account',
     Session: 'Session',
     User: 'User',
-    VerificationToken: 'VerificationToken'
+    VerificationToken: 'VerificationToken',
+    StudentProfile: 'StudentProfile',
+    EmployerProfile: 'EmployerProfile',
+    Company: 'Company',
+    Event: 'Event',
+    TimeSlot: 'TimeSlot',
+    StudentRegistration: 'StudentRegistration',
+    SponsorshipHold: 'SponsorshipHold',
+    Sponsorship: 'Sponsorship'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -670,7 +842,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "account" | "session" | "user" | "verificationToken"
+      modelProps: "post" | "account" | "session" | "user" | "verificationToken" | "studentProfile" | "employerProfile" | "company" | "event" | "timeSlot" | "studentRegistration" | "sponsorshipHold" | "sponsorship"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1044,6 +1216,598 @@ export namespace Prisma {
           }
         }
       }
+      StudentProfile: {
+        payload: Prisma.$StudentProfilePayload<ExtArgs>
+        fields: Prisma.StudentProfileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StudentProfileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StudentProfileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>
+          }
+          findFirst: {
+            args: Prisma.StudentProfileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StudentProfileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>
+          }
+          findMany: {
+            args: Prisma.StudentProfileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>[]
+          }
+          create: {
+            args: Prisma.StudentProfileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>
+          }
+          createMany: {
+            args: Prisma.StudentProfileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StudentProfileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>[]
+          }
+          delete: {
+            args: Prisma.StudentProfileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>
+          }
+          update: {
+            args: Prisma.StudentProfileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>
+          }
+          deleteMany: {
+            args: Prisma.StudentProfileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StudentProfileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StudentProfileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>[]
+          }
+          upsert: {
+            args: Prisma.StudentProfileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentProfilePayload>
+          }
+          aggregate: {
+            args: Prisma.StudentProfileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStudentProfile>
+          }
+          groupBy: {
+            args: Prisma.StudentProfileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StudentProfileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StudentProfileCountArgs<ExtArgs>
+            result: $Utils.Optional<StudentProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      EmployerProfile: {
+        payload: Prisma.$EmployerProfilePayload<ExtArgs>
+        fields: Prisma.EmployerProfileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmployerProfileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmployerProfileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>
+          }
+          findFirst: {
+            args: Prisma.EmployerProfileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmployerProfileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>
+          }
+          findMany: {
+            args: Prisma.EmployerProfileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>[]
+          }
+          create: {
+            args: Prisma.EmployerProfileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>
+          }
+          createMany: {
+            args: Prisma.EmployerProfileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmployerProfileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>[]
+          }
+          delete: {
+            args: Prisma.EmployerProfileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>
+          }
+          update: {
+            args: Prisma.EmployerProfileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>
+          }
+          deleteMany: {
+            args: Prisma.EmployerProfileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmployerProfileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmployerProfileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>[]
+          }
+          upsert: {
+            args: Prisma.EmployerProfileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployerProfilePayload>
+          }
+          aggregate: {
+            args: Prisma.EmployerProfileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmployerProfile>
+          }
+          groupBy: {
+            args: Prisma.EmployerProfileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmployerProfileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmployerProfileCountArgs<ExtArgs>
+            result: $Utils.Optional<EmployerProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      Company: {
+        payload: Prisma.$CompanyPayload<ExtArgs>
+        fields: Prisma.CompanyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CompanyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CompanyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>
+          }
+          findFirst: {
+            args: Prisma.CompanyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CompanyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>
+          }
+          findMany: {
+            args: Prisma.CompanyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>[]
+          }
+          create: {
+            args: Prisma.CompanyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>
+          }
+          createMany: {
+            args: Prisma.CompanyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CompanyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>[]
+          }
+          delete: {
+            args: Prisma.CompanyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>
+          }
+          update: {
+            args: Prisma.CompanyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>
+          }
+          deleteMany: {
+            args: Prisma.CompanyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CompanyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CompanyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>[]
+          }
+          upsert: {
+            args: Prisma.CompanyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayload>
+          }
+          aggregate: {
+            args: Prisma.CompanyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCompany>
+          }
+          groupBy: {
+            args: Prisma.CompanyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CompanyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CompanyCountArgs<ExtArgs>
+            result: $Utils.Optional<CompanyCountAggregateOutputType> | number
+          }
+        }
+      }
+      Event: {
+        payload: Prisma.$EventPayload<ExtArgs>
+        fields: Prisma.EventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>
+          }
+          findFirst: {
+            args: Prisma.EventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>
+          }
+          findMany: {
+            args: Prisma.EventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>[]
+          }
+          create: {
+            args: Prisma.EventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>
+          }
+          createMany: {
+            args: Prisma.EventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>[]
+          }
+          delete: {
+            args: Prisma.EventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>
+          }
+          update: {
+            args: Prisma.EventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>
+          }
+          deleteMany: {
+            args: Prisma.EventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>[]
+          }
+          upsert: {
+            args: Prisma.EventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventPayload>
+          }
+          aggregate: {
+            args: Prisma.EventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEvent>
+          }
+          groupBy: {
+            args: Prisma.EventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventCountArgs<ExtArgs>
+            result: $Utils.Optional<EventCountAggregateOutputType> | number
+          }
+        }
+      }
+      TimeSlot: {
+        payload: Prisma.$TimeSlotPayload<ExtArgs>
+        fields: Prisma.TimeSlotFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TimeSlotFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TimeSlotFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+          }
+          findFirst: {
+            args: Prisma.TimeSlotFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TimeSlotFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+          }
+          findMany: {
+            args: Prisma.TimeSlotFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>[]
+          }
+          create: {
+            args: Prisma.TimeSlotCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+          }
+          createMany: {
+            args: Prisma.TimeSlotCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TimeSlotCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>[]
+          }
+          delete: {
+            args: Prisma.TimeSlotDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+          }
+          update: {
+            args: Prisma.TimeSlotUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+          }
+          deleteMany: {
+            args: Prisma.TimeSlotDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TimeSlotUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TimeSlotUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>[]
+          }
+          upsert: {
+            args: Prisma.TimeSlotUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+          }
+          aggregate: {
+            args: Prisma.TimeSlotAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTimeSlot>
+          }
+          groupBy: {
+            args: Prisma.TimeSlotGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TimeSlotGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TimeSlotCountArgs<ExtArgs>
+            result: $Utils.Optional<TimeSlotCountAggregateOutputType> | number
+          }
+        }
+      }
+      StudentRegistration: {
+        payload: Prisma.$StudentRegistrationPayload<ExtArgs>
+        fields: Prisma.StudentRegistrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StudentRegistrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StudentRegistrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>
+          }
+          findFirst: {
+            args: Prisma.StudentRegistrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StudentRegistrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>
+          }
+          findMany: {
+            args: Prisma.StudentRegistrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>[]
+          }
+          create: {
+            args: Prisma.StudentRegistrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>
+          }
+          createMany: {
+            args: Prisma.StudentRegistrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StudentRegistrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>[]
+          }
+          delete: {
+            args: Prisma.StudentRegistrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>
+          }
+          update: {
+            args: Prisma.StudentRegistrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.StudentRegistrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StudentRegistrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StudentRegistrationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>[]
+          }
+          upsert: {
+            args: Prisma.StudentRegistrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentRegistrationPayload>
+          }
+          aggregate: {
+            args: Prisma.StudentRegistrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStudentRegistration>
+          }
+          groupBy: {
+            args: Prisma.StudentRegistrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StudentRegistrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StudentRegistrationCountArgs<ExtArgs>
+            result: $Utils.Optional<StudentRegistrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      SponsorshipHold: {
+        payload: Prisma.$SponsorshipHoldPayload<ExtArgs>
+        fields: Prisma.SponsorshipHoldFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SponsorshipHoldFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SponsorshipHoldFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>
+          }
+          findFirst: {
+            args: Prisma.SponsorshipHoldFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SponsorshipHoldFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>
+          }
+          findMany: {
+            args: Prisma.SponsorshipHoldFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>[]
+          }
+          create: {
+            args: Prisma.SponsorshipHoldCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>
+          }
+          createMany: {
+            args: Prisma.SponsorshipHoldCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SponsorshipHoldCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>[]
+          }
+          delete: {
+            args: Prisma.SponsorshipHoldDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>
+          }
+          update: {
+            args: Prisma.SponsorshipHoldUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>
+          }
+          deleteMany: {
+            args: Prisma.SponsorshipHoldDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SponsorshipHoldUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SponsorshipHoldUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>[]
+          }
+          upsert: {
+            args: Prisma.SponsorshipHoldUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipHoldPayload>
+          }
+          aggregate: {
+            args: Prisma.SponsorshipHoldAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSponsorshipHold>
+          }
+          groupBy: {
+            args: Prisma.SponsorshipHoldGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SponsorshipHoldGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SponsorshipHoldCountArgs<ExtArgs>
+            result: $Utils.Optional<SponsorshipHoldCountAggregateOutputType> | number
+          }
+        }
+      }
+      Sponsorship: {
+        payload: Prisma.$SponsorshipPayload<ExtArgs>
+        fields: Prisma.SponsorshipFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SponsorshipFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SponsorshipFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>
+          }
+          findFirst: {
+            args: Prisma.SponsorshipFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SponsorshipFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>
+          }
+          findMany: {
+            args: Prisma.SponsorshipFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>[]
+          }
+          create: {
+            args: Prisma.SponsorshipCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>
+          }
+          createMany: {
+            args: Prisma.SponsorshipCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SponsorshipCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>[]
+          }
+          delete: {
+            args: Prisma.SponsorshipDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>
+          }
+          update: {
+            args: Prisma.SponsorshipUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>
+          }
+          deleteMany: {
+            args: Prisma.SponsorshipDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SponsorshipUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SponsorshipUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>[]
+          }
+          upsert: {
+            args: Prisma.SponsorshipUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SponsorshipPayload>
+          }
+          aggregate: {
+            args: Prisma.SponsorshipAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSponsorship>
+          }
+          groupBy: {
+            args: Prisma.SponsorshipGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SponsorshipGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SponsorshipCountArgs<ExtArgs>
+            result: $Utils.Optional<SponsorshipCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1145,6 +1909,14 @@ export namespace Prisma {
     session?: SessionOmit
     user?: UserOmit
     verificationToken?: VerificationTokenOmit
+    studentProfile?: StudentProfileOmit
+    employerProfile?: EmployerProfileOmit
+    company?: CompanyOmit
+    event?: EventOmit
+    timeSlot?: TimeSlotOmit
+    studentRegistration?: StudentRegistrationOmit
+    sponsorshipHold?: SponsorshipHoldOmit
+    sponsorship?: SponsorshipOmit
   }
 
   /* Types for Logging */
@@ -1266,6 +2038,184 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountPostsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PostWhereInput
+  }
+
+
+  /**
+   * Count Type StudentProfileCountOutputType
+   */
+
+  export type StudentProfileCountOutputType = {
+    registrations: number
+  }
+
+  export type StudentProfileCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    registrations?: boolean | StudentProfileCountOutputTypeCountRegistrationsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * StudentProfileCountOutputType without action
+   */
+  export type StudentProfileCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfileCountOutputType
+     */
+    select?: StudentProfileCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * StudentProfileCountOutputType without action
+   */
+  export type StudentProfileCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentRegistrationWhereInput
+  }
+
+
+  /**
+   * Count Type CompanyCountOutputType
+   */
+
+  export type CompanyCountOutputType = {
+    employers: number
+    preferredBy: number
+    holds: number
+    sponsorships: number
+  }
+
+  export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employers?: boolean | CompanyCountOutputTypeCountEmployersArgs
+    preferredBy?: boolean | CompanyCountOutputTypeCountPreferredByArgs
+    holds?: boolean | CompanyCountOutputTypeCountHoldsArgs
+    sponsorships?: boolean | CompanyCountOutputTypeCountSponsorshipsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyCountOutputType
+     */
+    select?: CompanyCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountEmployersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployerProfileWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountPreferredByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentRegistrationWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountHoldsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SponsorshipHoldWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountSponsorshipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SponsorshipWhereInput
+  }
+
+
+  /**
+   * Count Type EventCountOutputType
+   */
+
+  export type EventCountOutputType = {
+    timeSlots: number
+    registrations: number
+    holds: number
+    sponsorships: number
+  }
+
+  export type EventCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    timeSlots?: boolean | EventCountOutputTypeCountTimeSlotsArgs
+    registrations?: boolean | EventCountOutputTypeCountRegistrationsArgs
+    holds?: boolean | EventCountOutputTypeCountHoldsArgs
+    sponsorships?: boolean | EventCountOutputTypeCountSponsorshipsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventCountOutputType
+     */
+    select?: EventCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountTimeSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TimeSlotWhereInput
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentRegistrationWhereInput
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountHoldsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SponsorshipHoldWhereInput
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountSponsorshipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SponsorshipWhereInput
+  }
+
+
+  /**
+   * Count Type TimeSlotCountOutputType
+   */
+
+  export type TimeSlotCountOutputType = {
+    registrations: number
+  }
+
+  export type TimeSlotCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    registrations?: boolean | TimeSlotCountOutputTypeCountRegistrationsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TimeSlotCountOutputType without action
+   */
+  export type TimeSlotCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlotCountOutputType
+     */
+    select?: TimeSlotCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TimeSlotCountOutputType without action
+   */
+  export type TimeSlotCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentRegistrationWhereInput
   }
 
 
@@ -4626,6 +5576,7 @@ export namespace Prisma {
     email: string | null
     emailVerified: Date | null
     image: string | null
+    role: $Enums.Role | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -4634,6 +5585,7 @@ export namespace Prisma {
     email: string | null
     emailVerified: Date | null
     image: string | null
+    role: $Enums.Role | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -4642,6 +5594,7 @@ export namespace Prisma {
     email: number
     emailVerified: number
     image: number
+    role: number
     _all: number
   }
 
@@ -4652,6 +5605,7 @@ export namespace Prisma {
     email?: true
     emailVerified?: true
     image?: true
+    role?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -4660,6 +5614,7 @@ export namespace Prisma {
     email?: true
     emailVerified?: true
     image?: true
+    role?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -4668,6 +5623,7 @@ export namespace Prisma {
     email?: true
     emailVerified?: true
     image?: true
+    role?: true
     _all?: true
   }
 
@@ -4749,6 +5705,7 @@ export namespace Prisma {
     email: string | null
     emailVerified: Date | null
     image: string | null
+    role: $Enums.Role
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
@@ -4774,8 +5731,11 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    role?: boolean
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
+    student?: boolean | User$studentArgs<ExtArgs>
+    employer?: boolean | User$employerArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -4786,6 +5746,7 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    role?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4794,6 +5755,7 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    role?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -4802,12 +5764,15 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    role?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
+    student?: boolean | User$studentArgs<ExtArgs>
+    employer?: boolean | User$employerArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -4819,6 +5784,8 @@ export namespace Prisma {
     objects: {
       accounts: Prisma.$AccountPayload<ExtArgs>[]
       sessions: Prisma.$SessionPayload<ExtArgs>[]
+      student: Prisma.$StudentProfilePayload<ExtArgs> | null
+      employer: Prisma.$EmployerProfilePayload<ExtArgs> | null
       posts: Prisma.$PostPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -4827,6 +5794,7 @@ export namespace Prisma {
       email: string | null
       emailVerified: Date | null
       image: string | null
+      role: $Enums.Role
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -5223,6 +6191,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    student<T extends User$studentArgs<ExtArgs> = {}>(args?: Subset<T, User$studentArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    employer<T extends User$employerArgs<ExtArgs> = {}>(args?: Subset<T, User$employerArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -5258,6 +6228,7 @@ export namespace Prisma {
     readonly email: FieldRef<"User", 'String'>
     readonly emailVerified: FieldRef<"User", 'DateTime'>
     readonly image: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'Role'>
   }
     
 
@@ -5691,6 +6662,44 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
+  }
+
+  /**
+   * User.student
+   */
+  export type User$studentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    where?: StudentProfileWhereInput
+  }
+
+  /**
+   * User.employer
+   */
+  export type User$employerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    where?: EmployerProfileWhereInput
   }
 
   /**
@@ -6706,6 +7715,9029 @@ export namespace Prisma {
 
 
   /**
+   * Model StudentProfile
+   */
+
+  export type AggregateStudentProfile = {
+    _count: StudentProfileCountAggregateOutputType | null
+    _avg: StudentProfileAvgAggregateOutputType | null
+    _sum: StudentProfileSumAggregateOutputType | null
+    _min: StudentProfileMinAggregateOutputType | null
+    _max: StudentProfileMaxAggregateOutputType | null
+  }
+
+  export type StudentProfileAvgAggregateOutputType = {
+    gradYear: number | null
+  }
+
+  export type StudentProfileSumAggregateOutputType = {
+    gradYear: number | null
+  }
+
+  export type StudentProfileMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    fullName: string | null
+    gradYear: number | null
+    major: string | null
+  }
+
+  export type StudentProfileMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    fullName: string | null
+    gradYear: number | null
+    major: string | null
+  }
+
+  export type StudentProfileCountAggregateOutputType = {
+    id: number
+    userId: number
+    fullName: number
+    gradYear: number
+    major: number
+    _all: number
+  }
+
+
+  export type StudentProfileAvgAggregateInputType = {
+    gradYear?: true
+  }
+
+  export type StudentProfileSumAggregateInputType = {
+    gradYear?: true
+  }
+
+  export type StudentProfileMinAggregateInputType = {
+    id?: true
+    userId?: true
+    fullName?: true
+    gradYear?: true
+    major?: true
+  }
+
+  export type StudentProfileMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    fullName?: true
+    gradYear?: true
+    major?: true
+  }
+
+  export type StudentProfileCountAggregateInputType = {
+    id?: true
+    userId?: true
+    fullName?: true
+    gradYear?: true
+    major?: true
+    _all?: true
+  }
+
+  export type StudentProfileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentProfile to aggregate.
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentProfiles to fetch.
+     */
+    orderBy?: StudentProfileOrderByWithRelationInput | StudentProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StudentProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StudentProfiles
+    **/
+    _count?: true | StudentProfileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StudentProfileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StudentProfileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StudentProfileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StudentProfileMaxAggregateInputType
+  }
+
+  export type GetStudentProfileAggregateType<T extends StudentProfileAggregateArgs> = {
+        [P in keyof T & keyof AggregateStudentProfile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStudentProfile[P]>
+      : GetScalarType<T[P], AggregateStudentProfile[P]>
+  }
+
+
+
+
+  export type StudentProfileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentProfileWhereInput
+    orderBy?: StudentProfileOrderByWithAggregationInput | StudentProfileOrderByWithAggregationInput[]
+    by: StudentProfileScalarFieldEnum[] | StudentProfileScalarFieldEnum
+    having?: StudentProfileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StudentProfileCountAggregateInputType | true
+    _avg?: StudentProfileAvgAggregateInputType
+    _sum?: StudentProfileSumAggregateInputType
+    _min?: StudentProfileMinAggregateInputType
+    _max?: StudentProfileMaxAggregateInputType
+  }
+
+  export type StudentProfileGroupByOutputType = {
+    id: string
+    userId: string
+    fullName: string
+    gradYear: number | null
+    major: string | null
+    _count: StudentProfileCountAggregateOutputType | null
+    _avg: StudentProfileAvgAggregateOutputType | null
+    _sum: StudentProfileSumAggregateOutputType | null
+    _min: StudentProfileMinAggregateOutputType | null
+    _max: StudentProfileMaxAggregateOutputType | null
+  }
+
+  type GetStudentProfileGroupByPayload<T extends StudentProfileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StudentProfileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StudentProfileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StudentProfileGroupByOutputType[P]>
+            : GetScalarType<T[P], StudentProfileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StudentProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    gradYear?: boolean
+    major?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    registrations?: boolean | StudentProfile$registrationsArgs<ExtArgs>
+    _count?: boolean | StudentProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentProfile"]>
+
+  export type StudentProfileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    gradYear?: boolean
+    major?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentProfile"]>
+
+  export type StudentProfileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    gradYear?: boolean
+    major?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentProfile"]>
+
+  export type StudentProfileSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    gradYear?: boolean
+    major?: boolean
+  }
+
+  export type StudentProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "fullName" | "gradYear" | "major", ExtArgs["result"]["studentProfile"]>
+  export type StudentProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    registrations?: boolean | StudentProfile$registrationsArgs<ExtArgs>
+    _count?: boolean | StudentProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type StudentProfileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type StudentProfileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $StudentProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StudentProfile"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      registrations: Prisma.$StudentRegistrationPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      fullName: string
+      gradYear: number | null
+      major: string | null
+    }, ExtArgs["result"]["studentProfile"]>
+    composites: {}
+  }
+
+  type StudentProfileGetPayload<S extends boolean | null | undefined | StudentProfileDefaultArgs> = $Result.GetResult<Prisma.$StudentProfilePayload, S>
+
+  type StudentProfileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StudentProfileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StudentProfileCountAggregateInputType | true
+    }
+
+  export interface StudentProfileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StudentProfile'], meta: { name: 'StudentProfile' } }
+    /**
+     * Find zero or one StudentProfile that matches the filter.
+     * @param {StudentProfileFindUniqueArgs} args - Arguments to find a StudentProfile
+     * @example
+     * // Get one StudentProfile
+     * const studentProfile = await prisma.studentProfile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StudentProfileFindUniqueArgs>(args: SelectSubset<T, StudentProfileFindUniqueArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StudentProfile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StudentProfileFindUniqueOrThrowArgs} args - Arguments to find a StudentProfile
+     * @example
+     * // Get one StudentProfile
+     * const studentProfile = await prisma.studentProfile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StudentProfileFindUniqueOrThrowArgs>(args: SelectSubset<T, StudentProfileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentProfile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileFindFirstArgs} args - Arguments to find a StudentProfile
+     * @example
+     * // Get one StudentProfile
+     * const studentProfile = await prisma.studentProfile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StudentProfileFindFirstArgs>(args?: SelectSubset<T, StudentProfileFindFirstArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentProfile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileFindFirstOrThrowArgs} args - Arguments to find a StudentProfile
+     * @example
+     * // Get one StudentProfile
+     * const studentProfile = await prisma.studentProfile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StudentProfileFindFirstOrThrowArgs>(args?: SelectSubset<T, StudentProfileFindFirstOrThrowArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StudentProfiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StudentProfiles
+     * const studentProfiles = await prisma.studentProfile.findMany()
+     * 
+     * // Get first 10 StudentProfiles
+     * const studentProfiles = await prisma.studentProfile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const studentProfileWithIdOnly = await prisma.studentProfile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StudentProfileFindManyArgs>(args?: SelectSubset<T, StudentProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StudentProfile.
+     * @param {StudentProfileCreateArgs} args - Arguments to create a StudentProfile.
+     * @example
+     * // Create one StudentProfile
+     * const StudentProfile = await prisma.studentProfile.create({
+     *   data: {
+     *     // ... data to create a StudentProfile
+     *   }
+     * })
+     * 
+     */
+    create<T extends StudentProfileCreateArgs>(args: SelectSubset<T, StudentProfileCreateArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StudentProfiles.
+     * @param {StudentProfileCreateManyArgs} args - Arguments to create many StudentProfiles.
+     * @example
+     * // Create many StudentProfiles
+     * const studentProfile = await prisma.studentProfile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StudentProfileCreateManyArgs>(args?: SelectSubset<T, StudentProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StudentProfiles and returns the data saved in the database.
+     * @param {StudentProfileCreateManyAndReturnArgs} args - Arguments to create many StudentProfiles.
+     * @example
+     * // Create many StudentProfiles
+     * const studentProfile = await prisma.studentProfile.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StudentProfiles and only return the `id`
+     * const studentProfileWithIdOnly = await prisma.studentProfile.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StudentProfileCreateManyAndReturnArgs>(args?: SelectSubset<T, StudentProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StudentProfile.
+     * @param {StudentProfileDeleteArgs} args - Arguments to delete one StudentProfile.
+     * @example
+     * // Delete one StudentProfile
+     * const StudentProfile = await prisma.studentProfile.delete({
+     *   where: {
+     *     // ... filter to delete one StudentProfile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StudentProfileDeleteArgs>(args: SelectSubset<T, StudentProfileDeleteArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StudentProfile.
+     * @param {StudentProfileUpdateArgs} args - Arguments to update one StudentProfile.
+     * @example
+     * // Update one StudentProfile
+     * const studentProfile = await prisma.studentProfile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StudentProfileUpdateArgs>(args: SelectSubset<T, StudentProfileUpdateArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StudentProfiles.
+     * @param {StudentProfileDeleteManyArgs} args - Arguments to filter StudentProfiles to delete.
+     * @example
+     * // Delete a few StudentProfiles
+     * const { count } = await prisma.studentProfile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StudentProfileDeleteManyArgs>(args?: SelectSubset<T, StudentProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StudentProfiles
+     * const studentProfile = await prisma.studentProfile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StudentProfileUpdateManyArgs>(args: SelectSubset<T, StudentProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentProfiles and returns the data updated in the database.
+     * @param {StudentProfileUpdateManyAndReturnArgs} args - Arguments to update many StudentProfiles.
+     * @example
+     * // Update many StudentProfiles
+     * const studentProfile = await prisma.studentProfile.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StudentProfiles and only return the `id`
+     * const studentProfileWithIdOnly = await prisma.studentProfile.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StudentProfileUpdateManyAndReturnArgs>(args: SelectSubset<T, StudentProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StudentProfile.
+     * @param {StudentProfileUpsertArgs} args - Arguments to update or create a StudentProfile.
+     * @example
+     * // Update or create a StudentProfile
+     * const studentProfile = await prisma.studentProfile.upsert({
+     *   create: {
+     *     // ... data to create a StudentProfile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StudentProfile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StudentProfileUpsertArgs>(args: SelectSubset<T, StudentProfileUpsertArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StudentProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileCountArgs} args - Arguments to filter StudentProfiles to count.
+     * @example
+     * // Count the number of StudentProfiles
+     * const count = await prisma.studentProfile.count({
+     *   where: {
+     *     // ... the filter for the StudentProfiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends StudentProfileCountArgs>(
+      args?: Subset<T, StudentProfileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StudentProfileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StudentProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StudentProfileAggregateArgs>(args: Subset<T, StudentProfileAggregateArgs>): Prisma.PrismaPromise<GetStudentProfileAggregateType<T>>
+
+    /**
+     * Group by StudentProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentProfileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StudentProfileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StudentProfileGroupByArgs['orderBy'] }
+        : { orderBy?: StudentProfileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StudentProfileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentProfileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StudentProfile model
+   */
+  readonly fields: StudentProfileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StudentProfile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StudentProfileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    registrations<T extends StudentProfile$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, StudentProfile$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StudentProfile model
+   */
+  interface StudentProfileFieldRefs {
+    readonly id: FieldRef<"StudentProfile", 'String'>
+    readonly userId: FieldRef<"StudentProfile", 'String'>
+    readonly fullName: FieldRef<"StudentProfile", 'String'>
+    readonly gradYear: FieldRef<"StudentProfile", 'Int'>
+    readonly major: FieldRef<"StudentProfile", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StudentProfile findUnique
+   */
+  export type StudentProfileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentProfile to fetch.
+     */
+    where: StudentProfileWhereUniqueInput
+  }
+
+  /**
+   * StudentProfile findUniqueOrThrow
+   */
+  export type StudentProfileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentProfile to fetch.
+     */
+    where: StudentProfileWhereUniqueInput
+  }
+
+  /**
+   * StudentProfile findFirst
+   */
+  export type StudentProfileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentProfile to fetch.
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentProfiles to fetch.
+     */
+    orderBy?: StudentProfileOrderByWithRelationInput | StudentProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentProfiles.
+     */
+    cursor?: StudentProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentProfiles.
+     */
+    distinct?: StudentProfileScalarFieldEnum | StudentProfileScalarFieldEnum[]
+  }
+
+  /**
+   * StudentProfile findFirstOrThrow
+   */
+  export type StudentProfileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentProfile to fetch.
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentProfiles to fetch.
+     */
+    orderBy?: StudentProfileOrderByWithRelationInput | StudentProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentProfiles.
+     */
+    cursor?: StudentProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentProfiles.
+     */
+    distinct?: StudentProfileScalarFieldEnum | StudentProfileScalarFieldEnum[]
+  }
+
+  /**
+   * StudentProfile findMany
+   */
+  export type StudentProfileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentProfiles to fetch.
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentProfiles to fetch.
+     */
+    orderBy?: StudentProfileOrderByWithRelationInput | StudentProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StudentProfiles.
+     */
+    cursor?: StudentProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentProfiles.
+     */
+    skip?: number
+    distinct?: StudentProfileScalarFieldEnum | StudentProfileScalarFieldEnum[]
+  }
+
+  /**
+   * StudentProfile create
+   */
+  export type StudentProfileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StudentProfile.
+     */
+    data: XOR<StudentProfileCreateInput, StudentProfileUncheckedCreateInput>
+  }
+
+  /**
+   * StudentProfile createMany
+   */
+  export type StudentProfileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StudentProfiles.
+     */
+    data: StudentProfileCreateManyInput | StudentProfileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StudentProfile createManyAndReturn
+   */
+  export type StudentProfileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * The data used to create many StudentProfiles.
+     */
+    data: StudentProfileCreateManyInput | StudentProfileCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentProfile update
+   */
+  export type StudentProfileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StudentProfile.
+     */
+    data: XOR<StudentProfileUpdateInput, StudentProfileUncheckedUpdateInput>
+    /**
+     * Choose, which StudentProfile to update.
+     */
+    where: StudentProfileWhereUniqueInput
+  }
+
+  /**
+   * StudentProfile updateMany
+   */
+  export type StudentProfileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StudentProfiles.
+     */
+    data: XOR<StudentProfileUpdateManyMutationInput, StudentProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentProfiles to update
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * Limit how many StudentProfiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentProfile updateManyAndReturn
+   */
+  export type StudentProfileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * The data used to update StudentProfiles.
+     */
+    data: XOR<StudentProfileUpdateManyMutationInput, StudentProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentProfiles to update
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * Limit how many StudentProfiles to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentProfile upsert
+   */
+  export type StudentProfileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StudentProfile to update in case it exists.
+     */
+    where: StudentProfileWhereUniqueInput
+    /**
+     * In case the StudentProfile found by the `where` argument doesn't exist, create a new StudentProfile with this data.
+     */
+    create: XOR<StudentProfileCreateInput, StudentProfileUncheckedCreateInput>
+    /**
+     * In case the StudentProfile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StudentProfileUpdateInput, StudentProfileUncheckedUpdateInput>
+  }
+
+  /**
+   * StudentProfile delete
+   */
+  export type StudentProfileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+    /**
+     * Filter which StudentProfile to delete.
+     */
+    where: StudentProfileWhereUniqueInput
+  }
+
+  /**
+   * StudentProfile deleteMany
+   */
+  export type StudentProfileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentProfiles to delete
+     */
+    where?: StudentProfileWhereInput
+    /**
+     * Limit how many StudentProfiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentProfile.registrations
+   */
+  export type StudentProfile$registrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    where?: StudentRegistrationWhereInput
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    cursor?: StudentRegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentProfile without action
+   */
+  export type StudentProfileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentProfile
+     */
+    select?: StudentProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentProfile
+     */
+    omit?: StudentProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentProfileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EmployerProfile
+   */
+
+  export type AggregateEmployerProfile = {
+    _count: EmployerProfileCountAggregateOutputType | null
+    _min: EmployerProfileMinAggregateOutputType | null
+    _max: EmployerProfileMaxAggregateOutputType | null
+  }
+
+  export type EmployerProfileMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    fullName: string | null
+    title: string | null
+    phone: string | null
+    companyId: string | null
+  }
+
+  export type EmployerProfileMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    fullName: string | null
+    title: string | null
+    phone: string | null
+    companyId: string | null
+  }
+
+  export type EmployerProfileCountAggregateOutputType = {
+    id: number
+    userId: number
+    fullName: number
+    title: number
+    phone: number
+    companyId: number
+    _all: number
+  }
+
+
+  export type EmployerProfileMinAggregateInputType = {
+    id?: true
+    userId?: true
+    fullName?: true
+    title?: true
+    phone?: true
+    companyId?: true
+  }
+
+  export type EmployerProfileMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    fullName?: true
+    title?: true
+    phone?: true
+    companyId?: true
+  }
+
+  export type EmployerProfileCountAggregateInputType = {
+    id?: true
+    userId?: true
+    fullName?: true
+    title?: true
+    phone?: true
+    companyId?: true
+    _all?: true
+  }
+
+  export type EmployerProfileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmployerProfile to aggregate.
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployerProfiles to fetch.
+     */
+    orderBy?: EmployerProfileOrderByWithRelationInput | EmployerProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmployerProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployerProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployerProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmployerProfiles
+    **/
+    _count?: true | EmployerProfileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmployerProfileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmployerProfileMaxAggregateInputType
+  }
+
+  export type GetEmployerProfileAggregateType<T extends EmployerProfileAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmployerProfile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmployerProfile[P]>
+      : GetScalarType<T[P], AggregateEmployerProfile[P]>
+  }
+
+
+
+
+  export type EmployerProfileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployerProfileWhereInput
+    orderBy?: EmployerProfileOrderByWithAggregationInput | EmployerProfileOrderByWithAggregationInput[]
+    by: EmployerProfileScalarFieldEnum[] | EmployerProfileScalarFieldEnum
+    having?: EmployerProfileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmployerProfileCountAggregateInputType | true
+    _min?: EmployerProfileMinAggregateInputType
+    _max?: EmployerProfileMaxAggregateInputType
+  }
+
+  export type EmployerProfileGroupByOutputType = {
+    id: string
+    userId: string
+    fullName: string
+    title: string | null
+    phone: string | null
+    companyId: string
+    _count: EmployerProfileCountAggregateOutputType | null
+    _min: EmployerProfileMinAggregateOutputType | null
+    _max: EmployerProfileMaxAggregateOutputType | null
+  }
+
+  type GetEmployerProfileGroupByPayload<T extends EmployerProfileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmployerProfileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmployerProfileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmployerProfileGroupByOutputType[P]>
+            : GetScalarType<T[P], EmployerProfileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmployerProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    title?: boolean
+    phone?: boolean
+    companyId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employerProfile"]>
+
+  export type EmployerProfileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    title?: boolean
+    phone?: boolean
+    companyId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employerProfile"]>
+
+  export type EmployerProfileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    title?: boolean
+    phone?: boolean
+    companyId?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employerProfile"]>
+
+  export type EmployerProfileSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    fullName?: boolean
+    title?: boolean
+    phone?: boolean
+    companyId?: boolean
+  }
+
+  export type EmployerProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "fullName" | "title" | "phone" | "companyId", ExtArgs["result"]["employerProfile"]>
+  export type EmployerProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type EmployerProfileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type EmployerProfileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $EmployerProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmployerProfile"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      fullName: string
+      title: string | null
+      phone: string | null
+      companyId: string
+    }, ExtArgs["result"]["employerProfile"]>
+    composites: {}
+  }
+
+  type EmployerProfileGetPayload<S extends boolean | null | undefined | EmployerProfileDefaultArgs> = $Result.GetResult<Prisma.$EmployerProfilePayload, S>
+
+  type EmployerProfileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmployerProfileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmployerProfileCountAggregateInputType | true
+    }
+
+  export interface EmployerProfileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmployerProfile'], meta: { name: 'EmployerProfile' } }
+    /**
+     * Find zero or one EmployerProfile that matches the filter.
+     * @param {EmployerProfileFindUniqueArgs} args - Arguments to find a EmployerProfile
+     * @example
+     * // Get one EmployerProfile
+     * const employerProfile = await prisma.employerProfile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmployerProfileFindUniqueArgs>(args: SelectSubset<T, EmployerProfileFindUniqueArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmployerProfile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmployerProfileFindUniqueOrThrowArgs} args - Arguments to find a EmployerProfile
+     * @example
+     * // Get one EmployerProfile
+     * const employerProfile = await prisma.employerProfile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmployerProfileFindUniqueOrThrowArgs>(args: SelectSubset<T, EmployerProfileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmployerProfile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileFindFirstArgs} args - Arguments to find a EmployerProfile
+     * @example
+     * // Get one EmployerProfile
+     * const employerProfile = await prisma.employerProfile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmployerProfileFindFirstArgs>(args?: SelectSubset<T, EmployerProfileFindFirstArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmployerProfile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileFindFirstOrThrowArgs} args - Arguments to find a EmployerProfile
+     * @example
+     * // Get one EmployerProfile
+     * const employerProfile = await prisma.employerProfile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmployerProfileFindFirstOrThrowArgs>(args?: SelectSubset<T, EmployerProfileFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmployerProfiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmployerProfiles
+     * const employerProfiles = await prisma.employerProfile.findMany()
+     * 
+     * // Get first 10 EmployerProfiles
+     * const employerProfiles = await prisma.employerProfile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const employerProfileWithIdOnly = await prisma.employerProfile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmployerProfileFindManyArgs>(args?: SelectSubset<T, EmployerProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmployerProfile.
+     * @param {EmployerProfileCreateArgs} args - Arguments to create a EmployerProfile.
+     * @example
+     * // Create one EmployerProfile
+     * const EmployerProfile = await prisma.employerProfile.create({
+     *   data: {
+     *     // ... data to create a EmployerProfile
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmployerProfileCreateArgs>(args: SelectSubset<T, EmployerProfileCreateArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmployerProfiles.
+     * @param {EmployerProfileCreateManyArgs} args - Arguments to create many EmployerProfiles.
+     * @example
+     * // Create many EmployerProfiles
+     * const employerProfile = await prisma.employerProfile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmployerProfileCreateManyArgs>(args?: SelectSubset<T, EmployerProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmployerProfiles and returns the data saved in the database.
+     * @param {EmployerProfileCreateManyAndReturnArgs} args - Arguments to create many EmployerProfiles.
+     * @example
+     * // Create many EmployerProfiles
+     * const employerProfile = await prisma.employerProfile.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EmployerProfiles and only return the `id`
+     * const employerProfileWithIdOnly = await prisma.employerProfile.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmployerProfileCreateManyAndReturnArgs>(args?: SelectSubset<T, EmployerProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmployerProfile.
+     * @param {EmployerProfileDeleteArgs} args - Arguments to delete one EmployerProfile.
+     * @example
+     * // Delete one EmployerProfile
+     * const EmployerProfile = await prisma.employerProfile.delete({
+     *   where: {
+     *     // ... filter to delete one EmployerProfile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmployerProfileDeleteArgs>(args: SelectSubset<T, EmployerProfileDeleteArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmployerProfile.
+     * @param {EmployerProfileUpdateArgs} args - Arguments to update one EmployerProfile.
+     * @example
+     * // Update one EmployerProfile
+     * const employerProfile = await prisma.employerProfile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmployerProfileUpdateArgs>(args: SelectSubset<T, EmployerProfileUpdateArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmployerProfiles.
+     * @param {EmployerProfileDeleteManyArgs} args - Arguments to filter EmployerProfiles to delete.
+     * @example
+     * // Delete a few EmployerProfiles
+     * const { count } = await prisma.employerProfile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmployerProfileDeleteManyArgs>(args?: SelectSubset<T, EmployerProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmployerProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmployerProfiles
+     * const employerProfile = await prisma.employerProfile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmployerProfileUpdateManyArgs>(args: SelectSubset<T, EmployerProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmployerProfiles and returns the data updated in the database.
+     * @param {EmployerProfileUpdateManyAndReturnArgs} args - Arguments to update many EmployerProfiles.
+     * @example
+     * // Update many EmployerProfiles
+     * const employerProfile = await prisma.employerProfile.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EmployerProfiles and only return the `id`
+     * const employerProfileWithIdOnly = await prisma.employerProfile.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmployerProfileUpdateManyAndReturnArgs>(args: SelectSubset<T, EmployerProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmployerProfile.
+     * @param {EmployerProfileUpsertArgs} args - Arguments to update or create a EmployerProfile.
+     * @example
+     * // Update or create a EmployerProfile
+     * const employerProfile = await prisma.employerProfile.upsert({
+     *   create: {
+     *     // ... data to create a EmployerProfile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmployerProfile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmployerProfileUpsertArgs>(args: SelectSubset<T, EmployerProfileUpsertArgs<ExtArgs>>): Prisma__EmployerProfileClient<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmployerProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileCountArgs} args - Arguments to filter EmployerProfiles to count.
+     * @example
+     * // Count the number of EmployerProfiles
+     * const count = await prisma.employerProfile.count({
+     *   where: {
+     *     // ... the filter for the EmployerProfiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmployerProfileCountArgs>(
+      args?: Subset<T, EmployerProfileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmployerProfileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmployerProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmployerProfileAggregateArgs>(args: Subset<T, EmployerProfileAggregateArgs>): Prisma.PrismaPromise<GetEmployerProfileAggregateType<T>>
+
+    /**
+     * Group by EmployerProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployerProfileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmployerProfileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmployerProfileGroupByArgs['orderBy'] }
+        : { orderBy?: EmployerProfileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmployerProfileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmployerProfileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmployerProfile model
+   */
+  readonly fields: EmployerProfileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmployerProfile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmployerProfileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmployerProfile model
+   */
+  interface EmployerProfileFieldRefs {
+    readonly id: FieldRef<"EmployerProfile", 'String'>
+    readonly userId: FieldRef<"EmployerProfile", 'String'>
+    readonly fullName: FieldRef<"EmployerProfile", 'String'>
+    readonly title: FieldRef<"EmployerProfile", 'String'>
+    readonly phone: FieldRef<"EmployerProfile", 'String'>
+    readonly companyId: FieldRef<"EmployerProfile", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmployerProfile findUnique
+   */
+  export type EmployerProfileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployerProfile to fetch.
+     */
+    where: EmployerProfileWhereUniqueInput
+  }
+
+  /**
+   * EmployerProfile findUniqueOrThrow
+   */
+  export type EmployerProfileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployerProfile to fetch.
+     */
+    where: EmployerProfileWhereUniqueInput
+  }
+
+  /**
+   * EmployerProfile findFirst
+   */
+  export type EmployerProfileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployerProfile to fetch.
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployerProfiles to fetch.
+     */
+    orderBy?: EmployerProfileOrderByWithRelationInput | EmployerProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmployerProfiles.
+     */
+    cursor?: EmployerProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployerProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployerProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmployerProfiles.
+     */
+    distinct?: EmployerProfileScalarFieldEnum | EmployerProfileScalarFieldEnum[]
+  }
+
+  /**
+   * EmployerProfile findFirstOrThrow
+   */
+  export type EmployerProfileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployerProfile to fetch.
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployerProfiles to fetch.
+     */
+    orderBy?: EmployerProfileOrderByWithRelationInput | EmployerProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmployerProfiles.
+     */
+    cursor?: EmployerProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployerProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployerProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmployerProfiles.
+     */
+    distinct?: EmployerProfileScalarFieldEnum | EmployerProfileScalarFieldEnum[]
+  }
+
+  /**
+   * EmployerProfile findMany
+   */
+  export type EmployerProfileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployerProfiles to fetch.
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployerProfiles to fetch.
+     */
+    orderBy?: EmployerProfileOrderByWithRelationInput | EmployerProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmployerProfiles.
+     */
+    cursor?: EmployerProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployerProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployerProfiles.
+     */
+    skip?: number
+    distinct?: EmployerProfileScalarFieldEnum | EmployerProfileScalarFieldEnum[]
+  }
+
+  /**
+   * EmployerProfile create
+   */
+  export type EmployerProfileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmployerProfile.
+     */
+    data: XOR<EmployerProfileCreateInput, EmployerProfileUncheckedCreateInput>
+  }
+
+  /**
+   * EmployerProfile createMany
+   */
+  export type EmployerProfileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmployerProfiles.
+     */
+    data: EmployerProfileCreateManyInput | EmployerProfileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmployerProfile createManyAndReturn
+   */
+  export type EmployerProfileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmployerProfiles.
+     */
+    data: EmployerProfileCreateManyInput | EmployerProfileCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmployerProfile update
+   */
+  export type EmployerProfileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmployerProfile.
+     */
+    data: XOR<EmployerProfileUpdateInput, EmployerProfileUncheckedUpdateInput>
+    /**
+     * Choose, which EmployerProfile to update.
+     */
+    where: EmployerProfileWhereUniqueInput
+  }
+
+  /**
+   * EmployerProfile updateMany
+   */
+  export type EmployerProfileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmployerProfiles.
+     */
+    data: XOR<EmployerProfileUpdateManyMutationInput, EmployerProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which EmployerProfiles to update
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * Limit how many EmployerProfiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmployerProfile updateManyAndReturn
+   */
+  export type EmployerProfileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * The data used to update EmployerProfiles.
+     */
+    data: XOR<EmployerProfileUpdateManyMutationInput, EmployerProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which EmployerProfiles to update
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * Limit how many EmployerProfiles to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmployerProfile upsert
+   */
+  export type EmployerProfileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmployerProfile to update in case it exists.
+     */
+    where: EmployerProfileWhereUniqueInput
+    /**
+     * In case the EmployerProfile found by the `where` argument doesn't exist, create a new EmployerProfile with this data.
+     */
+    create: XOR<EmployerProfileCreateInput, EmployerProfileUncheckedCreateInput>
+    /**
+     * In case the EmployerProfile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmployerProfileUpdateInput, EmployerProfileUncheckedUpdateInput>
+  }
+
+  /**
+   * EmployerProfile delete
+   */
+  export type EmployerProfileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    /**
+     * Filter which EmployerProfile to delete.
+     */
+    where: EmployerProfileWhereUniqueInput
+  }
+
+  /**
+   * EmployerProfile deleteMany
+   */
+  export type EmployerProfileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmployerProfiles to delete
+     */
+    where?: EmployerProfileWhereInput
+    /**
+     * Limit how many EmployerProfiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmployerProfile without action
+   */
+  export type EmployerProfileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Company
+   */
+
+  export type AggregateCompany = {
+    _count: CompanyCountAggregateOutputType | null
+    _min: CompanyMinAggregateOutputType | null
+    _max: CompanyMaxAggregateOutputType | null
+  }
+
+  export type CompanyMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    website: string | null
+    emailDomain: string | null
+  }
+
+  export type CompanyMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    website: string | null
+    emailDomain: string | null
+  }
+
+  export type CompanyCountAggregateOutputType = {
+    id: number
+    name: number
+    website: number
+    emailDomain: number
+    _all: number
+  }
+
+
+  export type CompanyMinAggregateInputType = {
+    id?: true
+    name?: true
+    website?: true
+    emailDomain?: true
+  }
+
+  export type CompanyMaxAggregateInputType = {
+    id?: true
+    name?: true
+    website?: true
+    emailDomain?: true
+  }
+
+  export type CompanyCountAggregateInputType = {
+    id?: true
+    name?: true
+    website?: true
+    emailDomain?: true
+    _all?: true
+  }
+
+  export type CompanyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Company to aggregate.
+     */
+    where?: CompanyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Companies to fetch.
+     */
+    orderBy?: CompanyOrderByWithRelationInput | CompanyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CompanyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Companies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Companies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Companies
+    **/
+    _count?: true | CompanyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CompanyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CompanyMaxAggregateInputType
+  }
+
+  export type GetCompanyAggregateType<T extends CompanyAggregateArgs> = {
+        [P in keyof T & keyof AggregateCompany]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCompany[P]>
+      : GetScalarType<T[P], AggregateCompany[P]>
+  }
+
+
+
+
+  export type CompanyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyWhereInput
+    orderBy?: CompanyOrderByWithAggregationInput | CompanyOrderByWithAggregationInput[]
+    by: CompanyScalarFieldEnum[] | CompanyScalarFieldEnum
+    having?: CompanyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CompanyCountAggregateInputType | true
+    _min?: CompanyMinAggregateInputType
+    _max?: CompanyMaxAggregateInputType
+  }
+
+  export type CompanyGroupByOutputType = {
+    id: string
+    name: string
+    website: string | null
+    emailDomain: string | null
+    _count: CompanyCountAggregateOutputType | null
+    _min: CompanyMinAggregateOutputType | null
+    _max: CompanyMaxAggregateOutputType | null
+  }
+
+  type GetCompanyGroupByPayload<T extends CompanyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CompanyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CompanyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CompanyGroupByOutputType[P]>
+            : GetScalarType<T[P], CompanyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CompanySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    website?: boolean
+    emailDomain?: boolean
+    employers?: boolean | Company$employersArgs<ExtArgs>
+    preferredBy?: boolean | Company$preferredByArgs<ExtArgs>
+    holds?: boolean | Company$holdsArgs<ExtArgs>
+    sponsorships?: boolean | Company$sponsorshipsArgs<ExtArgs>
+    _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["company"]>
+
+  export type CompanySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    website?: boolean
+    emailDomain?: boolean
+  }, ExtArgs["result"]["company"]>
+
+  export type CompanySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    website?: boolean
+    emailDomain?: boolean
+  }, ExtArgs["result"]["company"]>
+
+  export type CompanySelectScalar = {
+    id?: boolean
+    name?: boolean
+    website?: boolean
+    emailDomain?: boolean
+  }
+
+  export type CompanyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "website" | "emailDomain", ExtArgs["result"]["company"]>
+  export type CompanyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employers?: boolean | Company$employersArgs<ExtArgs>
+    preferredBy?: boolean | Company$preferredByArgs<ExtArgs>
+    holds?: boolean | Company$holdsArgs<ExtArgs>
+    sponsorships?: boolean | Company$sponsorshipsArgs<ExtArgs>
+    _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type CompanyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $CompanyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Company"
+    objects: {
+      employers: Prisma.$EmployerProfilePayload<ExtArgs>[]
+      preferredBy: Prisma.$StudentRegistrationPayload<ExtArgs>[]
+      holds: Prisma.$SponsorshipHoldPayload<ExtArgs>[]
+      sponsorships: Prisma.$SponsorshipPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      website: string | null
+      emailDomain: string | null
+    }, ExtArgs["result"]["company"]>
+    composites: {}
+  }
+
+  type CompanyGetPayload<S extends boolean | null | undefined | CompanyDefaultArgs> = $Result.GetResult<Prisma.$CompanyPayload, S>
+
+  type CompanyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CompanyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CompanyCountAggregateInputType | true
+    }
+
+  export interface CompanyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Company'], meta: { name: 'Company' } }
+    /**
+     * Find zero or one Company that matches the filter.
+     * @param {CompanyFindUniqueArgs} args - Arguments to find a Company
+     * @example
+     * // Get one Company
+     * const company = await prisma.company.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CompanyFindUniqueArgs>(args: SelectSubset<T, CompanyFindUniqueArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Company that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CompanyFindUniqueOrThrowArgs} args - Arguments to find a Company
+     * @example
+     * // Get one Company
+     * const company = await prisma.company.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CompanyFindUniqueOrThrowArgs>(args: SelectSubset<T, CompanyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Company that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyFindFirstArgs} args - Arguments to find a Company
+     * @example
+     * // Get one Company
+     * const company = await prisma.company.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CompanyFindFirstArgs>(args?: SelectSubset<T, CompanyFindFirstArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Company that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyFindFirstOrThrowArgs} args - Arguments to find a Company
+     * @example
+     * // Get one Company
+     * const company = await prisma.company.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CompanyFindFirstOrThrowArgs>(args?: SelectSubset<T, CompanyFindFirstOrThrowArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Companies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Companies
+     * const companies = await prisma.company.findMany()
+     * 
+     * // Get first 10 Companies
+     * const companies = await prisma.company.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const companyWithIdOnly = await prisma.company.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CompanyFindManyArgs>(args?: SelectSubset<T, CompanyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Company.
+     * @param {CompanyCreateArgs} args - Arguments to create a Company.
+     * @example
+     * // Create one Company
+     * const Company = await prisma.company.create({
+     *   data: {
+     *     // ... data to create a Company
+     *   }
+     * })
+     * 
+     */
+    create<T extends CompanyCreateArgs>(args: SelectSubset<T, CompanyCreateArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Companies.
+     * @param {CompanyCreateManyArgs} args - Arguments to create many Companies.
+     * @example
+     * // Create many Companies
+     * const company = await prisma.company.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CompanyCreateManyArgs>(args?: SelectSubset<T, CompanyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Companies and returns the data saved in the database.
+     * @param {CompanyCreateManyAndReturnArgs} args - Arguments to create many Companies.
+     * @example
+     * // Create many Companies
+     * const company = await prisma.company.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Companies and only return the `id`
+     * const companyWithIdOnly = await prisma.company.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CompanyCreateManyAndReturnArgs>(args?: SelectSubset<T, CompanyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Company.
+     * @param {CompanyDeleteArgs} args - Arguments to delete one Company.
+     * @example
+     * // Delete one Company
+     * const Company = await prisma.company.delete({
+     *   where: {
+     *     // ... filter to delete one Company
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CompanyDeleteArgs>(args: SelectSubset<T, CompanyDeleteArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Company.
+     * @param {CompanyUpdateArgs} args - Arguments to update one Company.
+     * @example
+     * // Update one Company
+     * const company = await prisma.company.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CompanyUpdateArgs>(args: SelectSubset<T, CompanyUpdateArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Companies.
+     * @param {CompanyDeleteManyArgs} args - Arguments to filter Companies to delete.
+     * @example
+     * // Delete a few Companies
+     * const { count } = await prisma.company.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CompanyDeleteManyArgs>(args?: SelectSubset<T, CompanyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Companies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Companies
+     * const company = await prisma.company.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CompanyUpdateManyArgs>(args: SelectSubset<T, CompanyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Companies and returns the data updated in the database.
+     * @param {CompanyUpdateManyAndReturnArgs} args - Arguments to update many Companies.
+     * @example
+     * // Update many Companies
+     * const company = await prisma.company.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Companies and only return the `id`
+     * const companyWithIdOnly = await prisma.company.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CompanyUpdateManyAndReturnArgs>(args: SelectSubset<T, CompanyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Company.
+     * @param {CompanyUpsertArgs} args - Arguments to update or create a Company.
+     * @example
+     * // Update or create a Company
+     * const company = await prisma.company.upsert({
+     *   create: {
+     *     // ... data to create a Company
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Company we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CompanyUpsertArgs>(args: SelectSubset<T, CompanyUpsertArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Companies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyCountArgs} args - Arguments to filter Companies to count.
+     * @example
+     * // Count the number of Companies
+     * const count = await prisma.company.count({
+     *   where: {
+     *     // ... the filter for the Companies we want to count
+     *   }
+     * })
+    **/
+    count<T extends CompanyCountArgs>(
+      args?: Subset<T, CompanyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CompanyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Company.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CompanyAggregateArgs>(args: Subset<T, CompanyAggregateArgs>): Prisma.PrismaPromise<GetCompanyAggregateType<T>>
+
+    /**
+     * Group by Company.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CompanyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CompanyGroupByArgs['orderBy'] }
+        : { orderBy?: CompanyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CompanyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCompanyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Company model
+   */
+  readonly fields: CompanyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Company.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employers<T extends Company$employersArgs<ExtArgs> = {}>(args?: Subset<T, Company$employersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    preferredBy<T extends Company$preferredByArgs<ExtArgs> = {}>(args?: Subset<T, Company$preferredByArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    holds<T extends Company$holdsArgs<ExtArgs> = {}>(args?: Subset<T, Company$holdsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sponsorships<T extends Company$sponsorshipsArgs<ExtArgs> = {}>(args?: Subset<T, Company$sponsorshipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Company model
+   */
+  interface CompanyFieldRefs {
+    readonly id: FieldRef<"Company", 'String'>
+    readonly name: FieldRef<"Company", 'String'>
+    readonly website: FieldRef<"Company", 'String'>
+    readonly emailDomain: FieldRef<"Company", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Company findUnique
+   */
+  export type CompanyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * Filter, which Company to fetch.
+     */
+    where: CompanyWhereUniqueInput
+  }
+
+  /**
+   * Company findUniqueOrThrow
+   */
+  export type CompanyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * Filter, which Company to fetch.
+     */
+    where: CompanyWhereUniqueInput
+  }
+
+  /**
+   * Company findFirst
+   */
+  export type CompanyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * Filter, which Company to fetch.
+     */
+    where?: CompanyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Companies to fetch.
+     */
+    orderBy?: CompanyOrderByWithRelationInput | CompanyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Companies.
+     */
+    cursor?: CompanyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Companies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Companies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Companies.
+     */
+    distinct?: CompanyScalarFieldEnum | CompanyScalarFieldEnum[]
+  }
+
+  /**
+   * Company findFirstOrThrow
+   */
+  export type CompanyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * Filter, which Company to fetch.
+     */
+    where?: CompanyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Companies to fetch.
+     */
+    orderBy?: CompanyOrderByWithRelationInput | CompanyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Companies.
+     */
+    cursor?: CompanyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Companies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Companies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Companies.
+     */
+    distinct?: CompanyScalarFieldEnum | CompanyScalarFieldEnum[]
+  }
+
+  /**
+   * Company findMany
+   */
+  export type CompanyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * Filter, which Companies to fetch.
+     */
+    where?: CompanyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Companies to fetch.
+     */
+    orderBy?: CompanyOrderByWithRelationInput | CompanyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Companies.
+     */
+    cursor?: CompanyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Companies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Companies.
+     */
+    skip?: number
+    distinct?: CompanyScalarFieldEnum | CompanyScalarFieldEnum[]
+  }
+
+  /**
+   * Company create
+   */
+  export type CompanyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Company.
+     */
+    data: XOR<CompanyCreateInput, CompanyUncheckedCreateInput>
+  }
+
+  /**
+   * Company createMany
+   */
+  export type CompanyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Companies.
+     */
+    data: CompanyCreateManyInput | CompanyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Company createManyAndReturn
+   */
+  export type CompanyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * The data used to create many Companies.
+     */
+    data: CompanyCreateManyInput | CompanyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Company update
+   */
+  export type CompanyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Company.
+     */
+    data: XOR<CompanyUpdateInput, CompanyUncheckedUpdateInput>
+    /**
+     * Choose, which Company to update.
+     */
+    where: CompanyWhereUniqueInput
+  }
+
+  /**
+   * Company updateMany
+   */
+  export type CompanyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Companies.
+     */
+    data: XOR<CompanyUpdateManyMutationInput, CompanyUncheckedUpdateManyInput>
+    /**
+     * Filter which Companies to update
+     */
+    where?: CompanyWhereInput
+    /**
+     * Limit how many Companies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Company updateManyAndReturn
+   */
+  export type CompanyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * The data used to update Companies.
+     */
+    data: XOR<CompanyUpdateManyMutationInput, CompanyUncheckedUpdateManyInput>
+    /**
+     * Filter which Companies to update
+     */
+    where?: CompanyWhereInput
+    /**
+     * Limit how many Companies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Company upsert
+   */
+  export type CompanyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Company to update in case it exists.
+     */
+    where: CompanyWhereUniqueInput
+    /**
+     * In case the Company found by the `where` argument doesn't exist, create a new Company with this data.
+     */
+    create: XOR<CompanyCreateInput, CompanyUncheckedCreateInput>
+    /**
+     * In case the Company was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CompanyUpdateInput, CompanyUncheckedUpdateInput>
+  }
+
+  /**
+   * Company delete
+   */
+  export type CompanyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    /**
+     * Filter which Company to delete.
+     */
+    where: CompanyWhereUniqueInput
+  }
+
+  /**
+   * Company deleteMany
+   */
+  export type CompanyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Companies to delete
+     */
+    where?: CompanyWhereInput
+    /**
+     * Limit how many Companies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Company.employers
+   */
+  export type Company$employersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployerProfile
+     */
+    select?: EmployerProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployerProfile
+     */
+    omit?: EmployerProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployerProfileInclude<ExtArgs> | null
+    where?: EmployerProfileWhereInput
+    orderBy?: EmployerProfileOrderByWithRelationInput | EmployerProfileOrderByWithRelationInput[]
+    cursor?: EmployerProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmployerProfileScalarFieldEnum | EmployerProfileScalarFieldEnum[]
+  }
+
+  /**
+   * Company.preferredBy
+   */
+  export type Company$preferredByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    where?: StudentRegistrationWhereInput
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    cursor?: StudentRegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * Company.holds
+   */
+  export type Company$holdsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    where?: SponsorshipHoldWhereInput
+    orderBy?: SponsorshipHoldOrderByWithRelationInput | SponsorshipHoldOrderByWithRelationInput[]
+    cursor?: SponsorshipHoldWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SponsorshipHoldScalarFieldEnum | SponsorshipHoldScalarFieldEnum[]
+  }
+
+  /**
+   * Company.sponsorships
+   */
+  export type Company$sponsorshipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    where?: SponsorshipWhereInput
+    orderBy?: SponsorshipOrderByWithRelationInput | SponsorshipOrderByWithRelationInput[]
+    cursor?: SponsorshipWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SponsorshipScalarFieldEnum | SponsorshipScalarFieldEnum[]
+  }
+
+  /**
+   * Company without action
+   */
+  export type CompanyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Event
+   */
+
+  export type AggregateEvent = {
+    _count: EventCountAggregateOutputType | null
+    _avg: EventAvgAggregateOutputType | null
+    _sum: EventSumAggregateOutputType | null
+    _min: EventMinAggregateOutputType | null
+    _max: EventMaxAggregateOutputType | null
+  }
+
+  export type EventAvgAggregateOutputType = {
+    totalTables: number | null
+  }
+
+  export type EventSumAggregateOutputType = {
+    totalTables: number | null
+  }
+
+  export type EventMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+    totalTables: number | null
+  }
+
+  export type EventMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+    totalTables: number | null
+  }
+
+  export type EventCountAggregateOutputType = {
+    id: number
+    name: number
+    startsAt: number
+    endsAt: number
+    totalTables: number
+    _all: number
+  }
+
+
+  export type EventAvgAggregateInputType = {
+    totalTables?: true
+  }
+
+  export type EventSumAggregateInputType = {
+    totalTables?: true
+  }
+
+  export type EventMinAggregateInputType = {
+    id?: true
+    name?: true
+    startsAt?: true
+    endsAt?: true
+    totalTables?: true
+  }
+
+  export type EventMaxAggregateInputType = {
+    id?: true
+    name?: true
+    startsAt?: true
+    endsAt?: true
+    totalTables?: true
+  }
+
+  export type EventCountAggregateInputType = {
+    id?: true
+    name?: true
+    startsAt?: true
+    endsAt?: true
+    totalTables?: true
+    _all?: true
+  }
+
+  export type EventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Event to aggregate.
+     */
+    where?: EventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Events to fetch.
+     */
+    orderBy?: EventOrderByWithRelationInput | EventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Events from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Events.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Events
+    **/
+    _count?: true | EventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventMaxAggregateInputType
+  }
+
+  export type GetEventAggregateType<T extends EventAggregateArgs> = {
+        [P in keyof T & keyof AggregateEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEvent[P]>
+      : GetScalarType<T[P], AggregateEvent[P]>
+  }
+
+
+
+
+  export type EventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventWhereInput
+    orderBy?: EventOrderByWithAggregationInput | EventOrderByWithAggregationInput[]
+    by: EventScalarFieldEnum[] | EventScalarFieldEnum
+    having?: EventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventCountAggregateInputType | true
+    _avg?: EventAvgAggregateInputType
+    _sum?: EventSumAggregateInputType
+    _min?: EventMinAggregateInputType
+    _max?: EventMaxAggregateInputType
+  }
+
+  export type EventGroupByOutputType = {
+    id: string
+    name: string
+    startsAt: Date | null
+    endsAt: Date | null
+    totalTables: number
+    _count: EventCountAggregateOutputType | null
+    _avg: EventAvgAggregateOutputType | null
+    _sum: EventSumAggregateOutputType | null
+    _min: EventMinAggregateOutputType | null
+    _max: EventMaxAggregateOutputType | null
+  }
+
+  type GetEventGroupByPayload<T extends EventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventGroupByOutputType[P]>
+            : GetScalarType<T[P], EventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    totalTables?: boolean
+    timeSlots?: boolean | Event$timeSlotsArgs<ExtArgs>
+    registrations?: boolean | Event$registrationsArgs<ExtArgs>
+    holds?: boolean | Event$holdsArgs<ExtArgs>
+    sponsorships?: boolean | Event$sponsorshipsArgs<ExtArgs>
+    _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["event"]>
+
+  export type EventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    totalTables?: boolean
+  }, ExtArgs["result"]["event"]>
+
+  export type EventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    totalTables?: boolean
+  }, ExtArgs["result"]["event"]>
+
+  export type EventSelectScalar = {
+    id?: boolean
+    name?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    totalTables?: boolean
+  }
+
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "startsAt" | "endsAt" | "totalTables", ExtArgs["result"]["event"]>
+  export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    timeSlots?: boolean | Event$timeSlotsArgs<ExtArgs>
+    registrations?: boolean | Event$registrationsArgs<ExtArgs>
+    holds?: boolean | Event$holdsArgs<ExtArgs>
+    sponsorships?: boolean | Event$sponsorshipsArgs<ExtArgs>
+    _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type EventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $EventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Event"
+    objects: {
+      timeSlots: Prisma.$TimeSlotPayload<ExtArgs>[]
+      registrations: Prisma.$StudentRegistrationPayload<ExtArgs>[]
+      holds: Prisma.$SponsorshipHoldPayload<ExtArgs>[]
+      sponsorships: Prisma.$SponsorshipPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      startsAt: Date | null
+      endsAt: Date | null
+      totalTables: number
+    }, ExtArgs["result"]["event"]>
+    composites: {}
+  }
+
+  type EventGetPayload<S extends boolean | null | undefined | EventDefaultArgs> = $Result.GetResult<Prisma.$EventPayload, S>
+
+  type EventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EventCountAggregateInputType | true
+    }
+
+  export interface EventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Event'], meta: { name: 'Event' } }
+    /**
+     * Find zero or one Event that matches the filter.
+     * @param {EventFindUniqueArgs} args - Arguments to find a Event
+     * @example
+     * // Get one Event
+     * const event = await prisma.event.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventFindUniqueArgs>(args: SelectSubset<T, EventFindUniqueArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Event that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventFindUniqueOrThrowArgs} args - Arguments to find a Event
+     * @example
+     * // Get one Event
+     * const event = await prisma.event.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventFindUniqueOrThrowArgs>(args: SelectSubset<T, EventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Event that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventFindFirstArgs} args - Arguments to find a Event
+     * @example
+     * // Get one Event
+     * const event = await prisma.event.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventFindFirstArgs>(args?: SelectSubset<T, EventFindFirstArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Event that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventFindFirstOrThrowArgs} args - Arguments to find a Event
+     * @example
+     * // Get one Event
+     * const event = await prisma.event.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventFindFirstOrThrowArgs>(args?: SelectSubset<T, EventFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Events that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Events
+     * const events = await prisma.event.findMany()
+     * 
+     * // Get first 10 Events
+     * const events = await prisma.event.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const eventWithIdOnly = await prisma.event.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EventFindManyArgs>(args?: SelectSubset<T, EventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Event.
+     * @param {EventCreateArgs} args - Arguments to create a Event.
+     * @example
+     * // Create one Event
+     * const Event = await prisma.event.create({
+     *   data: {
+     *     // ... data to create a Event
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventCreateArgs>(args: SelectSubset<T, EventCreateArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Events.
+     * @param {EventCreateManyArgs} args - Arguments to create many Events.
+     * @example
+     * // Create many Events
+     * const event = await prisma.event.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventCreateManyArgs>(args?: SelectSubset<T, EventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Events and returns the data saved in the database.
+     * @param {EventCreateManyAndReturnArgs} args - Arguments to create many Events.
+     * @example
+     * // Create many Events
+     * const event = await prisma.event.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Events and only return the `id`
+     * const eventWithIdOnly = await prisma.event.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventCreateManyAndReturnArgs>(args?: SelectSubset<T, EventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Event.
+     * @param {EventDeleteArgs} args - Arguments to delete one Event.
+     * @example
+     * // Delete one Event
+     * const Event = await prisma.event.delete({
+     *   where: {
+     *     // ... filter to delete one Event
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventDeleteArgs>(args: SelectSubset<T, EventDeleteArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Event.
+     * @param {EventUpdateArgs} args - Arguments to update one Event.
+     * @example
+     * // Update one Event
+     * const event = await prisma.event.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventUpdateArgs>(args: SelectSubset<T, EventUpdateArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Events.
+     * @param {EventDeleteManyArgs} args - Arguments to filter Events to delete.
+     * @example
+     * // Delete a few Events
+     * const { count } = await prisma.event.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventDeleteManyArgs>(args?: SelectSubset<T, EventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Events.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Events
+     * const event = await prisma.event.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventUpdateManyArgs>(args: SelectSubset<T, EventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Events and returns the data updated in the database.
+     * @param {EventUpdateManyAndReturnArgs} args - Arguments to update many Events.
+     * @example
+     * // Update many Events
+     * const event = await prisma.event.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Events and only return the `id`
+     * const eventWithIdOnly = await prisma.event.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventUpdateManyAndReturnArgs>(args: SelectSubset<T, EventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Event.
+     * @param {EventUpsertArgs} args - Arguments to update or create a Event.
+     * @example
+     * // Update or create a Event
+     * const event = await prisma.event.upsert({
+     *   create: {
+     *     // ... data to create a Event
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Event we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventUpsertArgs>(args: SelectSubset<T, EventUpsertArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Events.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventCountArgs} args - Arguments to filter Events to count.
+     * @example
+     * // Count the number of Events
+     * const count = await prisma.event.count({
+     *   where: {
+     *     // ... the filter for the Events we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventCountArgs>(
+      args?: Subset<T, EventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Event.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventAggregateArgs>(args: Subset<T, EventAggregateArgs>): Prisma.PrismaPromise<GetEventAggregateType<T>>
+
+    /**
+     * Group by Event.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventGroupByArgs['orderBy'] }
+        : { orderBy?: EventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Event model
+   */
+  readonly fields: EventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Event.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    timeSlots<T extends Event$timeSlotsArgs<ExtArgs> = {}>(args?: Subset<T, Event$timeSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    registrations<T extends Event$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, Event$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    holds<T extends Event$holdsArgs<ExtArgs> = {}>(args?: Subset<T, Event$holdsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sponsorships<T extends Event$sponsorshipsArgs<ExtArgs> = {}>(args?: Subset<T, Event$sponsorshipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Event model
+   */
+  interface EventFieldRefs {
+    readonly id: FieldRef<"Event", 'String'>
+    readonly name: FieldRef<"Event", 'String'>
+    readonly startsAt: FieldRef<"Event", 'DateTime'>
+    readonly endsAt: FieldRef<"Event", 'DateTime'>
+    readonly totalTables: FieldRef<"Event", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Event findUnique
+   */
+  export type EventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * Filter, which Event to fetch.
+     */
+    where: EventWhereUniqueInput
+  }
+
+  /**
+   * Event findUniqueOrThrow
+   */
+  export type EventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * Filter, which Event to fetch.
+     */
+    where: EventWhereUniqueInput
+  }
+
+  /**
+   * Event findFirst
+   */
+  export type EventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * Filter, which Event to fetch.
+     */
+    where?: EventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Events to fetch.
+     */
+    orderBy?: EventOrderByWithRelationInput | EventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Events.
+     */
+    cursor?: EventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Events from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Events.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Events.
+     */
+    distinct?: EventScalarFieldEnum | EventScalarFieldEnum[]
+  }
+
+  /**
+   * Event findFirstOrThrow
+   */
+  export type EventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * Filter, which Event to fetch.
+     */
+    where?: EventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Events to fetch.
+     */
+    orderBy?: EventOrderByWithRelationInput | EventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Events.
+     */
+    cursor?: EventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Events from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Events.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Events.
+     */
+    distinct?: EventScalarFieldEnum | EventScalarFieldEnum[]
+  }
+
+  /**
+   * Event findMany
+   */
+  export type EventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * Filter, which Events to fetch.
+     */
+    where?: EventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Events to fetch.
+     */
+    orderBy?: EventOrderByWithRelationInput | EventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Events.
+     */
+    cursor?: EventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Events from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Events.
+     */
+    skip?: number
+    distinct?: EventScalarFieldEnum | EventScalarFieldEnum[]
+  }
+
+  /**
+   * Event create
+   */
+  export type EventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Event.
+     */
+    data: XOR<EventCreateInput, EventUncheckedCreateInput>
+  }
+
+  /**
+   * Event createMany
+   */
+  export type EventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Events.
+     */
+    data: EventCreateManyInput | EventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Event createManyAndReturn
+   */
+  export type EventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * The data used to create many Events.
+     */
+    data: EventCreateManyInput | EventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Event update
+   */
+  export type EventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Event.
+     */
+    data: XOR<EventUpdateInput, EventUncheckedUpdateInput>
+    /**
+     * Choose, which Event to update.
+     */
+    where: EventWhereUniqueInput
+  }
+
+  /**
+   * Event updateMany
+   */
+  export type EventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Events.
+     */
+    data: XOR<EventUpdateManyMutationInput, EventUncheckedUpdateManyInput>
+    /**
+     * Filter which Events to update
+     */
+    where?: EventWhereInput
+    /**
+     * Limit how many Events to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Event updateManyAndReturn
+   */
+  export type EventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * The data used to update Events.
+     */
+    data: XOR<EventUpdateManyMutationInput, EventUncheckedUpdateManyInput>
+    /**
+     * Filter which Events to update
+     */
+    where?: EventWhereInput
+    /**
+     * Limit how many Events to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Event upsert
+   */
+  export type EventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Event to update in case it exists.
+     */
+    where: EventWhereUniqueInput
+    /**
+     * In case the Event found by the `where` argument doesn't exist, create a new Event with this data.
+     */
+    create: XOR<EventCreateInput, EventUncheckedCreateInput>
+    /**
+     * In case the Event was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventUpdateInput, EventUncheckedUpdateInput>
+  }
+
+  /**
+   * Event delete
+   */
+  export type EventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    /**
+     * Filter which Event to delete.
+     */
+    where: EventWhereUniqueInput
+  }
+
+  /**
+   * Event deleteMany
+   */
+  export type EventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Events to delete
+     */
+    where?: EventWhereInput
+    /**
+     * Limit how many Events to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Event.timeSlots
+   */
+  export type Event$timeSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    where?: TimeSlotWhereInput
+    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    cursor?: TimeSlotWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+  }
+
+  /**
+   * Event.registrations
+   */
+  export type Event$registrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    where?: StudentRegistrationWhereInput
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    cursor?: StudentRegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * Event.holds
+   */
+  export type Event$holdsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    where?: SponsorshipHoldWhereInput
+    orderBy?: SponsorshipHoldOrderByWithRelationInput | SponsorshipHoldOrderByWithRelationInput[]
+    cursor?: SponsorshipHoldWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SponsorshipHoldScalarFieldEnum | SponsorshipHoldScalarFieldEnum[]
+  }
+
+  /**
+   * Event.sponsorships
+   */
+  export type Event$sponsorshipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    where?: SponsorshipWhereInput
+    orderBy?: SponsorshipOrderByWithRelationInput | SponsorshipOrderByWithRelationInput[]
+    cursor?: SponsorshipWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SponsorshipScalarFieldEnum | SponsorshipScalarFieldEnum[]
+  }
+
+  /**
+   * Event without action
+   */
+  export type EventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TimeSlot
+   */
+
+  export type AggregateTimeSlot = {
+    _count: TimeSlotCountAggregateOutputType | null
+    _min: TimeSlotMinAggregateOutputType | null
+    _max: TimeSlotMaxAggregateOutputType | null
+  }
+
+  export type TimeSlotMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    label: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+  }
+
+  export type TimeSlotMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    label: string | null
+    startsAt: Date | null
+    endsAt: Date | null
+  }
+
+  export type TimeSlotCountAggregateOutputType = {
+    id: number
+    eventId: number
+    label: number
+    startsAt: number
+    endsAt: number
+    _all: number
+  }
+
+
+  export type TimeSlotMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    label?: true
+    startsAt?: true
+    endsAt?: true
+  }
+
+  export type TimeSlotMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    label?: true
+    startsAt?: true
+    endsAt?: true
+  }
+
+  export type TimeSlotCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    label?: true
+    startsAt?: true
+    endsAt?: true
+    _all?: true
+  }
+
+  export type TimeSlotAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TimeSlot to aggregate.
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TimeSlots to fetch.
+     */
+    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TimeSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TimeSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TimeSlots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TimeSlots
+    **/
+    _count?: true | TimeSlotCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TimeSlotMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TimeSlotMaxAggregateInputType
+  }
+
+  export type GetTimeSlotAggregateType<T extends TimeSlotAggregateArgs> = {
+        [P in keyof T & keyof AggregateTimeSlot]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTimeSlot[P]>
+      : GetScalarType<T[P], AggregateTimeSlot[P]>
+  }
+
+
+
+
+  export type TimeSlotGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TimeSlotWhereInput
+    orderBy?: TimeSlotOrderByWithAggregationInput | TimeSlotOrderByWithAggregationInput[]
+    by: TimeSlotScalarFieldEnum[] | TimeSlotScalarFieldEnum
+    having?: TimeSlotScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TimeSlotCountAggregateInputType | true
+    _min?: TimeSlotMinAggregateInputType
+    _max?: TimeSlotMaxAggregateInputType
+  }
+
+  export type TimeSlotGroupByOutputType = {
+    id: string
+    eventId: string
+    label: string
+    startsAt: Date
+    endsAt: Date
+    _count: TimeSlotCountAggregateOutputType | null
+    _min: TimeSlotMinAggregateOutputType | null
+    _max: TimeSlotMaxAggregateOutputType | null
+  }
+
+  type GetTimeSlotGroupByPayload<T extends TimeSlotGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TimeSlotGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TimeSlotGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TimeSlotGroupByOutputType[P]>
+            : GetScalarType<T[P], TimeSlotGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TimeSlotSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    label?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registrations?: boolean | TimeSlot$registrationsArgs<ExtArgs>
+    _count?: boolean | TimeSlotCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["timeSlot"]>
+
+  export type TimeSlotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    label?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["timeSlot"]>
+
+  export type TimeSlotSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    label?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["timeSlot"]>
+
+  export type TimeSlotSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    label?: boolean
+    startsAt?: boolean
+    endsAt?: boolean
+  }
+
+  export type TimeSlotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "label" | "startsAt" | "endsAt", ExtArgs["result"]["timeSlot"]>
+  export type TimeSlotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registrations?: boolean | TimeSlot$registrationsArgs<ExtArgs>
+    _count?: boolean | TimeSlotCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TimeSlotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+  export type TimeSlotIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+
+  export type $TimeSlotPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TimeSlot"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      registrations: Prisma.$StudentRegistrationPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      label: string
+      startsAt: Date
+      endsAt: Date
+    }, ExtArgs["result"]["timeSlot"]>
+    composites: {}
+  }
+
+  type TimeSlotGetPayload<S extends boolean | null | undefined | TimeSlotDefaultArgs> = $Result.GetResult<Prisma.$TimeSlotPayload, S>
+
+  type TimeSlotCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TimeSlotFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TimeSlotCountAggregateInputType | true
+    }
+
+  export interface TimeSlotDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TimeSlot'], meta: { name: 'TimeSlot' } }
+    /**
+     * Find zero or one TimeSlot that matches the filter.
+     * @param {TimeSlotFindUniqueArgs} args - Arguments to find a TimeSlot
+     * @example
+     * // Get one TimeSlot
+     * const timeSlot = await prisma.timeSlot.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TimeSlotFindUniqueArgs>(args: SelectSubset<T, TimeSlotFindUniqueArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TimeSlot that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TimeSlotFindUniqueOrThrowArgs} args - Arguments to find a TimeSlot
+     * @example
+     * // Get one TimeSlot
+     * const timeSlot = await prisma.timeSlot.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TimeSlotFindUniqueOrThrowArgs>(args: SelectSubset<T, TimeSlotFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TimeSlot that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotFindFirstArgs} args - Arguments to find a TimeSlot
+     * @example
+     * // Get one TimeSlot
+     * const timeSlot = await prisma.timeSlot.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TimeSlotFindFirstArgs>(args?: SelectSubset<T, TimeSlotFindFirstArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TimeSlot that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotFindFirstOrThrowArgs} args - Arguments to find a TimeSlot
+     * @example
+     * // Get one TimeSlot
+     * const timeSlot = await prisma.timeSlot.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TimeSlotFindFirstOrThrowArgs>(args?: SelectSubset<T, TimeSlotFindFirstOrThrowArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TimeSlots that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TimeSlots
+     * const timeSlots = await prisma.timeSlot.findMany()
+     * 
+     * // Get first 10 TimeSlots
+     * const timeSlots = await prisma.timeSlot.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const timeSlotWithIdOnly = await prisma.timeSlot.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TimeSlotFindManyArgs>(args?: SelectSubset<T, TimeSlotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TimeSlot.
+     * @param {TimeSlotCreateArgs} args - Arguments to create a TimeSlot.
+     * @example
+     * // Create one TimeSlot
+     * const TimeSlot = await prisma.timeSlot.create({
+     *   data: {
+     *     // ... data to create a TimeSlot
+     *   }
+     * })
+     * 
+     */
+    create<T extends TimeSlotCreateArgs>(args: SelectSubset<T, TimeSlotCreateArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TimeSlots.
+     * @param {TimeSlotCreateManyArgs} args - Arguments to create many TimeSlots.
+     * @example
+     * // Create many TimeSlots
+     * const timeSlot = await prisma.timeSlot.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TimeSlotCreateManyArgs>(args?: SelectSubset<T, TimeSlotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TimeSlots and returns the data saved in the database.
+     * @param {TimeSlotCreateManyAndReturnArgs} args - Arguments to create many TimeSlots.
+     * @example
+     * // Create many TimeSlots
+     * const timeSlot = await prisma.timeSlot.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TimeSlots and only return the `id`
+     * const timeSlotWithIdOnly = await prisma.timeSlot.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TimeSlotCreateManyAndReturnArgs>(args?: SelectSubset<T, TimeSlotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TimeSlot.
+     * @param {TimeSlotDeleteArgs} args - Arguments to delete one TimeSlot.
+     * @example
+     * // Delete one TimeSlot
+     * const TimeSlot = await prisma.timeSlot.delete({
+     *   where: {
+     *     // ... filter to delete one TimeSlot
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TimeSlotDeleteArgs>(args: SelectSubset<T, TimeSlotDeleteArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TimeSlot.
+     * @param {TimeSlotUpdateArgs} args - Arguments to update one TimeSlot.
+     * @example
+     * // Update one TimeSlot
+     * const timeSlot = await prisma.timeSlot.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TimeSlotUpdateArgs>(args: SelectSubset<T, TimeSlotUpdateArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TimeSlots.
+     * @param {TimeSlotDeleteManyArgs} args - Arguments to filter TimeSlots to delete.
+     * @example
+     * // Delete a few TimeSlots
+     * const { count } = await prisma.timeSlot.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TimeSlotDeleteManyArgs>(args?: SelectSubset<T, TimeSlotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TimeSlots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TimeSlots
+     * const timeSlot = await prisma.timeSlot.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TimeSlotUpdateManyArgs>(args: SelectSubset<T, TimeSlotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TimeSlots and returns the data updated in the database.
+     * @param {TimeSlotUpdateManyAndReturnArgs} args - Arguments to update many TimeSlots.
+     * @example
+     * // Update many TimeSlots
+     * const timeSlot = await prisma.timeSlot.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TimeSlots and only return the `id`
+     * const timeSlotWithIdOnly = await prisma.timeSlot.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TimeSlotUpdateManyAndReturnArgs>(args: SelectSubset<T, TimeSlotUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TimeSlot.
+     * @param {TimeSlotUpsertArgs} args - Arguments to update or create a TimeSlot.
+     * @example
+     * // Update or create a TimeSlot
+     * const timeSlot = await prisma.timeSlot.upsert({
+     *   create: {
+     *     // ... data to create a TimeSlot
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TimeSlot we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TimeSlotUpsertArgs>(args: SelectSubset<T, TimeSlotUpsertArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TimeSlots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotCountArgs} args - Arguments to filter TimeSlots to count.
+     * @example
+     * // Count the number of TimeSlots
+     * const count = await prisma.timeSlot.count({
+     *   where: {
+     *     // ... the filter for the TimeSlots we want to count
+     *   }
+     * })
+    **/
+    count<T extends TimeSlotCountArgs>(
+      args?: Subset<T, TimeSlotCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TimeSlotCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TimeSlot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TimeSlotAggregateArgs>(args: Subset<T, TimeSlotAggregateArgs>): Prisma.PrismaPromise<GetTimeSlotAggregateType<T>>
+
+    /**
+     * Group by TimeSlot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TimeSlotGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TimeSlotGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TimeSlotGroupByArgs['orderBy'] }
+        : { orderBy?: TimeSlotGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TimeSlotGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTimeSlotGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TimeSlot model
+   */
+  readonly fields: TimeSlotFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TimeSlot.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TimeSlotClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    registrations<T extends TimeSlot$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, TimeSlot$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TimeSlot model
+   */
+  interface TimeSlotFieldRefs {
+    readonly id: FieldRef<"TimeSlot", 'String'>
+    readonly eventId: FieldRef<"TimeSlot", 'String'>
+    readonly label: FieldRef<"TimeSlot", 'String'>
+    readonly startsAt: FieldRef<"TimeSlot", 'DateTime'>
+    readonly endsAt: FieldRef<"TimeSlot", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TimeSlot findUnique
+   */
+  export type TimeSlotFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which TimeSlot to fetch.
+     */
+    where: TimeSlotWhereUniqueInput
+  }
+
+  /**
+   * TimeSlot findUniqueOrThrow
+   */
+  export type TimeSlotFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which TimeSlot to fetch.
+     */
+    where: TimeSlotWhereUniqueInput
+  }
+
+  /**
+   * TimeSlot findFirst
+   */
+  export type TimeSlotFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which TimeSlot to fetch.
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TimeSlots to fetch.
+     */
+    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TimeSlots.
+     */
+    cursor?: TimeSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TimeSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TimeSlots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TimeSlots.
+     */
+    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+  }
+
+  /**
+   * TimeSlot findFirstOrThrow
+   */
+  export type TimeSlotFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which TimeSlot to fetch.
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TimeSlots to fetch.
+     */
+    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TimeSlots.
+     */
+    cursor?: TimeSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TimeSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TimeSlots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TimeSlots.
+     */
+    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+  }
+
+  /**
+   * TimeSlot findMany
+   */
+  export type TimeSlotFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which TimeSlots to fetch.
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TimeSlots to fetch.
+     */
+    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TimeSlots.
+     */
+    cursor?: TimeSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TimeSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TimeSlots.
+     */
+    skip?: number
+    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+  }
+
+  /**
+   * TimeSlot create
+   */
+  export type TimeSlotCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TimeSlot.
+     */
+    data: XOR<TimeSlotCreateInput, TimeSlotUncheckedCreateInput>
+  }
+
+  /**
+   * TimeSlot createMany
+   */
+  export type TimeSlotCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TimeSlots.
+     */
+    data: TimeSlotCreateManyInput | TimeSlotCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TimeSlot createManyAndReturn
+   */
+  export type TimeSlotCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * The data used to create many TimeSlots.
+     */
+    data: TimeSlotCreateManyInput | TimeSlotCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TimeSlot update
+   */
+  export type TimeSlotUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TimeSlot.
+     */
+    data: XOR<TimeSlotUpdateInput, TimeSlotUncheckedUpdateInput>
+    /**
+     * Choose, which TimeSlot to update.
+     */
+    where: TimeSlotWhereUniqueInput
+  }
+
+  /**
+   * TimeSlot updateMany
+   */
+  export type TimeSlotUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TimeSlots.
+     */
+    data: XOR<TimeSlotUpdateManyMutationInput, TimeSlotUncheckedUpdateManyInput>
+    /**
+     * Filter which TimeSlots to update
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * Limit how many TimeSlots to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TimeSlot updateManyAndReturn
+   */
+  export type TimeSlotUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * The data used to update TimeSlots.
+     */
+    data: XOR<TimeSlotUpdateManyMutationInput, TimeSlotUncheckedUpdateManyInput>
+    /**
+     * Filter which TimeSlots to update
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * Limit how many TimeSlots to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TimeSlot upsert
+   */
+  export type TimeSlotUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TimeSlot to update in case it exists.
+     */
+    where: TimeSlotWhereUniqueInput
+    /**
+     * In case the TimeSlot found by the `where` argument doesn't exist, create a new TimeSlot with this data.
+     */
+    create: XOR<TimeSlotCreateInput, TimeSlotUncheckedCreateInput>
+    /**
+     * In case the TimeSlot was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TimeSlotUpdateInput, TimeSlotUncheckedUpdateInput>
+  }
+
+  /**
+   * TimeSlot delete
+   */
+  export type TimeSlotDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+    /**
+     * Filter which TimeSlot to delete.
+     */
+    where: TimeSlotWhereUniqueInput
+  }
+
+  /**
+   * TimeSlot deleteMany
+   */
+  export type TimeSlotDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TimeSlots to delete
+     */
+    where?: TimeSlotWhereInput
+    /**
+     * Limit how many TimeSlots to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TimeSlot.registrations
+   */
+  export type TimeSlot$registrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    where?: StudentRegistrationWhereInput
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    cursor?: StudentRegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * TimeSlot without action
+   */
+  export type TimeSlotDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TimeSlot
+     */
+    select?: TimeSlotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TimeSlot
+     */
+    omit?: TimeSlotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TimeSlotInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StudentRegistration
+   */
+
+  export type AggregateStudentRegistration = {
+    _count: StudentRegistrationCountAggregateOutputType | null
+    _min: StudentRegistrationMinAggregateOutputType | null
+    _max: StudentRegistrationMaxAggregateOutputType | null
+  }
+
+  export type StudentRegistrationMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    studentId: string | null
+    timeSlotId: string | null
+    preferredCompanyId: string | null
+    resumeObjectKey: string | null
+    resumeFileName: string | null
+    consentAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type StudentRegistrationMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    studentId: string | null
+    timeSlotId: string | null
+    preferredCompanyId: string | null
+    resumeObjectKey: string | null
+    resumeFileName: string | null
+    consentAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type StudentRegistrationCountAggregateOutputType = {
+    id: number
+    eventId: number
+    studentId: number
+    timeSlotId: number
+    preferredCompanyId: number
+    resumeObjectKey: number
+    resumeFileName: number
+    consentAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type StudentRegistrationMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    studentId?: true
+    timeSlotId?: true
+    preferredCompanyId?: true
+    resumeObjectKey?: true
+    resumeFileName?: true
+    consentAt?: true
+    createdAt?: true
+  }
+
+  export type StudentRegistrationMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    studentId?: true
+    timeSlotId?: true
+    preferredCompanyId?: true
+    resumeObjectKey?: true
+    resumeFileName?: true
+    consentAt?: true
+    createdAt?: true
+  }
+
+  export type StudentRegistrationCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    studentId?: true
+    timeSlotId?: true
+    preferredCompanyId?: true
+    resumeObjectKey?: true
+    resumeFileName?: true
+    consentAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type StudentRegistrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentRegistration to aggregate.
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentRegistrations to fetch.
+     */
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StudentRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StudentRegistrations
+    **/
+    _count?: true | StudentRegistrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StudentRegistrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StudentRegistrationMaxAggregateInputType
+  }
+
+  export type GetStudentRegistrationAggregateType<T extends StudentRegistrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateStudentRegistration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStudentRegistration[P]>
+      : GetScalarType<T[P], AggregateStudentRegistration[P]>
+  }
+
+
+
+
+  export type StudentRegistrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentRegistrationWhereInput
+    orderBy?: StudentRegistrationOrderByWithAggregationInput | StudentRegistrationOrderByWithAggregationInput[]
+    by: StudentRegistrationScalarFieldEnum[] | StudentRegistrationScalarFieldEnum
+    having?: StudentRegistrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StudentRegistrationCountAggregateInputType | true
+    _min?: StudentRegistrationMinAggregateInputType
+    _max?: StudentRegistrationMaxAggregateInputType
+  }
+
+  export type StudentRegistrationGroupByOutputType = {
+    id: string
+    eventId: string
+    studentId: string
+    timeSlotId: string
+    preferredCompanyId: string | null
+    resumeObjectKey: string | null
+    resumeFileName: string | null
+    consentAt: Date | null
+    createdAt: Date
+    _count: StudentRegistrationCountAggregateOutputType | null
+    _min: StudentRegistrationMinAggregateOutputType | null
+    _max: StudentRegistrationMaxAggregateOutputType | null
+  }
+
+  type GetStudentRegistrationGroupByPayload<T extends StudentRegistrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StudentRegistrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StudentRegistrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StudentRegistrationGroupByOutputType[P]>
+            : GetScalarType<T[P], StudentRegistrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StudentRegistrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    studentId?: boolean
+    timeSlotId?: boolean
+    preferredCompanyId?: boolean
+    resumeObjectKey?: boolean
+    resumeFileName?: boolean
+    consentAt?: boolean
+    createdAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    student?: boolean | StudentProfileDefaultArgs<ExtArgs>
+    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
+    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+  }, ExtArgs["result"]["studentRegistration"]>
+
+  export type StudentRegistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    studentId?: boolean
+    timeSlotId?: boolean
+    preferredCompanyId?: boolean
+    resumeObjectKey?: boolean
+    resumeFileName?: boolean
+    consentAt?: boolean
+    createdAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    student?: boolean | StudentProfileDefaultArgs<ExtArgs>
+    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
+    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+  }, ExtArgs["result"]["studentRegistration"]>
+
+  export type StudentRegistrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    studentId?: boolean
+    timeSlotId?: boolean
+    preferredCompanyId?: boolean
+    resumeObjectKey?: boolean
+    resumeFileName?: boolean
+    consentAt?: boolean
+    createdAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    student?: boolean | StudentProfileDefaultArgs<ExtArgs>
+    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
+    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+  }, ExtArgs["result"]["studentRegistration"]>
+
+  export type StudentRegistrationSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    studentId?: boolean
+    timeSlotId?: boolean
+    preferredCompanyId?: boolean
+    resumeObjectKey?: boolean
+    resumeFileName?: boolean
+    consentAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type StudentRegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "studentId" | "timeSlotId" | "preferredCompanyId" | "resumeObjectKey" | "resumeFileName" | "consentAt" | "createdAt", ExtArgs["result"]["studentRegistration"]>
+  export type StudentRegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    student?: boolean | StudentProfileDefaultArgs<ExtArgs>
+    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
+    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+  }
+  export type StudentRegistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    student?: boolean | StudentProfileDefaultArgs<ExtArgs>
+    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
+    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+  }
+  export type StudentRegistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    student?: boolean | StudentProfileDefaultArgs<ExtArgs>
+    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
+    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+  }
+
+  export type $StudentRegistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StudentRegistration"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      student: Prisma.$StudentProfilePayload<ExtArgs>
+      timeSlot: Prisma.$TimeSlotPayload<ExtArgs>
+      preferredCompany: Prisma.$CompanyPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      studentId: string
+      timeSlotId: string
+      preferredCompanyId: string | null
+      resumeObjectKey: string | null
+      resumeFileName: string | null
+      consentAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["studentRegistration"]>
+    composites: {}
+  }
+
+  type StudentRegistrationGetPayload<S extends boolean | null | undefined | StudentRegistrationDefaultArgs> = $Result.GetResult<Prisma.$StudentRegistrationPayload, S>
+
+  type StudentRegistrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StudentRegistrationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StudentRegistrationCountAggregateInputType | true
+    }
+
+  export interface StudentRegistrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StudentRegistration'], meta: { name: 'StudentRegistration' } }
+    /**
+     * Find zero or one StudentRegistration that matches the filter.
+     * @param {StudentRegistrationFindUniqueArgs} args - Arguments to find a StudentRegistration
+     * @example
+     * // Get one StudentRegistration
+     * const studentRegistration = await prisma.studentRegistration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StudentRegistrationFindUniqueArgs>(args: SelectSubset<T, StudentRegistrationFindUniqueArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StudentRegistration that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StudentRegistrationFindUniqueOrThrowArgs} args - Arguments to find a StudentRegistration
+     * @example
+     * // Get one StudentRegistration
+     * const studentRegistration = await prisma.studentRegistration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StudentRegistrationFindUniqueOrThrowArgs>(args: SelectSubset<T, StudentRegistrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentRegistration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationFindFirstArgs} args - Arguments to find a StudentRegistration
+     * @example
+     * // Get one StudentRegistration
+     * const studentRegistration = await prisma.studentRegistration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StudentRegistrationFindFirstArgs>(args?: SelectSubset<T, StudentRegistrationFindFirstArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentRegistration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationFindFirstOrThrowArgs} args - Arguments to find a StudentRegistration
+     * @example
+     * // Get one StudentRegistration
+     * const studentRegistration = await prisma.studentRegistration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StudentRegistrationFindFirstOrThrowArgs>(args?: SelectSubset<T, StudentRegistrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StudentRegistrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StudentRegistrations
+     * const studentRegistrations = await prisma.studentRegistration.findMany()
+     * 
+     * // Get first 10 StudentRegistrations
+     * const studentRegistrations = await prisma.studentRegistration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const studentRegistrationWithIdOnly = await prisma.studentRegistration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StudentRegistrationFindManyArgs>(args?: SelectSubset<T, StudentRegistrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StudentRegistration.
+     * @param {StudentRegistrationCreateArgs} args - Arguments to create a StudentRegistration.
+     * @example
+     * // Create one StudentRegistration
+     * const StudentRegistration = await prisma.studentRegistration.create({
+     *   data: {
+     *     // ... data to create a StudentRegistration
+     *   }
+     * })
+     * 
+     */
+    create<T extends StudentRegistrationCreateArgs>(args: SelectSubset<T, StudentRegistrationCreateArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StudentRegistrations.
+     * @param {StudentRegistrationCreateManyArgs} args - Arguments to create many StudentRegistrations.
+     * @example
+     * // Create many StudentRegistrations
+     * const studentRegistration = await prisma.studentRegistration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StudentRegistrationCreateManyArgs>(args?: SelectSubset<T, StudentRegistrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StudentRegistrations and returns the data saved in the database.
+     * @param {StudentRegistrationCreateManyAndReturnArgs} args - Arguments to create many StudentRegistrations.
+     * @example
+     * // Create many StudentRegistrations
+     * const studentRegistration = await prisma.studentRegistration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StudentRegistrations and only return the `id`
+     * const studentRegistrationWithIdOnly = await prisma.studentRegistration.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StudentRegistrationCreateManyAndReturnArgs>(args?: SelectSubset<T, StudentRegistrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StudentRegistration.
+     * @param {StudentRegistrationDeleteArgs} args - Arguments to delete one StudentRegistration.
+     * @example
+     * // Delete one StudentRegistration
+     * const StudentRegistration = await prisma.studentRegistration.delete({
+     *   where: {
+     *     // ... filter to delete one StudentRegistration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StudentRegistrationDeleteArgs>(args: SelectSubset<T, StudentRegistrationDeleteArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StudentRegistration.
+     * @param {StudentRegistrationUpdateArgs} args - Arguments to update one StudentRegistration.
+     * @example
+     * // Update one StudentRegistration
+     * const studentRegistration = await prisma.studentRegistration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StudentRegistrationUpdateArgs>(args: SelectSubset<T, StudentRegistrationUpdateArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StudentRegistrations.
+     * @param {StudentRegistrationDeleteManyArgs} args - Arguments to filter StudentRegistrations to delete.
+     * @example
+     * // Delete a few StudentRegistrations
+     * const { count } = await prisma.studentRegistration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StudentRegistrationDeleteManyArgs>(args?: SelectSubset<T, StudentRegistrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentRegistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StudentRegistrations
+     * const studentRegistration = await prisma.studentRegistration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StudentRegistrationUpdateManyArgs>(args: SelectSubset<T, StudentRegistrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentRegistrations and returns the data updated in the database.
+     * @param {StudentRegistrationUpdateManyAndReturnArgs} args - Arguments to update many StudentRegistrations.
+     * @example
+     * // Update many StudentRegistrations
+     * const studentRegistration = await prisma.studentRegistration.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StudentRegistrations and only return the `id`
+     * const studentRegistrationWithIdOnly = await prisma.studentRegistration.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StudentRegistrationUpdateManyAndReturnArgs>(args: SelectSubset<T, StudentRegistrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StudentRegistration.
+     * @param {StudentRegistrationUpsertArgs} args - Arguments to update or create a StudentRegistration.
+     * @example
+     * // Update or create a StudentRegistration
+     * const studentRegistration = await prisma.studentRegistration.upsert({
+     *   create: {
+     *     // ... data to create a StudentRegistration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StudentRegistration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StudentRegistrationUpsertArgs>(args: SelectSubset<T, StudentRegistrationUpsertArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StudentRegistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationCountArgs} args - Arguments to filter StudentRegistrations to count.
+     * @example
+     * // Count the number of StudentRegistrations
+     * const count = await prisma.studentRegistration.count({
+     *   where: {
+     *     // ... the filter for the StudentRegistrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends StudentRegistrationCountArgs>(
+      args?: Subset<T, StudentRegistrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StudentRegistrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StudentRegistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StudentRegistrationAggregateArgs>(args: Subset<T, StudentRegistrationAggregateArgs>): Prisma.PrismaPromise<GetStudentRegistrationAggregateType<T>>
+
+    /**
+     * Group by StudentRegistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentRegistrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StudentRegistrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StudentRegistrationGroupByArgs['orderBy'] }
+        : { orderBy?: StudentRegistrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StudentRegistrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentRegistrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StudentRegistration model
+   */
+  readonly fields: StudentRegistrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StudentRegistration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StudentRegistrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    student<T extends StudentProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StudentProfileDefaultArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    timeSlot<T extends TimeSlotDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TimeSlotDefaultArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    preferredCompany<T extends StudentRegistration$preferredCompanyArgs<ExtArgs> = {}>(args?: Subset<T, StudentRegistration$preferredCompanyArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StudentRegistration model
+   */
+  interface StudentRegistrationFieldRefs {
+    readonly id: FieldRef<"StudentRegistration", 'String'>
+    readonly eventId: FieldRef<"StudentRegistration", 'String'>
+    readonly studentId: FieldRef<"StudentRegistration", 'String'>
+    readonly timeSlotId: FieldRef<"StudentRegistration", 'String'>
+    readonly preferredCompanyId: FieldRef<"StudentRegistration", 'String'>
+    readonly resumeObjectKey: FieldRef<"StudentRegistration", 'String'>
+    readonly resumeFileName: FieldRef<"StudentRegistration", 'String'>
+    readonly consentAt: FieldRef<"StudentRegistration", 'DateTime'>
+    readonly createdAt: FieldRef<"StudentRegistration", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StudentRegistration findUnique
+   */
+  export type StudentRegistrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentRegistration to fetch.
+     */
+    where: StudentRegistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentRegistration findUniqueOrThrow
+   */
+  export type StudentRegistrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentRegistration to fetch.
+     */
+    where: StudentRegistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentRegistration findFirst
+   */
+  export type StudentRegistrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentRegistration to fetch.
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentRegistrations to fetch.
+     */
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentRegistrations.
+     */
+    cursor?: StudentRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentRegistrations.
+     */
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentRegistration findFirstOrThrow
+   */
+  export type StudentRegistrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentRegistration to fetch.
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentRegistrations to fetch.
+     */
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentRegistrations.
+     */
+    cursor?: StudentRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentRegistrations.
+     */
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentRegistration findMany
+   */
+  export type StudentRegistrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentRegistrations to fetch.
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentRegistrations to fetch.
+     */
+    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StudentRegistrations.
+     */
+    cursor?: StudentRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentRegistrations.
+     */
+    skip?: number
+    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentRegistration create
+   */
+  export type StudentRegistrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StudentRegistration.
+     */
+    data: XOR<StudentRegistrationCreateInput, StudentRegistrationUncheckedCreateInput>
+  }
+
+  /**
+   * StudentRegistration createMany
+   */
+  export type StudentRegistrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StudentRegistrations.
+     */
+    data: StudentRegistrationCreateManyInput | StudentRegistrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StudentRegistration createManyAndReturn
+   */
+  export type StudentRegistrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * The data used to create many StudentRegistrations.
+     */
+    data: StudentRegistrationCreateManyInput | StudentRegistrationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentRegistration update
+   */
+  export type StudentRegistrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StudentRegistration.
+     */
+    data: XOR<StudentRegistrationUpdateInput, StudentRegistrationUncheckedUpdateInput>
+    /**
+     * Choose, which StudentRegistration to update.
+     */
+    where: StudentRegistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentRegistration updateMany
+   */
+  export type StudentRegistrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StudentRegistrations.
+     */
+    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentRegistrations to update
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * Limit how many StudentRegistrations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentRegistration updateManyAndReturn
+   */
+  export type StudentRegistrationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * The data used to update StudentRegistrations.
+     */
+    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentRegistrations to update
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * Limit how many StudentRegistrations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentRegistration upsert
+   */
+  export type StudentRegistrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StudentRegistration to update in case it exists.
+     */
+    where: StudentRegistrationWhereUniqueInput
+    /**
+     * In case the StudentRegistration found by the `where` argument doesn't exist, create a new StudentRegistration with this data.
+     */
+    create: XOR<StudentRegistrationCreateInput, StudentRegistrationUncheckedCreateInput>
+    /**
+     * In case the StudentRegistration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StudentRegistrationUpdateInput, StudentRegistrationUncheckedUpdateInput>
+  }
+
+  /**
+   * StudentRegistration delete
+   */
+  export type StudentRegistrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter which StudentRegistration to delete.
+     */
+    where: StudentRegistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentRegistration deleteMany
+   */
+  export type StudentRegistrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentRegistrations to delete
+     */
+    where?: StudentRegistrationWhereInput
+    /**
+     * Limit how many StudentRegistrations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentRegistration.preferredCompany
+   */
+  export type StudentRegistration$preferredCompanyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Company
+     */
+    select?: CompanySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Company
+     */
+    omit?: CompanyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyInclude<ExtArgs> | null
+    where?: CompanyWhereInput
+  }
+
+  /**
+   * StudentRegistration without action
+   */
+  export type StudentRegistrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentRegistration
+     */
+    select?: StudentRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentRegistration
+     */
+    omit?: StudentRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentRegistrationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SponsorshipHold
+   */
+
+  export type AggregateSponsorshipHold = {
+    _count: SponsorshipHoldCountAggregateOutputType | null
+    _avg: SponsorshipHoldAvgAggregateOutputType | null
+    _sum: SponsorshipHoldSumAggregateOutputType | null
+    _min: SponsorshipHoldMinAggregateOutputType | null
+    _max: SponsorshipHoldMaxAggregateOutputType | null
+  }
+
+  export type SponsorshipHoldAvgAggregateOutputType = {
+    tables: number | null
+  }
+
+  export type SponsorshipHoldSumAggregateOutputType = {
+    tables: number | null
+  }
+
+  export type SponsorshipHoldMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    companyId: string | null
+    tier: $Enums.SponsorshipTier | null
+    tables: number | null
+    expiresAt: Date | null
+    status: $Enums.HoldStatus | null
+  }
+
+  export type SponsorshipHoldMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    companyId: string | null
+    tier: $Enums.SponsorshipTier | null
+    tables: number | null
+    expiresAt: Date | null
+    status: $Enums.HoldStatus | null
+  }
+
+  export type SponsorshipHoldCountAggregateOutputType = {
+    id: number
+    eventId: number
+    companyId: number
+    tier: number
+    tables: number
+    expiresAt: number
+    status: number
+    _all: number
+  }
+
+
+  export type SponsorshipHoldAvgAggregateInputType = {
+    tables?: true
+  }
+
+  export type SponsorshipHoldSumAggregateInputType = {
+    tables?: true
+  }
+
+  export type SponsorshipHoldMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    companyId?: true
+    tier?: true
+    tables?: true
+    expiresAt?: true
+    status?: true
+  }
+
+  export type SponsorshipHoldMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    companyId?: true
+    tier?: true
+    tables?: true
+    expiresAt?: true
+    status?: true
+  }
+
+  export type SponsorshipHoldCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    companyId?: true
+    tier?: true
+    tables?: true
+    expiresAt?: true
+    status?: true
+    _all?: true
+  }
+
+  export type SponsorshipHoldAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SponsorshipHold to aggregate.
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SponsorshipHolds to fetch.
+     */
+    orderBy?: SponsorshipHoldOrderByWithRelationInput | SponsorshipHoldOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SponsorshipHoldWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SponsorshipHolds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SponsorshipHolds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SponsorshipHolds
+    **/
+    _count?: true | SponsorshipHoldCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SponsorshipHoldAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SponsorshipHoldSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SponsorshipHoldMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SponsorshipHoldMaxAggregateInputType
+  }
+
+  export type GetSponsorshipHoldAggregateType<T extends SponsorshipHoldAggregateArgs> = {
+        [P in keyof T & keyof AggregateSponsorshipHold]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSponsorshipHold[P]>
+      : GetScalarType<T[P], AggregateSponsorshipHold[P]>
+  }
+
+
+
+
+  export type SponsorshipHoldGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SponsorshipHoldWhereInput
+    orderBy?: SponsorshipHoldOrderByWithAggregationInput | SponsorshipHoldOrderByWithAggregationInput[]
+    by: SponsorshipHoldScalarFieldEnum[] | SponsorshipHoldScalarFieldEnum
+    having?: SponsorshipHoldScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SponsorshipHoldCountAggregateInputType | true
+    _avg?: SponsorshipHoldAvgAggregateInputType
+    _sum?: SponsorshipHoldSumAggregateInputType
+    _min?: SponsorshipHoldMinAggregateInputType
+    _max?: SponsorshipHoldMaxAggregateInputType
+  }
+
+  export type SponsorshipHoldGroupByOutputType = {
+    id: string
+    eventId: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date
+    status: $Enums.HoldStatus
+    _count: SponsorshipHoldCountAggregateOutputType | null
+    _avg: SponsorshipHoldAvgAggregateOutputType | null
+    _sum: SponsorshipHoldSumAggregateOutputType | null
+    _min: SponsorshipHoldMinAggregateOutputType | null
+    _max: SponsorshipHoldMaxAggregateOutputType | null
+  }
+
+  type GetSponsorshipHoldGroupByPayload<T extends SponsorshipHoldGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SponsorshipHoldGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SponsorshipHoldGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SponsorshipHoldGroupByOutputType[P]>
+            : GetScalarType<T[P], SponsorshipHoldGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SponsorshipHoldSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    expiresAt?: boolean
+    status?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sponsorshipHold"]>
+
+  export type SponsorshipHoldSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    expiresAt?: boolean
+    status?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sponsorshipHold"]>
+
+  export type SponsorshipHoldSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    expiresAt?: boolean
+    status?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sponsorshipHold"]>
+
+  export type SponsorshipHoldSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    expiresAt?: boolean
+    status?: boolean
+  }
+
+  export type SponsorshipHoldOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "companyId" | "tier" | "tables" | "expiresAt" | "status", ExtArgs["result"]["sponsorshipHold"]>
+  export type SponsorshipHoldInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type SponsorshipHoldIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type SponsorshipHoldIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $SponsorshipHoldPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SponsorshipHold"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      companyId: string
+      tier: $Enums.SponsorshipTier
+      tables: number
+      expiresAt: Date
+      status: $Enums.HoldStatus
+    }, ExtArgs["result"]["sponsorshipHold"]>
+    composites: {}
+  }
+
+  type SponsorshipHoldGetPayload<S extends boolean | null | undefined | SponsorshipHoldDefaultArgs> = $Result.GetResult<Prisma.$SponsorshipHoldPayload, S>
+
+  type SponsorshipHoldCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SponsorshipHoldFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SponsorshipHoldCountAggregateInputType | true
+    }
+
+  export interface SponsorshipHoldDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SponsorshipHold'], meta: { name: 'SponsorshipHold' } }
+    /**
+     * Find zero or one SponsorshipHold that matches the filter.
+     * @param {SponsorshipHoldFindUniqueArgs} args - Arguments to find a SponsorshipHold
+     * @example
+     * // Get one SponsorshipHold
+     * const sponsorshipHold = await prisma.sponsorshipHold.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SponsorshipHoldFindUniqueArgs>(args: SelectSubset<T, SponsorshipHoldFindUniqueArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SponsorshipHold that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SponsorshipHoldFindUniqueOrThrowArgs} args - Arguments to find a SponsorshipHold
+     * @example
+     * // Get one SponsorshipHold
+     * const sponsorshipHold = await prisma.sponsorshipHold.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SponsorshipHoldFindUniqueOrThrowArgs>(args: SelectSubset<T, SponsorshipHoldFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SponsorshipHold that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldFindFirstArgs} args - Arguments to find a SponsorshipHold
+     * @example
+     * // Get one SponsorshipHold
+     * const sponsorshipHold = await prisma.sponsorshipHold.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SponsorshipHoldFindFirstArgs>(args?: SelectSubset<T, SponsorshipHoldFindFirstArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SponsorshipHold that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldFindFirstOrThrowArgs} args - Arguments to find a SponsorshipHold
+     * @example
+     * // Get one SponsorshipHold
+     * const sponsorshipHold = await prisma.sponsorshipHold.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SponsorshipHoldFindFirstOrThrowArgs>(args?: SelectSubset<T, SponsorshipHoldFindFirstOrThrowArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SponsorshipHolds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SponsorshipHolds
+     * const sponsorshipHolds = await prisma.sponsorshipHold.findMany()
+     * 
+     * // Get first 10 SponsorshipHolds
+     * const sponsorshipHolds = await prisma.sponsorshipHold.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sponsorshipHoldWithIdOnly = await prisma.sponsorshipHold.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SponsorshipHoldFindManyArgs>(args?: SelectSubset<T, SponsorshipHoldFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SponsorshipHold.
+     * @param {SponsorshipHoldCreateArgs} args - Arguments to create a SponsorshipHold.
+     * @example
+     * // Create one SponsorshipHold
+     * const SponsorshipHold = await prisma.sponsorshipHold.create({
+     *   data: {
+     *     // ... data to create a SponsorshipHold
+     *   }
+     * })
+     * 
+     */
+    create<T extends SponsorshipHoldCreateArgs>(args: SelectSubset<T, SponsorshipHoldCreateArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SponsorshipHolds.
+     * @param {SponsorshipHoldCreateManyArgs} args - Arguments to create many SponsorshipHolds.
+     * @example
+     * // Create many SponsorshipHolds
+     * const sponsorshipHold = await prisma.sponsorshipHold.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SponsorshipHoldCreateManyArgs>(args?: SelectSubset<T, SponsorshipHoldCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SponsorshipHolds and returns the data saved in the database.
+     * @param {SponsorshipHoldCreateManyAndReturnArgs} args - Arguments to create many SponsorshipHolds.
+     * @example
+     * // Create many SponsorshipHolds
+     * const sponsorshipHold = await prisma.sponsorshipHold.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SponsorshipHolds and only return the `id`
+     * const sponsorshipHoldWithIdOnly = await prisma.sponsorshipHold.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SponsorshipHoldCreateManyAndReturnArgs>(args?: SelectSubset<T, SponsorshipHoldCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SponsorshipHold.
+     * @param {SponsorshipHoldDeleteArgs} args - Arguments to delete one SponsorshipHold.
+     * @example
+     * // Delete one SponsorshipHold
+     * const SponsorshipHold = await prisma.sponsorshipHold.delete({
+     *   where: {
+     *     // ... filter to delete one SponsorshipHold
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SponsorshipHoldDeleteArgs>(args: SelectSubset<T, SponsorshipHoldDeleteArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SponsorshipHold.
+     * @param {SponsorshipHoldUpdateArgs} args - Arguments to update one SponsorshipHold.
+     * @example
+     * // Update one SponsorshipHold
+     * const sponsorshipHold = await prisma.sponsorshipHold.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SponsorshipHoldUpdateArgs>(args: SelectSubset<T, SponsorshipHoldUpdateArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SponsorshipHolds.
+     * @param {SponsorshipHoldDeleteManyArgs} args - Arguments to filter SponsorshipHolds to delete.
+     * @example
+     * // Delete a few SponsorshipHolds
+     * const { count } = await prisma.sponsorshipHold.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SponsorshipHoldDeleteManyArgs>(args?: SelectSubset<T, SponsorshipHoldDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SponsorshipHolds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SponsorshipHolds
+     * const sponsorshipHold = await prisma.sponsorshipHold.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SponsorshipHoldUpdateManyArgs>(args: SelectSubset<T, SponsorshipHoldUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SponsorshipHolds and returns the data updated in the database.
+     * @param {SponsorshipHoldUpdateManyAndReturnArgs} args - Arguments to update many SponsorshipHolds.
+     * @example
+     * // Update many SponsorshipHolds
+     * const sponsorshipHold = await prisma.sponsorshipHold.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SponsorshipHolds and only return the `id`
+     * const sponsorshipHoldWithIdOnly = await prisma.sponsorshipHold.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SponsorshipHoldUpdateManyAndReturnArgs>(args: SelectSubset<T, SponsorshipHoldUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SponsorshipHold.
+     * @param {SponsorshipHoldUpsertArgs} args - Arguments to update or create a SponsorshipHold.
+     * @example
+     * // Update or create a SponsorshipHold
+     * const sponsorshipHold = await prisma.sponsorshipHold.upsert({
+     *   create: {
+     *     // ... data to create a SponsorshipHold
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SponsorshipHold we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SponsorshipHoldUpsertArgs>(args: SelectSubset<T, SponsorshipHoldUpsertArgs<ExtArgs>>): Prisma__SponsorshipHoldClient<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SponsorshipHolds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldCountArgs} args - Arguments to filter SponsorshipHolds to count.
+     * @example
+     * // Count the number of SponsorshipHolds
+     * const count = await prisma.sponsorshipHold.count({
+     *   where: {
+     *     // ... the filter for the SponsorshipHolds we want to count
+     *   }
+     * })
+    **/
+    count<T extends SponsorshipHoldCountArgs>(
+      args?: Subset<T, SponsorshipHoldCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SponsorshipHoldCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SponsorshipHold.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SponsorshipHoldAggregateArgs>(args: Subset<T, SponsorshipHoldAggregateArgs>): Prisma.PrismaPromise<GetSponsorshipHoldAggregateType<T>>
+
+    /**
+     * Group by SponsorshipHold.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipHoldGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SponsorshipHoldGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SponsorshipHoldGroupByArgs['orderBy'] }
+        : { orderBy?: SponsorshipHoldGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SponsorshipHoldGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSponsorshipHoldGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SponsorshipHold model
+   */
+  readonly fields: SponsorshipHoldFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SponsorshipHold.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SponsorshipHoldClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SponsorshipHold model
+   */
+  interface SponsorshipHoldFieldRefs {
+    readonly id: FieldRef<"SponsorshipHold", 'String'>
+    readonly eventId: FieldRef<"SponsorshipHold", 'String'>
+    readonly companyId: FieldRef<"SponsorshipHold", 'String'>
+    readonly tier: FieldRef<"SponsorshipHold", 'SponsorshipTier'>
+    readonly tables: FieldRef<"SponsorshipHold", 'Int'>
+    readonly expiresAt: FieldRef<"SponsorshipHold", 'DateTime'>
+    readonly status: FieldRef<"SponsorshipHold", 'HoldStatus'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SponsorshipHold findUnique
+   */
+  export type SponsorshipHoldFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * Filter, which SponsorshipHold to fetch.
+     */
+    where: SponsorshipHoldWhereUniqueInput
+  }
+
+  /**
+   * SponsorshipHold findUniqueOrThrow
+   */
+  export type SponsorshipHoldFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * Filter, which SponsorshipHold to fetch.
+     */
+    where: SponsorshipHoldWhereUniqueInput
+  }
+
+  /**
+   * SponsorshipHold findFirst
+   */
+  export type SponsorshipHoldFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * Filter, which SponsorshipHold to fetch.
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SponsorshipHolds to fetch.
+     */
+    orderBy?: SponsorshipHoldOrderByWithRelationInput | SponsorshipHoldOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SponsorshipHolds.
+     */
+    cursor?: SponsorshipHoldWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SponsorshipHolds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SponsorshipHolds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SponsorshipHolds.
+     */
+    distinct?: SponsorshipHoldScalarFieldEnum | SponsorshipHoldScalarFieldEnum[]
+  }
+
+  /**
+   * SponsorshipHold findFirstOrThrow
+   */
+  export type SponsorshipHoldFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * Filter, which SponsorshipHold to fetch.
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SponsorshipHolds to fetch.
+     */
+    orderBy?: SponsorshipHoldOrderByWithRelationInput | SponsorshipHoldOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SponsorshipHolds.
+     */
+    cursor?: SponsorshipHoldWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SponsorshipHolds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SponsorshipHolds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SponsorshipHolds.
+     */
+    distinct?: SponsorshipHoldScalarFieldEnum | SponsorshipHoldScalarFieldEnum[]
+  }
+
+  /**
+   * SponsorshipHold findMany
+   */
+  export type SponsorshipHoldFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * Filter, which SponsorshipHolds to fetch.
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SponsorshipHolds to fetch.
+     */
+    orderBy?: SponsorshipHoldOrderByWithRelationInput | SponsorshipHoldOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SponsorshipHolds.
+     */
+    cursor?: SponsorshipHoldWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SponsorshipHolds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SponsorshipHolds.
+     */
+    skip?: number
+    distinct?: SponsorshipHoldScalarFieldEnum | SponsorshipHoldScalarFieldEnum[]
+  }
+
+  /**
+   * SponsorshipHold create
+   */
+  export type SponsorshipHoldCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SponsorshipHold.
+     */
+    data: XOR<SponsorshipHoldCreateInput, SponsorshipHoldUncheckedCreateInput>
+  }
+
+  /**
+   * SponsorshipHold createMany
+   */
+  export type SponsorshipHoldCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SponsorshipHolds.
+     */
+    data: SponsorshipHoldCreateManyInput | SponsorshipHoldCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SponsorshipHold createManyAndReturn
+   */
+  export type SponsorshipHoldCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * The data used to create many SponsorshipHolds.
+     */
+    data: SponsorshipHoldCreateManyInput | SponsorshipHoldCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SponsorshipHold update
+   */
+  export type SponsorshipHoldUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SponsorshipHold.
+     */
+    data: XOR<SponsorshipHoldUpdateInput, SponsorshipHoldUncheckedUpdateInput>
+    /**
+     * Choose, which SponsorshipHold to update.
+     */
+    where: SponsorshipHoldWhereUniqueInput
+  }
+
+  /**
+   * SponsorshipHold updateMany
+   */
+  export type SponsorshipHoldUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SponsorshipHolds.
+     */
+    data: XOR<SponsorshipHoldUpdateManyMutationInput, SponsorshipHoldUncheckedUpdateManyInput>
+    /**
+     * Filter which SponsorshipHolds to update
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * Limit how many SponsorshipHolds to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SponsorshipHold updateManyAndReturn
+   */
+  export type SponsorshipHoldUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * The data used to update SponsorshipHolds.
+     */
+    data: XOR<SponsorshipHoldUpdateManyMutationInput, SponsorshipHoldUncheckedUpdateManyInput>
+    /**
+     * Filter which SponsorshipHolds to update
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * Limit how many SponsorshipHolds to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SponsorshipHold upsert
+   */
+  export type SponsorshipHoldUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SponsorshipHold to update in case it exists.
+     */
+    where: SponsorshipHoldWhereUniqueInput
+    /**
+     * In case the SponsorshipHold found by the `where` argument doesn't exist, create a new SponsorshipHold with this data.
+     */
+    create: XOR<SponsorshipHoldCreateInput, SponsorshipHoldUncheckedCreateInput>
+    /**
+     * In case the SponsorshipHold was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SponsorshipHoldUpdateInput, SponsorshipHoldUncheckedUpdateInput>
+  }
+
+  /**
+   * SponsorshipHold delete
+   */
+  export type SponsorshipHoldDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+    /**
+     * Filter which SponsorshipHold to delete.
+     */
+    where: SponsorshipHoldWhereUniqueInput
+  }
+
+  /**
+   * SponsorshipHold deleteMany
+   */
+  export type SponsorshipHoldDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SponsorshipHolds to delete
+     */
+    where?: SponsorshipHoldWhereInput
+    /**
+     * Limit how many SponsorshipHolds to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SponsorshipHold without action
+   */
+  export type SponsorshipHoldDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SponsorshipHold
+     */
+    select?: SponsorshipHoldSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SponsorshipHold
+     */
+    omit?: SponsorshipHoldOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipHoldInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Sponsorship
+   */
+
+  export type AggregateSponsorship = {
+    _count: SponsorshipCountAggregateOutputType | null
+    _avg: SponsorshipAvgAggregateOutputType | null
+    _sum: SponsorshipSumAggregateOutputType | null
+    _min: SponsorshipMinAggregateOutputType | null
+    _max: SponsorshipMaxAggregateOutputType | null
+  }
+
+  export type SponsorshipAvgAggregateOutputType = {
+    tables: number | null
+  }
+
+  export type SponsorshipSumAggregateOutputType = {
+    tables: number | null
+  }
+
+  export type SponsorshipMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    companyId: string | null
+    tier: $Enums.SponsorshipTier | null
+    tables: number | null
+    squarePaymentId: string | null
+    paidAt: Date | null
+  }
+
+  export type SponsorshipMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    companyId: string | null
+    tier: $Enums.SponsorshipTier | null
+    tables: number | null
+    squarePaymentId: string | null
+    paidAt: Date | null
+  }
+
+  export type SponsorshipCountAggregateOutputType = {
+    id: number
+    eventId: number
+    companyId: number
+    tier: number
+    tables: number
+    squarePaymentId: number
+    paidAt: number
+    _all: number
+  }
+
+
+  export type SponsorshipAvgAggregateInputType = {
+    tables?: true
+  }
+
+  export type SponsorshipSumAggregateInputType = {
+    tables?: true
+  }
+
+  export type SponsorshipMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    companyId?: true
+    tier?: true
+    tables?: true
+    squarePaymentId?: true
+    paidAt?: true
+  }
+
+  export type SponsorshipMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    companyId?: true
+    tier?: true
+    tables?: true
+    squarePaymentId?: true
+    paidAt?: true
+  }
+
+  export type SponsorshipCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    companyId?: true
+    tier?: true
+    tables?: true
+    squarePaymentId?: true
+    paidAt?: true
+    _all?: true
+  }
+
+  export type SponsorshipAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Sponsorship to aggregate.
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sponsorships to fetch.
+     */
+    orderBy?: SponsorshipOrderByWithRelationInput | SponsorshipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SponsorshipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sponsorships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sponsorships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Sponsorships
+    **/
+    _count?: true | SponsorshipCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SponsorshipAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SponsorshipSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SponsorshipMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SponsorshipMaxAggregateInputType
+  }
+
+  export type GetSponsorshipAggregateType<T extends SponsorshipAggregateArgs> = {
+        [P in keyof T & keyof AggregateSponsorship]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSponsorship[P]>
+      : GetScalarType<T[P], AggregateSponsorship[P]>
+  }
+
+
+
+
+  export type SponsorshipGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SponsorshipWhereInput
+    orderBy?: SponsorshipOrderByWithAggregationInput | SponsorshipOrderByWithAggregationInput[]
+    by: SponsorshipScalarFieldEnum[] | SponsorshipScalarFieldEnum
+    having?: SponsorshipScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SponsorshipCountAggregateInputType | true
+    _avg?: SponsorshipAvgAggregateInputType
+    _sum?: SponsorshipSumAggregateInputType
+    _min?: SponsorshipMinAggregateInputType
+    _max?: SponsorshipMaxAggregateInputType
+  }
+
+  export type SponsorshipGroupByOutputType = {
+    id: string
+    eventId: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId: string | null
+    paidAt: Date | null
+    _count: SponsorshipCountAggregateOutputType | null
+    _avg: SponsorshipAvgAggregateOutputType | null
+    _sum: SponsorshipSumAggregateOutputType | null
+    _min: SponsorshipMinAggregateOutputType | null
+    _max: SponsorshipMaxAggregateOutputType | null
+  }
+
+  type GetSponsorshipGroupByPayload<T extends SponsorshipGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SponsorshipGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SponsorshipGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SponsorshipGroupByOutputType[P]>
+            : GetScalarType<T[P], SponsorshipGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SponsorshipSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    squarePaymentId?: boolean
+    paidAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sponsorship"]>
+
+  export type SponsorshipSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    squarePaymentId?: boolean
+    paidAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sponsorship"]>
+
+  export type SponsorshipSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    squarePaymentId?: boolean
+    paidAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sponsorship"]>
+
+  export type SponsorshipSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    companyId?: boolean
+    tier?: boolean
+    tables?: boolean
+    squarePaymentId?: boolean
+    paidAt?: boolean
+  }
+
+  export type SponsorshipOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "companyId" | "tier" | "tables" | "squarePaymentId" | "paidAt", ExtArgs["result"]["sponsorship"]>
+  export type SponsorshipInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type SponsorshipIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type SponsorshipIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $SponsorshipPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Sponsorship"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      companyId: string
+      tier: $Enums.SponsorshipTier
+      tables: number
+      squarePaymentId: string | null
+      paidAt: Date | null
+    }, ExtArgs["result"]["sponsorship"]>
+    composites: {}
+  }
+
+  type SponsorshipGetPayload<S extends boolean | null | undefined | SponsorshipDefaultArgs> = $Result.GetResult<Prisma.$SponsorshipPayload, S>
+
+  type SponsorshipCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SponsorshipFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SponsorshipCountAggregateInputType | true
+    }
+
+  export interface SponsorshipDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Sponsorship'], meta: { name: 'Sponsorship' } }
+    /**
+     * Find zero or one Sponsorship that matches the filter.
+     * @param {SponsorshipFindUniqueArgs} args - Arguments to find a Sponsorship
+     * @example
+     * // Get one Sponsorship
+     * const sponsorship = await prisma.sponsorship.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SponsorshipFindUniqueArgs>(args: SelectSubset<T, SponsorshipFindUniqueArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Sponsorship that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SponsorshipFindUniqueOrThrowArgs} args - Arguments to find a Sponsorship
+     * @example
+     * // Get one Sponsorship
+     * const sponsorship = await prisma.sponsorship.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SponsorshipFindUniqueOrThrowArgs>(args: SelectSubset<T, SponsorshipFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Sponsorship that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipFindFirstArgs} args - Arguments to find a Sponsorship
+     * @example
+     * // Get one Sponsorship
+     * const sponsorship = await prisma.sponsorship.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SponsorshipFindFirstArgs>(args?: SelectSubset<T, SponsorshipFindFirstArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Sponsorship that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipFindFirstOrThrowArgs} args - Arguments to find a Sponsorship
+     * @example
+     * // Get one Sponsorship
+     * const sponsorship = await prisma.sponsorship.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SponsorshipFindFirstOrThrowArgs>(args?: SelectSubset<T, SponsorshipFindFirstOrThrowArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Sponsorships that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Sponsorships
+     * const sponsorships = await prisma.sponsorship.findMany()
+     * 
+     * // Get first 10 Sponsorships
+     * const sponsorships = await prisma.sponsorship.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sponsorshipWithIdOnly = await prisma.sponsorship.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SponsorshipFindManyArgs>(args?: SelectSubset<T, SponsorshipFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Sponsorship.
+     * @param {SponsorshipCreateArgs} args - Arguments to create a Sponsorship.
+     * @example
+     * // Create one Sponsorship
+     * const Sponsorship = await prisma.sponsorship.create({
+     *   data: {
+     *     // ... data to create a Sponsorship
+     *   }
+     * })
+     * 
+     */
+    create<T extends SponsorshipCreateArgs>(args: SelectSubset<T, SponsorshipCreateArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Sponsorships.
+     * @param {SponsorshipCreateManyArgs} args - Arguments to create many Sponsorships.
+     * @example
+     * // Create many Sponsorships
+     * const sponsorship = await prisma.sponsorship.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SponsorshipCreateManyArgs>(args?: SelectSubset<T, SponsorshipCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Sponsorships and returns the data saved in the database.
+     * @param {SponsorshipCreateManyAndReturnArgs} args - Arguments to create many Sponsorships.
+     * @example
+     * // Create many Sponsorships
+     * const sponsorship = await prisma.sponsorship.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Sponsorships and only return the `id`
+     * const sponsorshipWithIdOnly = await prisma.sponsorship.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SponsorshipCreateManyAndReturnArgs>(args?: SelectSubset<T, SponsorshipCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Sponsorship.
+     * @param {SponsorshipDeleteArgs} args - Arguments to delete one Sponsorship.
+     * @example
+     * // Delete one Sponsorship
+     * const Sponsorship = await prisma.sponsorship.delete({
+     *   where: {
+     *     // ... filter to delete one Sponsorship
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SponsorshipDeleteArgs>(args: SelectSubset<T, SponsorshipDeleteArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Sponsorship.
+     * @param {SponsorshipUpdateArgs} args - Arguments to update one Sponsorship.
+     * @example
+     * // Update one Sponsorship
+     * const sponsorship = await prisma.sponsorship.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SponsorshipUpdateArgs>(args: SelectSubset<T, SponsorshipUpdateArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Sponsorships.
+     * @param {SponsorshipDeleteManyArgs} args - Arguments to filter Sponsorships to delete.
+     * @example
+     * // Delete a few Sponsorships
+     * const { count } = await prisma.sponsorship.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SponsorshipDeleteManyArgs>(args?: SelectSubset<T, SponsorshipDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Sponsorships.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Sponsorships
+     * const sponsorship = await prisma.sponsorship.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SponsorshipUpdateManyArgs>(args: SelectSubset<T, SponsorshipUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Sponsorships and returns the data updated in the database.
+     * @param {SponsorshipUpdateManyAndReturnArgs} args - Arguments to update many Sponsorships.
+     * @example
+     * // Update many Sponsorships
+     * const sponsorship = await prisma.sponsorship.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Sponsorships and only return the `id`
+     * const sponsorshipWithIdOnly = await prisma.sponsorship.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SponsorshipUpdateManyAndReturnArgs>(args: SelectSubset<T, SponsorshipUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Sponsorship.
+     * @param {SponsorshipUpsertArgs} args - Arguments to update or create a Sponsorship.
+     * @example
+     * // Update or create a Sponsorship
+     * const sponsorship = await prisma.sponsorship.upsert({
+     *   create: {
+     *     // ... data to create a Sponsorship
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Sponsorship we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SponsorshipUpsertArgs>(args: SelectSubset<T, SponsorshipUpsertArgs<ExtArgs>>): Prisma__SponsorshipClient<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Sponsorships.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipCountArgs} args - Arguments to filter Sponsorships to count.
+     * @example
+     * // Count the number of Sponsorships
+     * const count = await prisma.sponsorship.count({
+     *   where: {
+     *     // ... the filter for the Sponsorships we want to count
+     *   }
+     * })
+    **/
+    count<T extends SponsorshipCountArgs>(
+      args?: Subset<T, SponsorshipCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SponsorshipCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Sponsorship.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SponsorshipAggregateArgs>(args: Subset<T, SponsorshipAggregateArgs>): Prisma.PrismaPromise<GetSponsorshipAggregateType<T>>
+
+    /**
+     * Group by Sponsorship.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SponsorshipGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SponsorshipGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SponsorshipGroupByArgs['orderBy'] }
+        : { orderBy?: SponsorshipGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SponsorshipGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSponsorshipGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Sponsorship model
+   */
+  readonly fields: SponsorshipFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Sponsorship.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SponsorshipClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Sponsorship model
+   */
+  interface SponsorshipFieldRefs {
+    readonly id: FieldRef<"Sponsorship", 'String'>
+    readonly eventId: FieldRef<"Sponsorship", 'String'>
+    readonly companyId: FieldRef<"Sponsorship", 'String'>
+    readonly tier: FieldRef<"Sponsorship", 'SponsorshipTier'>
+    readonly tables: FieldRef<"Sponsorship", 'Int'>
+    readonly squarePaymentId: FieldRef<"Sponsorship", 'String'>
+    readonly paidAt: FieldRef<"Sponsorship", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Sponsorship findUnique
+   */
+  export type SponsorshipFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * Filter, which Sponsorship to fetch.
+     */
+    where: SponsorshipWhereUniqueInput
+  }
+
+  /**
+   * Sponsorship findUniqueOrThrow
+   */
+  export type SponsorshipFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * Filter, which Sponsorship to fetch.
+     */
+    where: SponsorshipWhereUniqueInput
+  }
+
+  /**
+   * Sponsorship findFirst
+   */
+  export type SponsorshipFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * Filter, which Sponsorship to fetch.
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sponsorships to fetch.
+     */
+    orderBy?: SponsorshipOrderByWithRelationInput | SponsorshipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Sponsorships.
+     */
+    cursor?: SponsorshipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sponsorships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sponsorships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Sponsorships.
+     */
+    distinct?: SponsorshipScalarFieldEnum | SponsorshipScalarFieldEnum[]
+  }
+
+  /**
+   * Sponsorship findFirstOrThrow
+   */
+  export type SponsorshipFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * Filter, which Sponsorship to fetch.
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sponsorships to fetch.
+     */
+    orderBy?: SponsorshipOrderByWithRelationInput | SponsorshipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Sponsorships.
+     */
+    cursor?: SponsorshipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sponsorships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sponsorships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Sponsorships.
+     */
+    distinct?: SponsorshipScalarFieldEnum | SponsorshipScalarFieldEnum[]
+  }
+
+  /**
+   * Sponsorship findMany
+   */
+  export type SponsorshipFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * Filter, which Sponsorships to fetch.
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sponsorships to fetch.
+     */
+    orderBy?: SponsorshipOrderByWithRelationInput | SponsorshipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Sponsorships.
+     */
+    cursor?: SponsorshipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sponsorships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sponsorships.
+     */
+    skip?: number
+    distinct?: SponsorshipScalarFieldEnum | SponsorshipScalarFieldEnum[]
+  }
+
+  /**
+   * Sponsorship create
+   */
+  export type SponsorshipCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Sponsorship.
+     */
+    data: XOR<SponsorshipCreateInput, SponsorshipUncheckedCreateInput>
+  }
+
+  /**
+   * Sponsorship createMany
+   */
+  export type SponsorshipCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Sponsorships.
+     */
+    data: SponsorshipCreateManyInput | SponsorshipCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Sponsorship createManyAndReturn
+   */
+  export type SponsorshipCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * The data used to create many Sponsorships.
+     */
+    data: SponsorshipCreateManyInput | SponsorshipCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Sponsorship update
+   */
+  export type SponsorshipUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Sponsorship.
+     */
+    data: XOR<SponsorshipUpdateInput, SponsorshipUncheckedUpdateInput>
+    /**
+     * Choose, which Sponsorship to update.
+     */
+    where: SponsorshipWhereUniqueInput
+  }
+
+  /**
+   * Sponsorship updateMany
+   */
+  export type SponsorshipUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Sponsorships.
+     */
+    data: XOR<SponsorshipUpdateManyMutationInput, SponsorshipUncheckedUpdateManyInput>
+    /**
+     * Filter which Sponsorships to update
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * Limit how many Sponsorships to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Sponsorship updateManyAndReturn
+   */
+  export type SponsorshipUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * The data used to update Sponsorships.
+     */
+    data: XOR<SponsorshipUpdateManyMutationInput, SponsorshipUncheckedUpdateManyInput>
+    /**
+     * Filter which Sponsorships to update
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * Limit how many Sponsorships to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Sponsorship upsert
+   */
+  export type SponsorshipUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Sponsorship to update in case it exists.
+     */
+    where: SponsorshipWhereUniqueInput
+    /**
+     * In case the Sponsorship found by the `where` argument doesn't exist, create a new Sponsorship with this data.
+     */
+    create: XOR<SponsorshipCreateInput, SponsorshipUncheckedCreateInput>
+    /**
+     * In case the Sponsorship was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SponsorshipUpdateInput, SponsorshipUncheckedUpdateInput>
+  }
+
+  /**
+   * Sponsorship delete
+   */
+  export type SponsorshipDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+    /**
+     * Filter which Sponsorship to delete.
+     */
+    where: SponsorshipWhereUniqueInput
+  }
+
+  /**
+   * Sponsorship deleteMany
+   */
+  export type SponsorshipDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Sponsorships to delete
+     */
+    where?: SponsorshipWhereInput
+    /**
+     * Limit how many Sponsorships to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Sponsorship without action
+   */
+  export type SponsorshipDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Sponsorship
+     */
+    select?: SponsorshipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Sponsorship
+     */
+    omit?: SponsorshipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SponsorshipInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -6764,7 +16796,8 @@ export namespace Prisma {
     name: 'name',
     email: 'email',
     emailVerified: 'emailVerified',
-    image: 'image'
+    image: 'image',
+    role: 'role'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -6777,6 +16810,102 @@ export namespace Prisma {
   };
 
   export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
+
+
+  export const StudentProfileScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    fullName: 'fullName',
+    gradYear: 'gradYear',
+    major: 'major'
+  };
+
+  export type StudentProfileScalarFieldEnum = (typeof StudentProfileScalarFieldEnum)[keyof typeof StudentProfileScalarFieldEnum]
+
+
+  export const EmployerProfileScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    fullName: 'fullName',
+    title: 'title',
+    phone: 'phone',
+    companyId: 'companyId'
+  };
+
+  export type EmployerProfileScalarFieldEnum = (typeof EmployerProfileScalarFieldEnum)[keyof typeof EmployerProfileScalarFieldEnum]
+
+
+  export const CompanyScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    website: 'website',
+    emailDomain: 'emailDomain'
+  };
+
+  export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
+
+
+  export const EventScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt',
+    totalTables: 'totalTables'
+  };
+
+  export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
+
+
+  export const TimeSlotScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    label: 'label',
+    startsAt: 'startsAt',
+    endsAt: 'endsAt'
+  };
+
+  export type TimeSlotScalarFieldEnum = (typeof TimeSlotScalarFieldEnum)[keyof typeof TimeSlotScalarFieldEnum]
+
+
+  export const StudentRegistrationScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    studentId: 'studentId',
+    timeSlotId: 'timeSlotId',
+    preferredCompanyId: 'preferredCompanyId',
+    resumeObjectKey: 'resumeObjectKey',
+    resumeFileName: 'resumeFileName',
+    consentAt: 'consentAt',
+    createdAt: 'createdAt'
+  };
+
+  export type StudentRegistrationScalarFieldEnum = (typeof StudentRegistrationScalarFieldEnum)[keyof typeof StudentRegistrationScalarFieldEnum]
+
+
+  export const SponsorshipHoldScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    companyId: 'companyId',
+    tier: 'tier',
+    tables: 'tables',
+    expiresAt: 'expiresAt',
+    status: 'status'
+  };
+
+  export type SponsorshipHoldScalarFieldEnum = (typeof SponsorshipHoldScalarFieldEnum)[keyof typeof SponsorshipHoldScalarFieldEnum]
+
+
+  export const SponsorshipScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    companyId: 'companyId',
+    tier: 'tier',
+    tables: 'tables',
+    squarePaymentId: 'squarePaymentId',
+    paidAt: 'paidAt'
+  };
+
+  export type SponsorshipScalarFieldEnum = (typeof SponsorshipScalarFieldEnum)[keyof typeof SponsorshipScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6847,6 +16976,48 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Role'
+   */
+  export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
+    
+
+
+  /**
+   * Reference to a field of type 'Role[]'
+   */
+  export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SponsorshipTier'
+   */
+  export type EnumSponsorshipTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SponsorshipTier'>
+    
+
+
+  /**
+   * Reference to a field of type 'SponsorshipTier[]'
+   */
+  export type ListEnumSponsorshipTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SponsorshipTier[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'HoldStatus'
+   */
+  export type EnumHoldStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HoldStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'HoldStatus[]'
+   */
+  export type ListEnumHoldStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HoldStatus[]'>
     
 
 
@@ -7081,8 +17252,11 @@ export namespace Prisma {
     email?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     image?: StringNullableFilter<"User"> | string | null
+    role?: EnumRoleFilter<"User"> | $Enums.Role
     accounts?: AccountListRelationFilter
     sessions?: SessionListRelationFilter
+    student?: XOR<StudentProfileNullableScalarRelationFilter, StudentProfileWhereInput> | null
+    employer?: XOR<EmployerProfileNullableScalarRelationFilter, EmployerProfileWhereInput> | null
     posts?: PostListRelationFilter
   }
 
@@ -7092,8 +17266,11 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
     image?: SortOrderInput | SortOrder
+    role?: SortOrder
     accounts?: AccountOrderByRelationAggregateInput
     sessions?: SessionOrderByRelationAggregateInput
+    student?: StudentProfileOrderByWithRelationInput
+    employer?: EmployerProfileOrderByWithRelationInput
     posts?: PostOrderByRelationAggregateInput
   }
 
@@ -7106,8 +17283,11 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     image?: StringNullableFilter<"User"> | string | null
+    role?: EnumRoleFilter<"User"> | $Enums.Role
     accounts?: AccountListRelationFilter
     sessions?: SessionListRelationFilter
+    student?: XOR<StudentProfileNullableScalarRelationFilter, StudentProfileWhereInput> | null
+    employer?: XOR<EmployerProfileNullableScalarRelationFilter, EmployerProfileWhereInput> | null
     posts?: PostListRelationFilter
   }, "id" | "email">
 
@@ -7117,6 +17297,7 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
     image?: SortOrderInput | SortOrder
+    role?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
@@ -7131,6 +17312,7 @@ export namespace Prisma {
     email?: StringNullableWithAggregatesFilter<"User"> | string | null
     emailVerified?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     image?: StringNullableWithAggregatesFilter<"User"> | string | null
+    role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   }
 
   export type VerificationTokenWhereInput = {
@@ -7174,6 +17356,539 @@ export namespace Prisma {
     identifier?: StringWithAggregatesFilter<"VerificationToken"> | string
     token?: StringWithAggregatesFilter<"VerificationToken"> | string
     expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
+  }
+
+  export type StudentProfileWhereInput = {
+    AND?: StudentProfileWhereInput | StudentProfileWhereInput[]
+    OR?: StudentProfileWhereInput[]
+    NOT?: StudentProfileWhereInput | StudentProfileWhereInput[]
+    id?: StringFilter<"StudentProfile"> | string
+    userId?: StringFilter<"StudentProfile"> | string
+    fullName?: StringFilter<"StudentProfile"> | string
+    gradYear?: IntNullableFilter<"StudentProfile"> | number | null
+    major?: StringNullableFilter<"StudentProfile"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    registrations?: StudentRegistrationListRelationFilter
+  }
+
+  export type StudentProfileOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    gradYear?: SortOrderInput | SortOrder
+    major?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+    registrations?: StudentRegistrationOrderByRelationAggregateInput
+  }
+
+  export type StudentProfileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: StudentProfileWhereInput | StudentProfileWhereInput[]
+    OR?: StudentProfileWhereInput[]
+    NOT?: StudentProfileWhereInput | StudentProfileWhereInput[]
+    fullName?: StringFilter<"StudentProfile"> | string
+    gradYear?: IntNullableFilter<"StudentProfile"> | number | null
+    major?: StringNullableFilter<"StudentProfile"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    registrations?: StudentRegistrationListRelationFilter
+  }, "id" | "userId">
+
+  export type StudentProfileOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    gradYear?: SortOrderInput | SortOrder
+    major?: SortOrderInput | SortOrder
+    _count?: StudentProfileCountOrderByAggregateInput
+    _avg?: StudentProfileAvgOrderByAggregateInput
+    _max?: StudentProfileMaxOrderByAggregateInput
+    _min?: StudentProfileMinOrderByAggregateInput
+    _sum?: StudentProfileSumOrderByAggregateInput
+  }
+
+  export type StudentProfileScalarWhereWithAggregatesInput = {
+    AND?: StudentProfileScalarWhereWithAggregatesInput | StudentProfileScalarWhereWithAggregatesInput[]
+    OR?: StudentProfileScalarWhereWithAggregatesInput[]
+    NOT?: StudentProfileScalarWhereWithAggregatesInput | StudentProfileScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StudentProfile"> | string
+    userId?: StringWithAggregatesFilter<"StudentProfile"> | string
+    fullName?: StringWithAggregatesFilter<"StudentProfile"> | string
+    gradYear?: IntNullableWithAggregatesFilter<"StudentProfile"> | number | null
+    major?: StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
+  }
+
+  export type EmployerProfileWhereInput = {
+    AND?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
+    OR?: EmployerProfileWhereInput[]
+    NOT?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
+    id?: StringFilter<"EmployerProfile"> | string
+    userId?: StringFilter<"EmployerProfile"> | string
+    fullName?: StringFilter<"EmployerProfile"> | string
+    title?: StringNullableFilter<"EmployerProfile"> | string | null
+    phone?: StringNullableFilter<"EmployerProfile"> | string | null
+    companyId?: StringFilter<"EmployerProfile"> | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }
+
+  export type EmployerProfileOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    title?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    companyId?: SortOrder
+    user?: UserOrderByWithRelationInput
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
+    OR?: EmployerProfileWhereInput[]
+    NOT?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
+    fullName?: StringFilter<"EmployerProfile"> | string
+    title?: StringNullableFilter<"EmployerProfile"> | string | null
+    phone?: StringNullableFilter<"EmployerProfile"> | string | null
+    companyId?: StringFilter<"EmployerProfile"> | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }, "id" | "userId">
+
+  export type EmployerProfileOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    title?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    companyId?: SortOrder
+    _count?: EmployerProfileCountOrderByAggregateInput
+    _max?: EmployerProfileMaxOrderByAggregateInput
+    _min?: EmployerProfileMinOrderByAggregateInput
+  }
+
+  export type EmployerProfileScalarWhereWithAggregatesInput = {
+    AND?: EmployerProfileScalarWhereWithAggregatesInput | EmployerProfileScalarWhereWithAggregatesInput[]
+    OR?: EmployerProfileScalarWhereWithAggregatesInput[]
+    NOT?: EmployerProfileScalarWhereWithAggregatesInput | EmployerProfileScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EmployerProfile"> | string
+    userId?: StringWithAggregatesFilter<"EmployerProfile"> | string
+    fullName?: StringWithAggregatesFilter<"EmployerProfile"> | string
+    title?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    phone?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    companyId?: StringWithAggregatesFilter<"EmployerProfile"> | string
+  }
+
+  export type CompanyWhereInput = {
+    AND?: CompanyWhereInput | CompanyWhereInput[]
+    OR?: CompanyWhereInput[]
+    NOT?: CompanyWhereInput | CompanyWhereInput[]
+    id?: StringFilter<"Company"> | string
+    name?: StringFilter<"Company"> | string
+    website?: StringNullableFilter<"Company"> | string | null
+    emailDomain?: StringNullableFilter<"Company"> | string | null
+    employers?: EmployerProfileListRelationFilter
+    preferredBy?: StudentRegistrationListRelationFilter
+    holds?: SponsorshipHoldListRelationFilter
+    sponsorships?: SponsorshipListRelationFilter
+  }
+
+  export type CompanyOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    website?: SortOrderInput | SortOrder
+    emailDomain?: SortOrderInput | SortOrder
+    employers?: EmployerProfileOrderByRelationAggregateInput
+    preferredBy?: StudentRegistrationOrderByRelationAggregateInput
+    holds?: SponsorshipHoldOrderByRelationAggregateInput
+    sponsorships?: SponsorshipOrderByRelationAggregateInput
+  }
+
+  export type CompanyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    emailDomain?: string
+    AND?: CompanyWhereInput | CompanyWhereInput[]
+    OR?: CompanyWhereInput[]
+    NOT?: CompanyWhereInput | CompanyWhereInput[]
+    name?: StringFilter<"Company"> | string
+    website?: StringNullableFilter<"Company"> | string | null
+    employers?: EmployerProfileListRelationFilter
+    preferredBy?: StudentRegistrationListRelationFilter
+    holds?: SponsorshipHoldListRelationFilter
+    sponsorships?: SponsorshipListRelationFilter
+  }, "id" | "emailDomain">
+
+  export type CompanyOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    website?: SortOrderInput | SortOrder
+    emailDomain?: SortOrderInput | SortOrder
+    _count?: CompanyCountOrderByAggregateInput
+    _max?: CompanyMaxOrderByAggregateInput
+    _min?: CompanyMinOrderByAggregateInput
+  }
+
+  export type CompanyScalarWhereWithAggregatesInput = {
+    AND?: CompanyScalarWhereWithAggregatesInput | CompanyScalarWhereWithAggregatesInput[]
+    OR?: CompanyScalarWhereWithAggregatesInput[]
+    NOT?: CompanyScalarWhereWithAggregatesInput | CompanyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Company"> | string
+    name?: StringWithAggregatesFilter<"Company"> | string
+    website?: StringNullableWithAggregatesFilter<"Company"> | string | null
+    emailDomain?: StringNullableWithAggregatesFilter<"Company"> | string | null
+  }
+
+  export type EventWhereInput = {
+    AND?: EventWhereInput | EventWhereInput[]
+    OR?: EventWhereInput[]
+    NOT?: EventWhereInput | EventWhereInput[]
+    id?: StringFilter<"Event"> | string
+    name?: StringFilter<"Event"> | string
+    startsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    totalTables?: IntFilter<"Event"> | number
+    timeSlots?: TimeSlotListRelationFilter
+    registrations?: StudentRegistrationListRelationFilter
+    holds?: SponsorshipHoldListRelationFilter
+    sponsorships?: SponsorshipListRelationFilter
+  }
+
+  export type EventOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    startsAt?: SortOrderInput | SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    totalTables?: SortOrder
+    timeSlots?: TimeSlotOrderByRelationAggregateInput
+    registrations?: StudentRegistrationOrderByRelationAggregateInput
+    holds?: SponsorshipHoldOrderByRelationAggregateInput
+    sponsorships?: SponsorshipOrderByRelationAggregateInput
+  }
+
+  export type EventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EventWhereInput | EventWhereInput[]
+    OR?: EventWhereInput[]
+    NOT?: EventWhereInput | EventWhereInput[]
+    name?: StringFilter<"Event"> | string
+    startsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    endsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    totalTables?: IntFilter<"Event"> | number
+    timeSlots?: TimeSlotListRelationFilter
+    registrations?: StudentRegistrationListRelationFilter
+    holds?: SponsorshipHoldListRelationFilter
+    sponsorships?: SponsorshipListRelationFilter
+  }, "id">
+
+  export type EventOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    startsAt?: SortOrderInput | SortOrder
+    endsAt?: SortOrderInput | SortOrder
+    totalTables?: SortOrder
+    _count?: EventCountOrderByAggregateInput
+    _avg?: EventAvgOrderByAggregateInput
+    _max?: EventMaxOrderByAggregateInput
+    _min?: EventMinOrderByAggregateInput
+    _sum?: EventSumOrderByAggregateInput
+  }
+
+  export type EventScalarWhereWithAggregatesInput = {
+    AND?: EventScalarWhereWithAggregatesInput | EventScalarWhereWithAggregatesInput[]
+    OR?: EventScalarWhereWithAggregatesInput[]
+    NOT?: EventScalarWhereWithAggregatesInput | EventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Event"> | string
+    name?: StringWithAggregatesFilter<"Event"> | string
+    startsAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    endsAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    totalTables?: IntWithAggregatesFilter<"Event"> | number
+  }
+
+  export type TimeSlotWhereInput = {
+    AND?: TimeSlotWhereInput | TimeSlotWhereInput[]
+    OR?: TimeSlotWhereInput[]
+    NOT?: TimeSlotWhereInput | TimeSlotWhereInput[]
+    id?: StringFilter<"TimeSlot"> | string
+    eventId?: StringFilter<"TimeSlot"> | string
+    label?: StringFilter<"TimeSlot"> | string
+    startsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+    endsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    registrations?: StudentRegistrationListRelationFilter
+  }
+
+  export type TimeSlotOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    label?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    event?: EventOrderByWithRelationInput
+    registrations?: StudentRegistrationOrderByRelationAggregateInput
+  }
+
+  export type TimeSlotWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    eventId_startsAt?: TimeSlotEventIdStartsAtCompoundUniqueInput
+    AND?: TimeSlotWhereInput | TimeSlotWhereInput[]
+    OR?: TimeSlotWhereInput[]
+    NOT?: TimeSlotWhereInput | TimeSlotWhereInput[]
+    eventId?: StringFilter<"TimeSlot"> | string
+    label?: StringFilter<"TimeSlot"> | string
+    startsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+    endsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    registrations?: StudentRegistrationListRelationFilter
+  }, "id" | "eventId_startsAt">
+
+  export type TimeSlotOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    label?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    _count?: TimeSlotCountOrderByAggregateInput
+    _max?: TimeSlotMaxOrderByAggregateInput
+    _min?: TimeSlotMinOrderByAggregateInput
+  }
+
+  export type TimeSlotScalarWhereWithAggregatesInput = {
+    AND?: TimeSlotScalarWhereWithAggregatesInput | TimeSlotScalarWhereWithAggregatesInput[]
+    OR?: TimeSlotScalarWhereWithAggregatesInput[]
+    NOT?: TimeSlotScalarWhereWithAggregatesInput | TimeSlotScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TimeSlot"> | string
+    eventId?: StringWithAggregatesFilter<"TimeSlot"> | string
+    label?: StringWithAggregatesFilter<"TimeSlot"> | string
+    startsAt?: DateTimeWithAggregatesFilter<"TimeSlot"> | Date | string
+    endsAt?: DateTimeWithAggregatesFilter<"TimeSlot"> | Date | string
+  }
+
+  export type StudentRegistrationWhereInput = {
+    AND?: StudentRegistrationWhereInput | StudentRegistrationWhereInput[]
+    OR?: StudentRegistrationWhereInput[]
+    NOT?: StudentRegistrationWhereInput | StudentRegistrationWhereInput[]
+    id?: StringFilter<"StudentRegistration"> | string
+    eventId?: StringFilter<"StudentRegistration"> | string
+    studentId?: StringFilter<"StudentRegistration"> | string
+    timeSlotId?: StringFilter<"StudentRegistration"> | string
+    preferredCompanyId?: StringNullableFilter<"StudentRegistration"> | string | null
+    resumeObjectKey?: StringNullableFilter<"StudentRegistration"> | string | null
+    resumeFileName?: StringNullableFilter<"StudentRegistration"> | string | null
+    consentAt?: DateTimeNullableFilter<"StudentRegistration"> | Date | string | null
+    createdAt?: DateTimeFilter<"StudentRegistration"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    student?: XOR<StudentProfileScalarRelationFilter, StudentProfileWhereInput>
+    timeSlot?: XOR<TimeSlotScalarRelationFilter, TimeSlotWhereInput>
+    preferredCompany?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
+  }
+
+  export type StudentRegistrationOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    studentId?: SortOrder
+    timeSlotId?: SortOrder
+    preferredCompanyId?: SortOrderInput | SortOrder
+    resumeObjectKey?: SortOrderInput | SortOrder
+    resumeFileName?: SortOrderInput | SortOrder
+    consentAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    event?: EventOrderByWithRelationInput
+    student?: StudentProfileOrderByWithRelationInput
+    timeSlot?: TimeSlotOrderByWithRelationInput
+    preferredCompany?: CompanyOrderByWithRelationInput
+  }
+
+  export type StudentRegistrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    eventId_studentId?: StudentRegistrationEventIdStudentIdCompoundUniqueInput
+    AND?: StudentRegistrationWhereInput | StudentRegistrationWhereInput[]
+    OR?: StudentRegistrationWhereInput[]
+    NOT?: StudentRegistrationWhereInput | StudentRegistrationWhereInput[]
+    eventId?: StringFilter<"StudentRegistration"> | string
+    studentId?: StringFilter<"StudentRegistration"> | string
+    timeSlotId?: StringFilter<"StudentRegistration"> | string
+    preferredCompanyId?: StringNullableFilter<"StudentRegistration"> | string | null
+    resumeObjectKey?: StringNullableFilter<"StudentRegistration"> | string | null
+    resumeFileName?: StringNullableFilter<"StudentRegistration"> | string | null
+    consentAt?: DateTimeNullableFilter<"StudentRegistration"> | Date | string | null
+    createdAt?: DateTimeFilter<"StudentRegistration"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    student?: XOR<StudentProfileScalarRelationFilter, StudentProfileWhereInput>
+    timeSlot?: XOR<TimeSlotScalarRelationFilter, TimeSlotWhereInput>
+    preferredCompany?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
+  }, "id" | "eventId_studentId">
+
+  export type StudentRegistrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    studentId?: SortOrder
+    timeSlotId?: SortOrder
+    preferredCompanyId?: SortOrderInput | SortOrder
+    resumeObjectKey?: SortOrderInput | SortOrder
+    resumeFileName?: SortOrderInput | SortOrder
+    consentAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: StudentRegistrationCountOrderByAggregateInput
+    _max?: StudentRegistrationMaxOrderByAggregateInput
+    _min?: StudentRegistrationMinOrderByAggregateInput
+  }
+
+  export type StudentRegistrationScalarWhereWithAggregatesInput = {
+    AND?: StudentRegistrationScalarWhereWithAggregatesInput | StudentRegistrationScalarWhereWithAggregatesInput[]
+    OR?: StudentRegistrationScalarWhereWithAggregatesInput[]
+    NOT?: StudentRegistrationScalarWhereWithAggregatesInput | StudentRegistrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StudentRegistration"> | string
+    eventId?: StringWithAggregatesFilter<"StudentRegistration"> | string
+    studentId?: StringWithAggregatesFilter<"StudentRegistration"> | string
+    timeSlotId?: StringWithAggregatesFilter<"StudentRegistration"> | string
+    preferredCompanyId?: StringNullableWithAggregatesFilter<"StudentRegistration"> | string | null
+    resumeObjectKey?: StringNullableWithAggregatesFilter<"StudentRegistration"> | string | null
+    resumeFileName?: StringNullableWithAggregatesFilter<"StudentRegistration"> | string | null
+    consentAt?: DateTimeNullableWithAggregatesFilter<"StudentRegistration"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"StudentRegistration"> | Date | string
+  }
+
+  export type SponsorshipHoldWhereInput = {
+    AND?: SponsorshipHoldWhereInput | SponsorshipHoldWhereInput[]
+    OR?: SponsorshipHoldWhereInput[]
+    NOT?: SponsorshipHoldWhereInput | SponsorshipHoldWhereInput[]
+    id?: StringFilter<"SponsorshipHold"> | string
+    eventId?: StringFilter<"SponsorshipHold"> | string
+    companyId?: StringFilter<"SponsorshipHold"> | string
+    tier?: EnumSponsorshipTierFilter<"SponsorshipHold"> | $Enums.SponsorshipTier
+    tables?: IntFilter<"SponsorshipHold"> | number
+    expiresAt?: DateTimeFilter<"SponsorshipHold"> | Date | string
+    status?: EnumHoldStatusFilter<"SponsorshipHold"> | $Enums.HoldStatus
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }
+
+  export type SponsorshipHoldOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    expiresAt?: SortOrder
+    status?: SortOrder
+    event?: EventOrderByWithRelationInput
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type SponsorshipHoldWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SponsorshipHoldWhereInput | SponsorshipHoldWhereInput[]
+    OR?: SponsorshipHoldWhereInput[]
+    NOT?: SponsorshipHoldWhereInput | SponsorshipHoldWhereInput[]
+    eventId?: StringFilter<"SponsorshipHold"> | string
+    companyId?: StringFilter<"SponsorshipHold"> | string
+    tier?: EnumSponsorshipTierFilter<"SponsorshipHold"> | $Enums.SponsorshipTier
+    tables?: IntFilter<"SponsorshipHold"> | number
+    expiresAt?: DateTimeFilter<"SponsorshipHold"> | Date | string
+    status?: EnumHoldStatusFilter<"SponsorshipHold"> | $Enums.HoldStatus
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }, "id">
+
+  export type SponsorshipHoldOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    expiresAt?: SortOrder
+    status?: SortOrder
+    _count?: SponsorshipHoldCountOrderByAggregateInput
+    _avg?: SponsorshipHoldAvgOrderByAggregateInput
+    _max?: SponsorshipHoldMaxOrderByAggregateInput
+    _min?: SponsorshipHoldMinOrderByAggregateInput
+    _sum?: SponsorshipHoldSumOrderByAggregateInput
+  }
+
+  export type SponsorshipHoldScalarWhereWithAggregatesInput = {
+    AND?: SponsorshipHoldScalarWhereWithAggregatesInput | SponsorshipHoldScalarWhereWithAggregatesInput[]
+    OR?: SponsorshipHoldScalarWhereWithAggregatesInput[]
+    NOT?: SponsorshipHoldScalarWhereWithAggregatesInput | SponsorshipHoldScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SponsorshipHold"> | string
+    eventId?: StringWithAggregatesFilter<"SponsorshipHold"> | string
+    companyId?: StringWithAggregatesFilter<"SponsorshipHold"> | string
+    tier?: EnumSponsorshipTierWithAggregatesFilter<"SponsorshipHold"> | $Enums.SponsorshipTier
+    tables?: IntWithAggregatesFilter<"SponsorshipHold"> | number
+    expiresAt?: DateTimeWithAggregatesFilter<"SponsorshipHold"> | Date | string
+    status?: EnumHoldStatusWithAggregatesFilter<"SponsorshipHold"> | $Enums.HoldStatus
+  }
+
+  export type SponsorshipWhereInput = {
+    AND?: SponsorshipWhereInput | SponsorshipWhereInput[]
+    OR?: SponsorshipWhereInput[]
+    NOT?: SponsorshipWhereInput | SponsorshipWhereInput[]
+    id?: StringFilter<"Sponsorship"> | string
+    eventId?: StringFilter<"Sponsorship"> | string
+    companyId?: StringFilter<"Sponsorship"> | string
+    tier?: EnumSponsorshipTierFilter<"Sponsorship"> | $Enums.SponsorshipTier
+    tables?: IntFilter<"Sponsorship"> | number
+    squarePaymentId?: StringNullableFilter<"Sponsorship"> | string | null
+    paidAt?: DateTimeNullableFilter<"Sponsorship"> | Date | string | null
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }
+
+  export type SponsorshipOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    squarePaymentId?: SortOrderInput | SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    event?: EventOrderByWithRelationInput
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type SponsorshipWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    eventId_companyId?: SponsorshipEventIdCompanyIdCompoundUniqueInput
+    AND?: SponsorshipWhereInput | SponsorshipWhereInput[]
+    OR?: SponsorshipWhereInput[]
+    NOT?: SponsorshipWhereInput | SponsorshipWhereInput[]
+    eventId?: StringFilter<"Sponsorship"> | string
+    companyId?: StringFilter<"Sponsorship"> | string
+    tier?: EnumSponsorshipTierFilter<"Sponsorship"> | $Enums.SponsorshipTier
+    tables?: IntFilter<"Sponsorship"> | number
+    squarePaymentId?: StringNullableFilter<"Sponsorship"> | string | null
+    paidAt?: DateTimeNullableFilter<"Sponsorship"> | Date | string | null
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }, "id" | "eventId_companyId">
+
+  export type SponsorshipOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    squarePaymentId?: SortOrderInput | SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    _count?: SponsorshipCountOrderByAggregateInput
+    _avg?: SponsorshipAvgOrderByAggregateInput
+    _max?: SponsorshipMaxOrderByAggregateInput
+    _min?: SponsorshipMinOrderByAggregateInput
+    _sum?: SponsorshipSumOrderByAggregateInput
+  }
+
+  export type SponsorshipScalarWhereWithAggregatesInput = {
+    AND?: SponsorshipScalarWhereWithAggregatesInput | SponsorshipScalarWhereWithAggregatesInput[]
+    OR?: SponsorshipScalarWhereWithAggregatesInput[]
+    NOT?: SponsorshipScalarWhereWithAggregatesInput | SponsorshipScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Sponsorship"> | string
+    eventId?: StringWithAggregatesFilter<"Sponsorship"> | string
+    companyId?: StringWithAggregatesFilter<"Sponsorship"> | string
+    tier?: EnumSponsorshipTierWithAggregatesFilter<"Sponsorship"> | $Enums.SponsorshipTier
+    tables?: IntWithAggregatesFilter<"Sponsorship"> | number
+    squarePaymentId?: StringNullableWithAggregatesFilter<"Sponsorship"> | string | null
+    paidAt?: DateTimeNullableWithAggregatesFilter<"Sponsorship"> | Date | string | null
   }
 
   export type PostCreateInput = {
@@ -7393,8 +18108,11 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    student?: StudentProfileCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileCreateNestedOneWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
   }
 
@@ -7404,8 +18122,11 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileUncheckedCreateNestedOneWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
@@ -7415,8 +18136,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUpdateOneWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
   }
 
@@ -7426,8 +18150,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
@@ -7437,6 +18164,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
   }
 
   export type UserUpdateManyMutationInput = {
@@ -7445,6 +18173,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -7453,6 +18182,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
   export type VerificationTokenCreateInput = {
@@ -7495,6 +18225,538 @@ export namespace Prisma {
     identifier?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expires?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentProfileCreateInput = {
+    id?: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+    user: UserCreateNestedOneWithoutStudentInput
+    registrations?: StudentRegistrationCreateNestedManyWithoutStudentInput
+  }
+
+  export type StudentProfileUncheckedCreateInput = {
+    id?: string
+    userId: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutStudentInput
+  }
+
+  export type StudentProfileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutStudentNestedInput
+    registrations?: StudentRegistrationUpdateManyWithoutStudentNestedInput
+  }
+
+  export type StudentProfileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutStudentNestedInput
+  }
+
+  export type StudentProfileCreateManyInput = {
+    id?: string
+    userId: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+  }
+
+  export type StudentProfileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StudentProfileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type EmployerProfileCreateInput = {
+    id?: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+    user: UserCreateNestedOneWithoutEmployerInput
+    company: CompanyCreateNestedOneWithoutEmployersInput
+  }
+
+  export type EmployerProfileUncheckedCreateInput = {
+    id?: string
+    userId: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+    companyId: string
+  }
+
+  export type EmployerProfileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutEmployerNestedInput
+    company?: CompanyUpdateOneRequiredWithoutEmployersNestedInput
+  }
+
+  export type EmployerProfileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmployerProfileCreateManyInput = {
+    id?: string
+    userId: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+    companyId: string
+  }
+
+  export type EmployerProfileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type EmployerProfileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CompanyCreateInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
+    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
+    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
+    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
+    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyCreateManyInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+  }
+
+  export type CompanyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type CompanyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type EventCreateInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventCreateManyInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+  }
+
+  export type EventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type TimeSlotCreateInput = {
+    id?: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    event: EventCreateNestedOneWithoutTimeSlotsInput
+    registrations?: StudentRegistrationCreateNestedManyWithoutTimeSlotInput
+  }
+
+  export type TimeSlotUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutTimeSlotInput
+  }
+
+  export type TimeSlotUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutTimeSlotsNestedInput
+    registrations?: StudentRegistrationUpdateManyWithoutTimeSlotNestedInput
+  }
+
+  export type TimeSlotUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutTimeSlotNestedInput
+  }
+
+  export type TimeSlotCreateManyInput = {
+    id?: string
+    eventId: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+  }
+
+  export type TimeSlotUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TimeSlotUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationCreateInput = {
+    id?: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
+    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
+    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+  }
+
+  export type StudentRegistrationUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    timeSlotId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
+    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
+    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+  }
+
+  export type StudentRegistrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationCreateManyInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    timeSlotId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SponsorshipHoldCreateInput = {
+    id?: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+    event: EventCreateNestedOneWithoutHoldsInput
+    company: CompanyCreateNestedOneWithoutHoldsInput
+  }
+
+  export type SponsorshipHoldUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+    event?: EventUpdateOneRequiredWithoutHoldsNestedInput
+    company?: CompanyUpdateOneRequiredWithoutHoldsNestedInput
+  }
+
+  export type SponsorshipHoldUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldCreateManyInput = {
+    id?: string
+    eventId: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipCreateInput = {
+    id?: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+    event: EventCreateNestedOneWithoutSponsorshipsInput
+    company: CompanyCreateNestedOneWithoutSponsorshipsInput
+  }
+
+  export type SponsorshipUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+  }
+
+  export type SponsorshipUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    event?: EventUpdateOneRequiredWithoutSponsorshipsNestedInput
+    company?: CompanyUpdateOneRequiredWithoutSponsorshipsNestedInput
+  }
+
+  export type SponsorshipUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type SponsorshipCreateManyInput = {
+    id?: string
+    eventId: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+  }
+
+  export type SponsorshipUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type SponsorshipUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -7779,6 +19041,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type EnumRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+  }
+
   export type AccountListRelationFilter = {
     every?: AccountWhereInput
     some?: AccountWhereInput
@@ -7789,6 +19058,16 @@ export namespace Prisma {
     every?: SessionWhereInput
     some?: SessionWhereInput
     none?: SessionWhereInput
+  }
+
+  export type StudentProfileNullableScalarRelationFilter = {
+    is?: StudentProfileWhereInput | null
+    isNot?: StudentProfileWhereInput | null
+  }
+
+  export type EmployerProfileNullableScalarRelationFilter = {
+    is?: EmployerProfileWhereInput | null
+    isNot?: EmployerProfileWhereInput | null
   }
 
   export type PostListRelationFilter = {
@@ -7815,6 +19094,7 @@ export namespace Prisma {
     email?: SortOrder
     emailVerified?: SortOrder
     image?: SortOrder
+    role?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -7823,6 +19103,7 @@ export namespace Prisma {
     email?: SortOrder
     emailVerified?: SortOrder
     image?: SortOrder
+    role?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -7831,6 +19112,7 @@ export namespace Prisma {
     email?: SortOrder
     emailVerified?: SortOrder
     image?: SortOrder
+    role?: SortOrder
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7845,6 +19127,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRoleFilter<$PrismaModel>
+    _max?: NestedEnumRoleFilter<$PrismaModel>
   }
 
   export type VerificationTokenIdentifierTokenCompoundUniqueInput = {
@@ -7868,6 +19160,378 @@ export namespace Prisma {
     identifier?: SortOrder
     token?: SortOrder
     expires?: SortOrder
+  }
+
+  export type StudentRegistrationListRelationFilter = {
+    every?: StudentRegistrationWhereInput
+    some?: StudentRegistrationWhereInput
+    none?: StudentRegistrationWhereInput
+  }
+
+  export type StudentRegistrationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StudentProfileCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    gradYear?: SortOrder
+    major?: SortOrder
+  }
+
+  export type StudentProfileAvgOrderByAggregateInput = {
+    gradYear?: SortOrder
+  }
+
+  export type StudentProfileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    gradYear?: SortOrder
+    major?: SortOrder
+  }
+
+  export type StudentProfileMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    gradYear?: SortOrder
+    major?: SortOrder
+  }
+
+  export type StudentProfileSumOrderByAggregateInput = {
+    gradYear?: SortOrder
+  }
+
+  export type CompanyScalarRelationFilter = {
+    is?: CompanyWhereInput
+    isNot?: CompanyWhereInput
+  }
+
+  export type EmployerProfileCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    title?: SortOrder
+    phone?: SortOrder
+    companyId?: SortOrder
+  }
+
+  export type EmployerProfileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    title?: SortOrder
+    phone?: SortOrder
+    companyId?: SortOrder
+  }
+
+  export type EmployerProfileMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    fullName?: SortOrder
+    title?: SortOrder
+    phone?: SortOrder
+    companyId?: SortOrder
+  }
+
+  export type EmployerProfileListRelationFilter = {
+    every?: EmployerProfileWhereInput
+    some?: EmployerProfileWhereInput
+    none?: EmployerProfileWhereInput
+  }
+
+  export type SponsorshipHoldListRelationFilter = {
+    every?: SponsorshipHoldWhereInput
+    some?: SponsorshipHoldWhereInput
+    none?: SponsorshipHoldWhereInput
+  }
+
+  export type SponsorshipListRelationFilter = {
+    every?: SponsorshipWhereInput
+    some?: SponsorshipWhereInput
+    none?: SponsorshipWhereInput
+  }
+
+  export type EmployerProfileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SponsorshipHoldOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SponsorshipOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CompanyCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    website?: SortOrder
+    emailDomain?: SortOrder
+  }
+
+  export type CompanyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    website?: SortOrder
+    emailDomain?: SortOrder
+  }
+
+  export type CompanyMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    website?: SortOrder
+    emailDomain?: SortOrder
+  }
+
+  export type TimeSlotListRelationFilter = {
+    every?: TimeSlotWhereInput
+    some?: TimeSlotWhereInput
+    none?: TimeSlotWhereInput
+  }
+
+  export type TimeSlotOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EventCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    totalTables?: SortOrder
+  }
+
+  export type EventAvgOrderByAggregateInput = {
+    totalTables?: SortOrder
+  }
+
+  export type EventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    totalTables?: SortOrder
+  }
+
+  export type EventMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+    totalTables?: SortOrder
+  }
+
+  export type EventSumOrderByAggregateInput = {
+    totalTables?: SortOrder
+  }
+
+  export type EventScalarRelationFilter = {
+    is?: EventWhereInput
+    isNot?: EventWhereInput
+  }
+
+  export type TimeSlotEventIdStartsAtCompoundUniqueInput = {
+    eventId: string
+    startsAt: Date | string
+  }
+
+  export type TimeSlotCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    label?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+  }
+
+  export type TimeSlotMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    label?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+  }
+
+  export type TimeSlotMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    label?: SortOrder
+    startsAt?: SortOrder
+    endsAt?: SortOrder
+  }
+
+  export type StudentProfileScalarRelationFilter = {
+    is?: StudentProfileWhereInput
+    isNot?: StudentProfileWhereInput
+  }
+
+  export type TimeSlotScalarRelationFilter = {
+    is?: TimeSlotWhereInput
+    isNot?: TimeSlotWhereInput
+  }
+
+  export type CompanyNullableScalarRelationFilter = {
+    is?: CompanyWhereInput | null
+    isNot?: CompanyWhereInput | null
+  }
+
+  export type StudentRegistrationEventIdStudentIdCompoundUniqueInput = {
+    eventId: string
+    studentId: string
+  }
+
+  export type StudentRegistrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    studentId?: SortOrder
+    timeSlotId?: SortOrder
+    preferredCompanyId?: SortOrder
+    resumeObjectKey?: SortOrder
+    resumeFileName?: SortOrder
+    consentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentRegistrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    studentId?: SortOrder
+    timeSlotId?: SortOrder
+    preferredCompanyId?: SortOrder
+    resumeObjectKey?: SortOrder
+    resumeFileName?: SortOrder
+    consentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentRegistrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    studentId?: SortOrder
+    timeSlotId?: SortOrder
+    preferredCompanyId?: SortOrder
+    resumeObjectKey?: SortOrder
+    resumeFileName?: SortOrder
+    consentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumSponsorshipTierFilter<$PrismaModel = never> = {
+    equals?: $Enums.SponsorshipTier | EnumSponsorshipTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSponsorshipTierFilter<$PrismaModel> | $Enums.SponsorshipTier
+  }
+
+  export type EnumHoldStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.HoldStatus | EnumHoldStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHoldStatusFilter<$PrismaModel> | $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    expiresAt?: SortOrder
+    status?: SortOrder
+  }
+
+  export type SponsorshipHoldAvgOrderByAggregateInput = {
+    tables?: SortOrder
+  }
+
+  export type SponsorshipHoldMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    expiresAt?: SortOrder
+    status?: SortOrder
+  }
+
+  export type SponsorshipHoldMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    expiresAt?: SortOrder
+    status?: SortOrder
+  }
+
+  export type SponsorshipHoldSumOrderByAggregateInput = {
+    tables?: SortOrder
+  }
+
+  export type EnumSponsorshipTierWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SponsorshipTier | EnumSponsorshipTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSponsorshipTierWithAggregatesFilter<$PrismaModel> | $Enums.SponsorshipTier
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSponsorshipTierFilter<$PrismaModel>
+    _max?: NestedEnumSponsorshipTierFilter<$PrismaModel>
+  }
+
+  export type EnumHoldStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HoldStatus | EnumHoldStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHoldStatusWithAggregatesFilter<$PrismaModel> | $Enums.HoldStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHoldStatusFilter<$PrismaModel>
+    _max?: NestedEnumHoldStatusFilter<$PrismaModel>
+  }
+
+  export type SponsorshipEventIdCompanyIdCompoundUniqueInput = {
+    eventId: string
+    companyId: string
+  }
+
+  export type SponsorshipCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    squarePaymentId?: SortOrder
+    paidAt?: SortOrder
+  }
+
+  export type SponsorshipAvgOrderByAggregateInput = {
+    tables?: SortOrder
+  }
+
+  export type SponsorshipMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    squarePaymentId?: SortOrder
+    paidAt?: SortOrder
+  }
+
+  export type SponsorshipMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    companyId?: SortOrder
+    tier?: SortOrder
+    tables?: SortOrder
+    squarePaymentId?: SortOrder
+    paidAt?: SortOrder
+  }
+
+  export type SponsorshipSumOrderByAggregateInput = {
+    tables?: SortOrder
   }
 
   export type UserCreateNestedOneWithoutPostsInput = {
@@ -7954,6 +19618,18 @@ export namespace Prisma {
     connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
   }
 
+  export type StudentProfileCreateNestedOneWithoutUserInput = {
+    create?: XOR<StudentProfileCreateWithoutUserInput, StudentProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: StudentProfileCreateOrConnectWithoutUserInput
+    connect?: StudentProfileWhereUniqueInput
+  }
+
+  export type EmployerProfileCreateNestedOneWithoutUserInput = {
+    create?: XOR<EmployerProfileCreateWithoutUserInput, EmployerProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutUserInput
+    connect?: EmployerProfileWhereUniqueInput
+  }
+
   export type PostCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<PostCreateWithoutCreatedByInput, PostUncheckedCreateWithoutCreatedByInput> | PostCreateWithoutCreatedByInput[] | PostUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: PostCreateOrConnectWithoutCreatedByInput | PostCreateOrConnectWithoutCreatedByInput[]
@@ -7975,6 +19651,18 @@ export namespace Prisma {
     connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
   }
 
+  export type StudentProfileUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<StudentProfileCreateWithoutUserInput, StudentProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: StudentProfileCreateOrConnectWithoutUserInput
+    connect?: StudentProfileWhereUniqueInput
+  }
+
+  export type EmployerProfileUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<EmployerProfileCreateWithoutUserInput, EmployerProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutUserInput
+    connect?: EmployerProfileWhereUniqueInput
+  }
+
   export type PostUncheckedCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<PostCreateWithoutCreatedByInput, PostUncheckedCreateWithoutCreatedByInput> | PostCreateWithoutCreatedByInput[] | PostUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: PostCreateOrConnectWithoutCreatedByInput | PostCreateOrConnectWithoutCreatedByInput[]
@@ -7984,6 +19672,10 @@ export namespace Prisma {
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type EnumRoleFieldUpdateOperationsInput = {
+    set?: $Enums.Role
   }
 
   export type AccountUpdateManyWithoutUserNestedInput = {
@@ -8012,6 +19704,26 @@ export namespace Prisma {
     update?: SessionUpdateWithWhereUniqueWithoutUserInput | SessionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SessionUpdateManyWithWhereWithoutUserInput | SessionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
+  }
+
+  export type StudentProfileUpdateOneWithoutUserNestedInput = {
+    create?: XOR<StudentProfileCreateWithoutUserInput, StudentProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: StudentProfileCreateOrConnectWithoutUserInput
+    upsert?: StudentProfileUpsertWithoutUserInput
+    disconnect?: StudentProfileWhereInput | boolean
+    delete?: StudentProfileWhereInput | boolean
+    connect?: StudentProfileWhereUniqueInput
+    update?: XOR<XOR<StudentProfileUpdateToOneWithWhereWithoutUserInput, StudentProfileUpdateWithoutUserInput>, StudentProfileUncheckedUpdateWithoutUserInput>
+  }
+
+  export type EmployerProfileUpdateOneWithoutUserNestedInput = {
+    create?: XOR<EmployerProfileCreateWithoutUserInput, EmployerProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutUserInput
+    upsert?: EmployerProfileUpsertWithoutUserInput
+    disconnect?: EmployerProfileWhereInput | boolean
+    delete?: EmployerProfileWhereInput | boolean
+    connect?: EmployerProfileWhereUniqueInput
+    update?: XOR<XOR<EmployerProfileUpdateToOneWithWhereWithoutUserInput, EmployerProfileUpdateWithoutUserInput>, EmployerProfileUncheckedUpdateWithoutUserInput>
   }
 
   export type PostUpdateManyWithoutCreatedByNestedInput = {
@@ -8056,6 +19768,26 @@ export namespace Prisma {
     deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
   }
 
+  export type StudentProfileUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<StudentProfileCreateWithoutUserInput, StudentProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: StudentProfileCreateOrConnectWithoutUserInput
+    upsert?: StudentProfileUpsertWithoutUserInput
+    disconnect?: StudentProfileWhereInput | boolean
+    delete?: StudentProfileWhereInput | boolean
+    connect?: StudentProfileWhereUniqueInput
+    update?: XOR<XOR<StudentProfileUpdateToOneWithWhereWithoutUserInput, StudentProfileUpdateWithoutUserInput>, StudentProfileUncheckedUpdateWithoutUserInput>
+  }
+
+  export type EmployerProfileUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<EmployerProfileCreateWithoutUserInput, EmployerProfileUncheckedCreateWithoutUserInput>
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutUserInput
+    upsert?: EmployerProfileUpsertWithoutUserInput
+    disconnect?: EmployerProfileWhereInput | boolean
+    delete?: EmployerProfileWhereInput | boolean
+    connect?: EmployerProfileWhereUniqueInput
+    update?: XOR<XOR<EmployerProfileUpdateToOneWithWhereWithoutUserInput, EmployerProfileUpdateWithoutUserInput>, EmployerProfileUncheckedUpdateWithoutUserInput>
+  }
+
   export type PostUncheckedUpdateManyWithoutCreatedByNestedInput = {
     create?: XOR<PostCreateWithoutCreatedByInput, PostUncheckedCreateWithoutCreatedByInput> | PostCreateWithoutCreatedByInput[] | PostUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: PostCreateOrConnectWithoutCreatedByInput | PostCreateOrConnectWithoutCreatedByInput[]
@@ -8068,6 +19800,604 @@ export namespace Prisma {
     update?: PostUpdateWithWhereUniqueWithoutCreatedByInput | PostUpdateWithWhereUniqueWithoutCreatedByInput[]
     updateMany?: PostUpdateManyWithWhereWithoutCreatedByInput | PostUpdateManyWithWhereWithoutCreatedByInput[]
     deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutStudentInput = {
+    create?: XOR<UserCreateWithoutStudentInput, UserUncheckedCreateWithoutStudentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutStudentInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type StudentRegistrationCreateNestedManyWithoutStudentInput = {
+    create?: XOR<StudentRegistrationCreateWithoutStudentInput, StudentRegistrationUncheckedCreateWithoutStudentInput> | StudentRegistrationCreateWithoutStudentInput[] | StudentRegistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutStudentInput | StudentRegistrationCreateOrConnectWithoutStudentInput[]
+    createMany?: StudentRegistrationCreateManyStudentInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type StudentRegistrationUncheckedCreateNestedManyWithoutStudentInput = {
+    create?: XOR<StudentRegistrationCreateWithoutStudentInput, StudentRegistrationUncheckedCreateWithoutStudentInput> | StudentRegistrationCreateWithoutStudentInput[] | StudentRegistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutStudentInput | StudentRegistrationCreateOrConnectWithoutStudentInput[]
+    createMany?: StudentRegistrationCreateManyStudentInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutStudentNestedInput = {
+    create?: XOR<UserCreateWithoutStudentInput, UserUncheckedCreateWithoutStudentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutStudentInput
+    upsert?: UserUpsertWithoutStudentInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutStudentInput, UserUpdateWithoutStudentInput>, UserUncheckedUpdateWithoutStudentInput>
+  }
+
+  export type StudentRegistrationUpdateManyWithoutStudentNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutStudentInput, StudentRegistrationUncheckedCreateWithoutStudentInput> | StudentRegistrationCreateWithoutStudentInput[] | StudentRegistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutStudentInput | StudentRegistrationCreateOrConnectWithoutStudentInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutStudentInput | StudentRegistrationUpsertWithWhereUniqueWithoutStudentInput[]
+    createMany?: StudentRegistrationCreateManyStudentInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutStudentInput | StudentRegistrationUpdateWithWhereUniqueWithoutStudentInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutStudentInput | StudentRegistrationUpdateManyWithWhereWithoutStudentInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutStudentNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutStudentInput, StudentRegistrationUncheckedCreateWithoutStudentInput> | StudentRegistrationCreateWithoutStudentInput[] | StudentRegistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutStudentInput | StudentRegistrationCreateOrConnectWithoutStudentInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutStudentInput | StudentRegistrationUpsertWithWhereUniqueWithoutStudentInput[]
+    createMany?: StudentRegistrationCreateManyStudentInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutStudentInput | StudentRegistrationUpdateWithWhereUniqueWithoutStudentInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutStudentInput | StudentRegistrationUpdateManyWithWhereWithoutStudentInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutEmployerInput = {
+    create?: XOR<UserCreateWithoutEmployerInput, UserUncheckedCreateWithoutEmployerInput>
+    connectOrCreate?: UserCreateOrConnectWithoutEmployerInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CompanyCreateNestedOneWithoutEmployersInput = {
+    create?: XOR<CompanyCreateWithoutEmployersInput, CompanyUncheckedCreateWithoutEmployersInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutEmployersInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutEmployerNestedInput = {
+    create?: XOR<UserCreateWithoutEmployerInput, UserUncheckedCreateWithoutEmployerInput>
+    connectOrCreate?: UserCreateOrConnectWithoutEmployerInput
+    upsert?: UserUpsertWithoutEmployerInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutEmployerInput, UserUpdateWithoutEmployerInput>, UserUncheckedUpdateWithoutEmployerInput>
+  }
+
+  export type CompanyUpdateOneRequiredWithoutEmployersNestedInput = {
+    create?: XOR<CompanyCreateWithoutEmployersInput, CompanyUncheckedCreateWithoutEmployersInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutEmployersInput
+    upsert?: CompanyUpsertWithoutEmployersInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutEmployersInput, CompanyUpdateWithoutEmployersInput>, CompanyUncheckedUpdateWithoutEmployersInput>
+  }
+
+  export type EmployerProfileCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<EmployerProfileCreateWithoutCompanyInput, EmployerProfileUncheckedCreateWithoutCompanyInput> | EmployerProfileCreateWithoutCompanyInput[] | EmployerProfileUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutCompanyInput | EmployerProfileCreateOrConnectWithoutCompanyInput[]
+    createMany?: EmployerProfileCreateManyCompanyInputEnvelope
+    connect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+  }
+
+  export type StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput = {
+    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
+    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type SponsorshipHoldCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutCompanyInput, SponsorshipHoldUncheckedCreateWithoutCompanyInput> | SponsorshipHoldCreateWithoutCompanyInput[] | SponsorshipHoldUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutCompanyInput | SponsorshipHoldCreateOrConnectWithoutCompanyInput[]
+    createMany?: SponsorshipHoldCreateManyCompanyInputEnvelope
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+  }
+
+  export type SponsorshipCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<SponsorshipCreateWithoutCompanyInput, SponsorshipUncheckedCreateWithoutCompanyInput> | SponsorshipCreateWithoutCompanyInput[] | SponsorshipUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutCompanyInput | SponsorshipCreateOrConnectWithoutCompanyInput[]
+    createMany?: SponsorshipCreateManyCompanyInputEnvelope
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+  }
+
+  export type EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<EmployerProfileCreateWithoutCompanyInput, EmployerProfileUncheckedCreateWithoutCompanyInput> | EmployerProfileCreateWithoutCompanyInput[] | EmployerProfileUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutCompanyInput | EmployerProfileCreateOrConnectWithoutCompanyInput[]
+    createMany?: EmployerProfileCreateManyCompanyInputEnvelope
+    connect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+  }
+
+  export type StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput = {
+    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
+    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutCompanyInput, SponsorshipHoldUncheckedCreateWithoutCompanyInput> | SponsorshipHoldCreateWithoutCompanyInput[] | SponsorshipHoldUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutCompanyInput | SponsorshipHoldCreateOrConnectWithoutCompanyInput[]
+    createMany?: SponsorshipHoldCreateManyCompanyInputEnvelope
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+  }
+
+  export type SponsorshipUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<SponsorshipCreateWithoutCompanyInput, SponsorshipUncheckedCreateWithoutCompanyInput> | SponsorshipCreateWithoutCompanyInput[] | SponsorshipUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutCompanyInput | SponsorshipCreateOrConnectWithoutCompanyInput[]
+    createMany?: SponsorshipCreateManyCompanyInputEnvelope
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+  }
+
+  export type EmployerProfileUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<EmployerProfileCreateWithoutCompanyInput, EmployerProfileUncheckedCreateWithoutCompanyInput> | EmployerProfileCreateWithoutCompanyInput[] | EmployerProfileUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutCompanyInput | EmployerProfileCreateOrConnectWithoutCompanyInput[]
+    upsert?: EmployerProfileUpsertWithWhereUniqueWithoutCompanyInput | EmployerProfileUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: EmployerProfileCreateManyCompanyInputEnvelope
+    set?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    disconnect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    delete?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    connect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    update?: EmployerProfileUpdateWithWhereUniqueWithoutCompanyInput | EmployerProfileUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: EmployerProfileUpdateManyWithWhereWithoutCompanyInput | EmployerProfileUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
+  }
+
+  export type StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput[]
+    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput | StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type SponsorshipHoldUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutCompanyInput, SponsorshipHoldUncheckedCreateWithoutCompanyInput> | SponsorshipHoldCreateWithoutCompanyInput[] | SponsorshipHoldUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutCompanyInput | SponsorshipHoldCreateOrConnectWithoutCompanyInput[]
+    upsert?: SponsorshipHoldUpsertWithWhereUniqueWithoutCompanyInput | SponsorshipHoldUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: SponsorshipHoldCreateManyCompanyInputEnvelope
+    set?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    disconnect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    delete?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    update?: SponsorshipHoldUpdateWithWhereUniqueWithoutCompanyInput | SponsorshipHoldUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: SponsorshipHoldUpdateManyWithWhereWithoutCompanyInput | SponsorshipHoldUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: SponsorshipHoldScalarWhereInput | SponsorshipHoldScalarWhereInput[]
+  }
+
+  export type SponsorshipUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<SponsorshipCreateWithoutCompanyInput, SponsorshipUncheckedCreateWithoutCompanyInput> | SponsorshipCreateWithoutCompanyInput[] | SponsorshipUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutCompanyInput | SponsorshipCreateOrConnectWithoutCompanyInput[]
+    upsert?: SponsorshipUpsertWithWhereUniqueWithoutCompanyInput | SponsorshipUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: SponsorshipCreateManyCompanyInputEnvelope
+    set?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    disconnect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    delete?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    update?: SponsorshipUpdateWithWhereUniqueWithoutCompanyInput | SponsorshipUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: SponsorshipUpdateManyWithWhereWithoutCompanyInput | SponsorshipUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
+  }
+
+  export type EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<EmployerProfileCreateWithoutCompanyInput, EmployerProfileUncheckedCreateWithoutCompanyInput> | EmployerProfileCreateWithoutCompanyInput[] | EmployerProfileUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: EmployerProfileCreateOrConnectWithoutCompanyInput | EmployerProfileCreateOrConnectWithoutCompanyInput[]
+    upsert?: EmployerProfileUpsertWithWhereUniqueWithoutCompanyInput | EmployerProfileUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: EmployerProfileCreateManyCompanyInputEnvelope
+    set?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    disconnect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    delete?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    connect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
+    update?: EmployerProfileUpdateWithWhereUniqueWithoutCompanyInput | EmployerProfileUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: EmployerProfileUpdateManyWithWhereWithoutCompanyInput | EmployerProfileUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput[]
+    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput | StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutCompanyInput, SponsorshipHoldUncheckedCreateWithoutCompanyInput> | SponsorshipHoldCreateWithoutCompanyInput[] | SponsorshipHoldUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutCompanyInput | SponsorshipHoldCreateOrConnectWithoutCompanyInput[]
+    upsert?: SponsorshipHoldUpsertWithWhereUniqueWithoutCompanyInput | SponsorshipHoldUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: SponsorshipHoldCreateManyCompanyInputEnvelope
+    set?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    disconnect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    delete?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    update?: SponsorshipHoldUpdateWithWhereUniqueWithoutCompanyInput | SponsorshipHoldUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: SponsorshipHoldUpdateManyWithWhereWithoutCompanyInput | SponsorshipHoldUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: SponsorshipHoldScalarWhereInput | SponsorshipHoldScalarWhereInput[]
+  }
+
+  export type SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<SponsorshipCreateWithoutCompanyInput, SponsorshipUncheckedCreateWithoutCompanyInput> | SponsorshipCreateWithoutCompanyInput[] | SponsorshipUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutCompanyInput | SponsorshipCreateOrConnectWithoutCompanyInput[]
+    upsert?: SponsorshipUpsertWithWhereUniqueWithoutCompanyInput | SponsorshipUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: SponsorshipCreateManyCompanyInputEnvelope
+    set?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    disconnect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    delete?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    update?: SponsorshipUpdateWithWhereUniqueWithoutCompanyInput | SponsorshipUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: SponsorshipUpdateManyWithWhereWithoutCompanyInput | SponsorshipUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
+  }
+
+  export type TimeSlotCreateNestedManyWithoutEventInput = {
+    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
+    createMany?: TimeSlotCreateManyEventInputEnvelope
+    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+  }
+
+  export type StudentRegistrationCreateNestedManyWithoutEventInput = {
+    create?: XOR<StudentRegistrationCreateWithoutEventInput, StudentRegistrationUncheckedCreateWithoutEventInput> | StudentRegistrationCreateWithoutEventInput[] | StudentRegistrationUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutEventInput | StudentRegistrationCreateOrConnectWithoutEventInput[]
+    createMany?: StudentRegistrationCreateManyEventInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type SponsorshipHoldCreateNestedManyWithoutEventInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutEventInput, SponsorshipHoldUncheckedCreateWithoutEventInput> | SponsorshipHoldCreateWithoutEventInput[] | SponsorshipHoldUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutEventInput | SponsorshipHoldCreateOrConnectWithoutEventInput[]
+    createMany?: SponsorshipHoldCreateManyEventInputEnvelope
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+  }
+
+  export type SponsorshipCreateNestedManyWithoutEventInput = {
+    create?: XOR<SponsorshipCreateWithoutEventInput, SponsorshipUncheckedCreateWithoutEventInput> | SponsorshipCreateWithoutEventInput[] | SponsorshipUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutEventInput | SponsorshipCreateOrConnectWithoutEventInput[]
+    createMany?: SponsorshipCreateManyEventInputEnvelope
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+  }
+
+  export type TimeSlotUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
+    createMany?: TimeSlotCreateManyEventInputEnvelope
+    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+  }
+
+  export type StudentRegistrationUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<StudentRegistrationCreateWithoutEventInput, StudentRegistrationUncheckedCreateWithoutEventInput> | StudentRegistrationCreateWithoutEventInput[] | StudentRegistrationUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutEventInput | StudentRegistrationCreateOrConnectWithoutEventInput[]
+    createMany?: StudentRegistrationCreateManyEventInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutEventInput, SponsorshipHoldUncheckedCreateWithoutEventInput> | SponsorshipHoldCreateWithoutEventInput[] | SponsorshipHoldUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutEventInput | SponsorshipHoldCreateOrConnectWithoutEventInput[]
+    createMany?: SponsorshipHoldCreateManyEventInputEnvelope
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+  }
+
+  export type SponsorshipUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<SponsorshipCreateWithoutEventInput, SponsorshipUncheckedCreateWithoutEventInput> | SponsorshipCreateWithoutEventInput[] | SponsorshipUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutEventInput | SponsorshipCreateOrConnectWithoutEventInput[]
+    createMany?: SponsorshipCreateManyEventInputEnvelope
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+  }
+
+  export type TimeSlotUpdateManyWithoutEventNestedInput = {
+    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
+    upsert?: TimeSlotUpsertWithWhereUniqueWithoutEventInput | TimeSlotUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: TimeSlotCreateManyEventInputEnvelope
+    set?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    disconnect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    delete?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    update?: TimeSlotUpdateWithWhereUniqueWithoutEventInput | TimeSlotUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: TimeSlotUpdateManyWithWhereWithoutEventInput | TimeSlotUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
+  }
+
+  export type StudentRegistrationUpdateManyWithoutEventNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutEventInput, StudentRegistrationUncheckedCreateWithoutEventInput> | StudentRegistrationCreateWithoutEventInput[] | StudentRegistrationUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutEventInput | StudentRegistrationCreateOrConnectWithoutEventInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutEventInput | StudentRegistrationUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: StudentRegistrationCreateManyEventInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutEventInput | StudentRegistrationUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutEventInput | StudentRegistrationUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type SponsorshipHoldUpdateManyWithoutEventNestedInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutEventInput, SponsorshipHoldUncheckedCreateWithoutEventInput> | SponsorshipHoldCreateWithoutEventInput[] | SponsorshipHoldUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutEventInput | SponsorshipHoldCreateOrConnectWithoutEventInput[]
+    upsert?: SponsorshipHoldUpsertWithWhereUniqueWithoutEventInput | SponsorshipHoldUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: SponsorshipHoldCreateManyEventInputEnvelope
+    set?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    disconnect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    delete?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    update?: SponsorshipHoldUpdateWithWhereUniqueWithoutEventInput | SponsorshipHoldUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: SponsorshipHoldUpdateManyWithWhereWithoutEventInput | SponsorshipHoldUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: SponsorshipHoldScalarWhereInput | SponsorshipHoldScalarWhereInput[]
+  }
+
+  export type SponsorshipUpdateManyWithoutEventNestedInput = {
+    create?: XOR<SponsorshipCreateWithoutEventInput, SponsorshipUncheckedCreateWithoutEventInput> | SponsorshipCreateWithoutEventInput[] | SponsorshipUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutEventInput | SponsorshipCreateOrConnectWithoutEventInput[]
+    upsert?: SponsorshipUpsertWithWhereUniqueWithoutEventInput | SponsorshipUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: SponsorshipCreateManyEventInputEnvelope
+    set?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    disconnect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    delete?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    update?: SponsorshipUpdateWithWhereUniqueWithoutEventInput | SponsorshipUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: SponsorshipUpdateManyWithWhereWithoutEventInput | SponsorshipUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
+  }
+
+  export type TimeSlotUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
+    upsert?: TimeSlotUpsertWithWhereUniqueWithoutEventInput | TimeSlotUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: TimeSlotCreateManyEventInputEnvelope
+    set?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    disconnect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    delete?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+    update?: TimeSlotUpdateWithWhereUniqueWithoutEventInput | TimeSlotUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: TimeSlotUpdateManyWithWhereWithoutEventInput | TimeSlotUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutEventInput, StudentRegistrationUncheckedCreateWithoutEventInput> | StudentRegistrationCreateWithoutEventInput[] | StudentRegistrationUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutEventInput | StudentRegistrationCreateOrConnectWithoutEventInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutEventInput | StudentRegistrationUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: StudentRegistrationCreateManyEventInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutEventInput | StudentRegistrationUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutEventInput | StudentRegistrationUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<SponsorshipHoldCreateWithoutEventInput, SponsorshipHoldUncheckedCreateWithoutEventInput> | SponsorshipHoldCreateWithoutEventInput[] | SponsorshipHoldUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipHoldCreateOrConnectWithoutEventInput | SponsorshipHoldCreateOrConnectWithoutEventInput[]
+    upsert?: SponsorshipHoldUpsertWithWhereUniqueWithoutEventInput | SponsorshipHoldUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: SponsorshipHoldCreateManyEventInputEnvelope
+    set?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    disconnect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    delete?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    connect?: SponsorshipHoldWhereUniqueInput | SponsorshipHoldWhereUniqueInput[]
+    update?: SponsorshipHoldUpdateWithWhereUniqueWithoutEventInput | SponsorshipHoldUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: SponsorshipHoldUpdateManyWithWhereWithoutEventInput | SponsorshipHoldUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: SponsorshipHoldScalarWhereInput | SponsorshipHoldScalarWhereInput[]
+  }
+
+  export type SponsorshipUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<SponsorshipCreateWithoutEventInput, SponsorshipUncheckedCreateWithoutEventInput> | SponsorshipCreateWithoutEventInput[] | SponsorshipUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: SponsorshipCreateOrConnectWithoutEventInput | SponsorshipCreateOrConnectWithoutEventInput[]
+    upsert?: SponsorshipUpsertWithWhereUniqueWithoutEventInput | SponsorshipUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: SponsorshipCreateManyEventInputEnvelope
+    set?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    disconnect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    delete?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+    update?: SponsorshipUpdateWithWhereUniqueWithoutEventInput | SponsorshipUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: SponsorshipUpdateManyWithWhereWithoutEventInput | SponsorshipUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
+  }
+
+  export type EventCreateNestedOneWithoutTimeSlotsInput = {
+    create?: XOR<EventCreateWithoutTimeSlotsInput, EventUncheckedCreateWithoutTimeSlotsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutTimeSlotsInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type StudentRegistrationCreateNestedManyWithoutTimeSlotInput = {
+    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
+    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type StudentRegistrationUncheckedCreateNestedManyWithoutTimeSlotInput = {
+    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
+    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  }
+
+  export type EventUpdateOneRequiredWithoutTimeSlotsNestedInput = {
+    create?: XOR<EventCreateWithoutTimeSlotsInput, EventUncheckedCreateWithoutTimeSlotsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutTimeSlotsInput
+    upsert?: EventUpsertWithoutTimeSlotsInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutTimeSlotsInput, EventUpdateWithoutTimeSlotsInput>, EventUncheckedUpdateWithoutTimeSlotsInput>
+  }
+
+  export type StudentRegistrationUpdateManyWithoutTimeSlotNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput[]
+    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput | StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutTimeSlotNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
+    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput[]
+    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
+    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+    update?: StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput[]
+    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput | StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput[]
+    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  }
+
+  export type EventCreateNestedOneWithoutRegistrationsInput = {
+    create?: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutRegistrationsInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type StudentProfileCreateNestedOneWithoutRegistrationsInput = {
+    create?: XOR<StudentProfileCreateWithoutRegistrationsInput, StudentProfileUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: StudentProfileCreateOrConnectWithoutRegistrationsInput
+    connect?: StudentProfileWhereUniqueInput
+  }
+
+  export type TimeSlotCreateNestedOneWithoutRegistrationsInput = {
+    create?: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: TimeSlotCreateOrConnectWithoutRegistrationsInput
+    connect?: TimeSlotWhereUniqueInput
+  }
+
+  export type CompanyCreateNestedOneWithoutPreferredByInput = {
+    create?: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutPreferredByInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type EventUpdateOneRequiredWithoutRegistrationsNestedInput = {
+    create?: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutRegistrationsInput
+    upsert?: EventUpsertWithoutRegistrationsInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutRegistrationsInput, EventUpdateWithoutRegistrationsInput>, EventUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput = {
+    create?: XOR<StudentProfileCreateWithoutRegistrationsInput, StudentProfileUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: StudentProfileCreateOrConnectWithoutRegistrationsInput
+    upsert?: StudentProfileUpsertWithoutRegistrationsInput
+    connect?: StudentProfileWhereUniqueInput
+    update?: XOR<XOR<StudentProfileUpdateToOneWithWhereWithoutRegistrationsInput, StudentProfileUpdateWithoutRegistrationsInput>, StudentProfileUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput = {
+    create?: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: TimeSlotCreateOrConnectWithoutRegistrationsInput
+    upsert?: TimeSlotUpsertWithoutRegistrationsInput
+    connect?: TimeSlotWhereUniqueInput
+    update?: XOR<XOR<TimeSlotUpdateToOneWithWhereWithoutRegistrationsInput, TimeSlotUpdateWithoutRegistrationsInput>, TimeSlotUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type CompanyUpdateOneWithoutPreferredByNestedInput = {
+    create?: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutPreferredByInput
+    upsert?: CompanyUpsertWithoutPreferredByInput
+    disconnect?: CompanyWhereInput | boolean
+    delete?: CompanyWhereInput | boolean
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutPreferredByInput, CompanyUpdateWithoutPreferredByInput>, CompanyUncheckedUpdateWithoutPreferredByInput>
+  }
+
+  export type EventCreateNestedOneWithoutHoldsInput = {
+    create?: XOR<EventCreateWithoutHoldsInput, EventUncheckedCreateWithoutHoldsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutHoldsInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type CompanyCreateNestedOneWithoutHoldsInput = {
+    create?: XOR<CompanyCreateWithoutHoldsInput, CompanyUncheckedCreateWithoutHoldsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutHoldsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type EnumSponsorshipTierFieldUpdateOperationsInput = {
+    set?: $Enums.SponsorshipTier
+  }
+
+  export type EnumHoldStatusFieldUpdateOperationsInput = {
+    set?: $Enums.HoldStatus
+  }
+
+  export type EventUpdateOneRequiredWithoutHoldsNestedInput = {
+    create?: XOR<EventCreateWithoutHoldsInput, EventUncheckedCreateWithoutHoldsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutHoldsInput
+    upsert?: EventUpsertWithoutHoldsInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutHoldsInput, EventUpdateWithoutHoldsInput>, EventUncheckedUpdateWithoutHoldsInput>
+  }
+
+  export type CompanyUpdateOneRequiredWithoutHoldsNestedInput = {
+    create?: XOR<CompanyCreateWithoutHoldsInput, CompanyUncheckedCreateWithoutHoldsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutHoldsInput
+    upsert?: CompanyUpsertWithoutHoldsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutHoldsInput, CompanyUpdateWithoutHoldsInput>, CompanyUncheckedUpdateWithoutHoldsInput>
+  }
+
+  export type EventCreateNestedOneWithoutSponsorshipsInput = {
+    create?: XOR<EventCreateWithoutSponsorshipsInput, EventUncheckedCreateWithoutSponsorshipsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutSponsorshipsInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type CompanyCreateNestedOneWithoutSponsorshipsInput = {
+    create?: XOR<CompanyCreateWithoutSponsorshipsInput, CompanyUncheckedCreateWithoutSponsorshipsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutSponsorshipsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type EventUpdateOneRequiredWithoutSponsorshipsNestedInput = {
+    create?: XOR<EventCreateWithoutSponsorshipsInput, EventUncheckedCreateWithoutSponsorshipsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutSponsorshipsInput
+    upsert?: EventUpsertWithoutSponsorshipsInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutSponsorshipsInput, EventUpdateWithoutSponsorshipsInput>, EventUncheckedUpdateWithoutSponsorshipsInput>
+  }
+
+  export type CompanyUpdateOneRequiredWithoutSponsorshipsNestedInput = {
+    create?: XOR<CompanyCreateWithoutSponsorshipsInput, CompanyUncheckedCreateWithoutSponsorshipsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutSponsorshipsInput
+    upsert?: CompanyUpsertWithoutSponsorshipsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutSponsorshipsInput, CompanyUpdateWithoutSponsorshipsInput>, CompanyUncheckedUpdateWithoutSponsorshipsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -8244,6 +20574,13 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type NestedEnumRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
+  }
+
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -8258,14 +20595,61 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRoleFilter<$PrismaModel>
+    _max?: NestedEnumRoleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSponsorshipTierFilter<$PrismaModel = never> = {
+    equals?: $Enums.SponsorshipTier | EnumSponsorshipTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSponsorshipTierFilter<$PrismaModel> | $Enums.SponsorshipTier
+  }
+
+  export type NestedEnumHoldStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.HoldStatus | EnumHoldStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHoldStatusFilter<$PrismaModel> | $Enums.HoldStatus
+  }
+
+  export type NestedEnumSponsorshipTierWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SponsorshipTier | EnumSponsorshipTierFieldRefInput<$PrismaModel>
+    in?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SponsorshipTier[] | ListEnumSponsorshipTierFieldRefInput<$PrismaModel>
+    not?: NestedEnumSponsorshipTierWithAggregatesFilter<$PrismaModel> | $Enums.SponsorshipTier
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSponsorshipTierFilter<$PrismaModel>
+    _max?: NestedEnumSponsorshipTierFilter<$PrismaModel>
+  }
+
+  export type NestedEnumHoldStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.HoldStatus | EnumHoldStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.HoldStatus[] | ListEnumHoldStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumHoldStatusWithAggregatesFilter<$PrismaModel> | $Enums.HoldStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumHoldStatusFilter<$PrismaModel>
+    _max?: NestedEnumHoldStatusFilter<$PrismaModel>
+  }
+
   export type UserCreateWithoutPostsInput = {
     id?: string
     name?: string | null
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
+    student?: StudentProfileCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPostsInput = {
@@ -8274,8 +20658,11 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPostsInput = {
@@ -8300,8 +20687,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostsInput = {
@@ -8310,8 +20700,11 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -8320,7 +20713,10 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     sessions?: SessionCreateNestedManyWithoutUserInput
+    student?: StudentProfileCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileCreateNestedOneWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
   }
 
@@ -8330,7 +20726,10 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileUncheckedCreateNestedOneWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
@@ -8356,7 +20755,10 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUpdateOneWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
   }
 
@@ -8366,7 +20768,10 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
@@ -8376,7 +20781,10 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
+    student?: StudentProfileCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileCreateNestedOneWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
   }
 
@@ -8386,7 +20794,10 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
+    employer?: EmployerProfileUncheckedCreateNestedOneWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
@@ -8412,7 +20823,10 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUpdateOneWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
   }
 
@@ -8422,7 +20836,10 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+    employer?: EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
@@ -8486,6 +20903,48 @@ export namespace Prisma {
   export type SessionCreateManyUserInputEnvelope = {
     data: SessionCreateManyUserInput | SessionCreateManyUserInput[]
     skipDuplicates?: boolean
+  }
+
+  export type StudentProfileCreateWithoutUserInput = {
+    id?: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+    registrations?: StudentRegistrationCreateNestedManyWithoutStudentInput
+  }
+
+  export type StudentProfileUncheckedCreateWithoutUserInput = {
+    id?: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutStudentInput
+  }
+
+  export type StudentProfileCreateOrConnectWithoutUserInput = {
+    where: StudentProfileWhereUniqueInput
+    create: XOR<StudentProfileCreateWithoutUserInput, StudentProfileUncheckedCreateWithoutUserInput>
+  }
+
+  export type EmployerProfileCreateWithoutUserInput = {
+    id?: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+    company: CompanyCreateNestedOneWithoutEmployersInput
+  }
+
+  export type EmployerProfileUncheckedCreateWithoutUserInput = {
+    id?: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+    companyId: string
+  }
+
+  export type EmployerProfileCreateOrConnectWithoutUserInput = {
+    where: EmployerProfileWhereUniqueInput
+    create: XOR<EmployerProfileCreateWithoutUserInput, EmployerProfileUncheckedCreateWithoutUserInput>
   }
 
   export type PostCreateWithoutCreatedByInput = {
@@ -8572,6 +21031,60 @@ export namespace Prisma {
     expires?: DateTimeFilter<"Session"> | Date | string
   }
 
+  export type StudentProfileUpsertWithoutUserInput = {
+    update: XOR<StudentProfileUpdateWithoutUserInput, StudentProfileUncheckedUpdateWithoutUserInput>
+    create: XOR<StudentProfileCreateWithoutUserInput, StudentProfileUncheckedCreateWithoutUserInput>
+    where?: StudentProfileWhereInput
+  }
+
+  export type StudentProfileUpdateToOneWithWhereWithoutUserInput = {
+    where?: StudentProfileWhereInput
+    data: XOR<StudentProfileUpdateWithoutUserInput, StudentProfileUncheckedUpdateWithoutUserInput>
+  }
+
+  export type StudentProfileUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: StudentRegistrationUpdateManyWithoutStudentNestedInput
+  }
+
+  export type StudentProfileUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutStudentNestedInput
+  }
+
+  export type EmployerProfileUpsertWithoutUserInput = {
+    update: XOR<EmployerProfileUpdateWithoutUserInput, EmployerProfileUncheckedUpdateWithoutUserInput>
+    create: XOR<EmployerProfileCreateWithoutUserInput, EmployerProfileUncheckedCreateWithoutUserInput>
+    where?: EmployerProfileWhereInput
+  }
+
+  export type EmployerProfileUpdateToOneWithWhereWithoutUserInput = {
+    where?: EmployerProfileWhereInput
+    data: XOR<EmployerProfileUpdateWithoutUserInput, EmployerProfileUncheckedUpdateWithoutUserInput>
+  }
+
+  export type EmployerProfileUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    company?: CompanyUpdateOneRequiredWithoutEmployersNestedInput
+  }
+
+  export type EmployerProfileUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: StringFieldUpdateOperationsInput | string
+  }
+
   export type PostUpsertWithWhereUniqueWithoutCreatedByInput = {
     where: PostWhereUniqueInput
     update: XOR<PostUpdateWithoutCreatedByInput, PostUncheckedUpdateWithoutCreatedByInput>
@@ -8597,6 +21110,1218 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Post"> | Date | string
     updatedAt?: DateTimeFilter<"Post"> | Date | string
     createdById?: StringFilter<"Post"> | string
+  }
+
+  export type UserCreateWithoutStudentInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.Role
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    employer?: EmployerProfileCreateNestedOneWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutStudentInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.Role
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    employer?: EmployerProfileUncheckedCreateNestedOneWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutStudentInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutStudentInput, UserUncheckedCreateWithoutStudentInput>
+  }
+
+  export type StudentRegistrationCreateWithoutStudentInput = {
+    id?: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
+    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+  }
+
+  export type StudentRegistrationUncheckedCreateWithoutStudentInput = {
+    id?: string
+    eventId: string
+    timeSlotId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationCreateOrConnectWithoutStudentInput = {
+    where: StudentRegistrationWhereUniqueInput
+    create: XOR<StudentRegistrationCreateWithoutStudentInput, StudentRegistrationUncheckedCreateWithoutStudentInput>
+  }
+
+  export type StudentRegistrationCreateManyStudentInputEnvelope = {
+    data: StudentRegistrationCreateManyStudentInput | StudentRegistrationCreateManyStudentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutStudentInput = {
+    update: XOR<UserUpdateWithoutStudentInput, UserUncheckedUpdateWithoutStudentInput>
+    create: XOR<UserCreateWithoutStudentInput, UserUncheckedCreateWithoutStudentInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutStudentInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutStudentInput, UserUncheckedUpdateWithoutStudentInput>
+  }
+
+  export type UserUpdateWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    employer?: EmployerProfileUpdateOneWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    employer?: EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type StudentRegistrationUpsertWithWhereUniqueWithoutStudentInput = {
+    where: StudentRegistrationWhereUniqueInput
+    update: XOR<StudentRegistrationUpdateWithoutStudentInput, StudentRegistrationUncheckedUpdateWithoutStudentInput>
+    create: XOR<StudentRegistrationCreateWithoutStudentInput, StudentRegistrationUncheckedCreateWithoutStudentInput>
+  }
+
+  export type StudentRegistrationUpdateWithWhereUniqueWithoutStudentInput = {
+    where: StudentRegistrationWhereUniqueInput
+    data: XOR<StudentRegistrationUpdateWithoutStudentInput, StudentRegistrationUncheckedUpdateWithoutStudentInput>
+  }
+
+  export type StudentRegistrationUpdateManyWithWhereWithoutStudentInput = {
+    where: StudentRegistrationScalarWhereInput
+    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyWithoutStudentInput>
+  }
+
+  export type StudentRegistrationScalarWhereInput = {
+    AND?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+    OR?: StudentRegistrationScalarWhereInput[]
+    NOT?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+    id?: StringFilter<"StudentRegistration"> | string
+    eventId?: StringFilter<"StudentRegistration"> | string
+    studentId?: StringFilter<"StudentRegistration"> | string
+    timeSlotId?: StringFilter<"StudentRegistration"> | string
+    preferredCompanyId?: StringNullableFilter<"StudentRegistration"> | string | null
+    resumeObjectKey?: StringNullableFilter<"StudentRegistration"> | string | null
+    resumeFileName?: StringNullableFilter<"StudentRegistration"> | string | null
+    consentAt?: DateTimeNullableFilter<"StudentRegistration"> | Date | string | null
+    createdAt?: DateTimeFilter<"StudentRegistration"> | Date | string
+  }
+
+  export type UserCreateWithoutEmployerInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.Role
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    student?: StudentProfileCreateNestedOneWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutEmployerInput = {
+    id?: string
+    name?: string | null
+    email?: string | null
+    emailVerified?: Date | string | null
+    image?: string | null
+    role?: $Enums.Role
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutEmployerInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutEmployerInput, UserUncheckedCreateWithoutEmployerInput>
+  }
+
+  export type CompanyCreateWithoutEmployersInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutEmployersInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutEmployersInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutEmployersInput, CompanyUncheckedCreateWithoutEmployersInput>
+  }
+
+  export type UserUpsertWithoutEmployerInput = {
+    update: XOR<UserUpdateWithoutEmployerInput, UserUncheckedUpdateWithoutEmployerInput>
+    create: XOR<UserCreateWithoutEmployerInput, UserUncheckedCreateWithoutEmployerInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutEmployerInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutEmployerInput, UserUncheckedUpdateWithoutEmployerInput>
+  }
+
+  export type UserUpdateWithoutEmployerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUpdateOneWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutEmployerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type CompanyUpsertWithoutEmployersInput = {
+    update: XOR<CompanyUpdateWithoutEmployersInput, CompanyUncheckedUpdateWithoutEmployersInput>
+    create: XOR<CompanyCreateWithoutEmployersInput, CompanyUncheckedCreateWithoutEmployersInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutEmployersInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutEmployersInput, CompanyUncheckedUpdateWithoutEmployersInput>
+  }
+
+  export type CompanyUpdateWithoutEmployersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutEmployersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type EmployerProfileCreateWithoutCompanyInput = {
+    id?: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+    user: UserCreateNestedOneWithoutEmployerInput
+  }
+
+  export type EmployerProfileUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    userId: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+  }
+
+  export type EmployerProfileCreateOrConnectWithoutCompanyInput = {
+    where: EmployerProfileWhereUniqueInput
+    create: XOR<EmployerProfileCreateWithoutCompanyInput, EmployerProfileUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type EmployerProfileCreateManyCompanyInputEnvelope = {
+    data: EmployerProfileCreateManyCompanyInput | EmployerProfileCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StudentRegistrationCreateWithoutPreferredCompanyInput = {
+    id?: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
+    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
+  }
+
+  export type StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    timeSlotId: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput = {
+    where: StudentRegistrationWhereUniqueInput
+    create: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput>
+  }
+
+  export type StudentRegistrationCreateManyPreferredCompanyInputEnvelope = {
+    data: StudentRegistrationCreateManyPreferredCompanyInput | StudentRegistrationCreateManyPreferredCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SponsorshipHoldCreateWithoutCompanyInput = {
+    id?: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+    event: EventCreateNestedOneWithoutHoldsInput
+  }
+
+  export type SponsorshipHoldUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    eventId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldCreateOrConnectWithoutCompanyInput = {
+    where: SponsorshipHoldWhereUniqueInput
+    create: XOR<SponsorshipHoldCreateWithoutCompanyInput, SponsorshipHoldUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type SponsorshipHoldCreateManyCompanyInputEnvelope = {
+    data: SponsorshipHoldCreateManyCompanyInput | SponsorshipHoldCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SponsorshipCreateWithoutCompanyInput = {
+    id?: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+    event: EventCreateNestedOneWithoutSponsorshipsInput
+  }
+
+  export type SponsorshipUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    eventId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+  }
+
+  export type SponsorshipCreateOrConnectWithoutCompanyInput = {
+    where: SponsorshipWhereUniqueInput
+    create: XOR<SponsorshipCreateWithoutCompanyInput, SponsorshipUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type SponsorshipCreateManyCompanyInputEnvelope = {
+    data: SponsorshipCreateManyCompanyInput | SponsorshipCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmployerProfileUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: EmployerProfileWhereUniqueInput
+    update: XOR<EmployerProfileUpdateWithoutCompanyInput, EmployerProfileUncheckedUpdateWithoutCompanyInput>
+    create: XOR<EmployerProfileCreateWithoutCompanyInput, EmployerProfileUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type EmployerProfileUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: EmployerProfileWhereUniqueInput
+    data: XOR<EmployerProfileUpdateWithoutCompanyInput, EmployerProfileUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type EmployerProfileUpdateManyWithWhereWithoutCompanyInput = {
+    where: EmployerProfileScalarWhereInput
+    data: XOR<EmployerProfileUpdateManyMutationInput, EmployerProfileUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type EmployerProfileScalarWhereInput = {
+    AND?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
+    OR?: EmployerProfileScalarWhereInput[]
+    NOT?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
+    id?: StringFilter<"EmployerProfile"> | string
+    userId?: StringFilter<"EmployerProfile"> | string
+    fullName?: StringFilter<"EmployerProfile"> | string
+    title?: StringNullableFilter<"EmployerProfile"> | string | null
+    phone?: StringNullableFilter<"EmployerProfile"> | string | null
+    companyId?: StringFilter<"EmployerProfile"> | string
+  }
+
+  export type StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput = {
+    where: StudentRegistrationWhereUniqueInput
+    update: XOR<StudentRegistrationUpdateWithoutPreferredCompanyInput, StudentRegistrationUncheckedUpdateWithoutPreferredCompanyInput>
+    create: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput>
+  }
+
+  export type StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput = {
+    where: StudentRegistrationWhereUniqueInput
+    data: XOR<StudentRegistrationUpdateWithoutPreferredCompanyInput, StudentRegistrationUncheckedUpdateWithoutPreferredCompanyInput>
+  }
+
+  export type StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput = {
+    where: StudentRegistrationScalarWhereInput
+    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyInput>
+  }
+
+  export type SponsorshipHoldUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: SponsorshipHoldWhereUniqueInput
+    update: XOR<SponsorshipHoldUpdateWithoutCompanyInput, SponsorshipHoldUncheckedUpdateWithoutCompanyInput>
+    create: XOR<SponsorshipHoldCreateWithoutCompanyInput, SponsorshipHoldUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type SponsorshipHoldUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: SponsorshipHoldWhereUniqueInput
+    data: XOR<SponsorshipHoldUpdateWithoutCompanyInput, SponsorshipHoldUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type SponsorshipHoldUpdateManyWithWhereWithoutCompanyInput = {
+    where: SponsorshipHoldScalarWhereInput
+    data: XOR<SponsorshipHoldUpdateManyMutationInput, SponsorshipHoldUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type SponsorshipHoldScalarWhereInput = {
+    AND?: SponsorshipHoldScalarWhereInput | SponsorshipHoldScalarWhereInput[]
+    OR?: SponsorshipHoldScalarWhereInput[]
+    NOT?: SponsorshipHoldScalarWhereInput | SponsorshipHoldScalarWhereInput[]
+    id?: StringFilter<"SponsorshipHold"> | string
+    eventId?: StringFilter<"SponsorshipHold"> | string
+    companyId?: StringFilter<"SponsorshipHold"> | string
+    tier?: EnumSponsorshipTierFilter<"SponsorshipHold"> | $Enums.SponsorshipTier
+    tables?: IntFilter<"SponsorshipHold"> | number
+    expiresAt?: DateTimeFilter<"SponsorshipHold"> | Date | string
+    status?: EnumHoldStatusFilter<"SponsorshipHold"> | $Enums.HoldStatus
+  }
+
+  export type SponsorshipUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: SponsorshipWhereUniqueInput
+    update: XOR<SponsorshipUpdateWithoutCompanyInput, SponsorshipUncheckedUpdateWithoutCompanyInput>
+    create: XOR<SponsorshipCreateWithoutCompanyInput, SponsorshipUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type SponsorshipUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: SponsorshipWhereUniqueInput
+    data: XOR<SponsorshipUpdateWithoutCompanyInput, SponsorshipUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type SponsorshipUpdateManyWithWhereWithoutCompanyInput = {
+    where: SponsorshipScalarWhereInput
+    data: XOR<SponsorshipUpdateManyMutationInput, SponsorshipUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type SponsorshipScalarWhereInput = {
+    AND?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
+    OR?: SponsorshipScalarWhereInput[]
+    NOT?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
+    id?: StringFilter<"Sponsorship"> | string
+    eventId?: StringFilter<"Sponsorship"> | string
+    companyId?: StringFilter<"Sponsorship"> | string
+    tier?: EnumSponsorshipTierFilter<"Sponsorship"> | $Enums.SponsorshipTier
+    tables?: IntFilter<"Sponsorship"> | number
+    squarePaymentId?: StringNullableFilter<"Sponsorship"> | string | null
+    paidAt?: DateTimeNullableFilter<"Sponsorship"> | Date | string | null
+  }
+
+  export type TimeSlotCreateWithoutEventInput = {
+    id?: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    registrations?: StudentRegistrationCreateNestedManyWithoutTimeSlotInput
+  }
+
+  export type TimeSlotUncheckedCreateWithoutEventInput = {
+    id?: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutTimeSlotInput
+  }
+
+  export type TimeSlotCreateOrConnectWithoutEventInput = {
+    where: TimeSlotWhereUniqueInput
+    create: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput>
+  }
+
+  export type TimeSlotCreateManyEventInputEnvelope = {
+    data: TimeSlotCreateManyEventInput | TimeSlotCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StudentRegistrationCreateWithoutEventInput = {
+    id?: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
+    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
+    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+  }
+
+  export type StudentRegistrationUncheckedCreateWithoutEventInput = {
+    id?: string
+    studentId: string
+    timeSlotId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationCreateOrConnectWithoutEventInput = {
+    where: StudentRegistrationWhereUniqueInput
+    create: XOR<StudentRegistrationCreateWithoutEventInput, StudentRegistrationUncheckedCreateWithoutEventInput>
+  }
+
+  export type StudentRegistrationCreateManyEventInputEnvelope = {
+    data: StudentRegistrationCreateManyEventInput | StudentRegistrationCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SponsorshipHoldCreateWithoutEventInput = {
+    id?: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+    company: CompanyCreateNestedOneWithoutHoldsInput
+  }
+
+  export type SponsorshipHoldUncheckedCreateWithoutEventInput = {
+    id?: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldCreateOrConnectWithoutEventInput = {
+    where: SponsorshipHoldWhereUniqueInput
+    create: XOR<SponsorshipHoldCreateWithoutEventInput, SponsorshipHoldUncheckedCreateWithoutEventInput>
+  }
+
+  export type SponsorshipHoldCreateManyEventInputEnvelope = {
+    data: SponsorshipHoldCreateManyEventInput | SponsorshipHoldCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SponsorshipCreateWithoutEventInput = {
+    id?: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+    company: CompanyCreateNestedOneWithoutSponsorshipsInput
+  }
+
+  export type SponsorshipUncheckedCreateWithoutEventInput = {
+    id?: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+  }
+
+  export type SponsorshipCreateOrConnectWithoutEventInput = {
+    where: SponsorshipWhereUniqueInput
+    create: XOR<SponsorshipCreateWithoutEventInput, SponsorshipUncheckedCreateWithoutEventInput>
+  }
+
+  export type SponsorshipCreateManyEventInputEnvelope = {
+    data: SponsorshipCreateManyEventInput | SponsorshipCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TimeSlotUpsertWithWhereUniqueWithoutEventInput = {
+    where: TimeSlotWhereUniqueInput
+    update: XOR<TimeSlotUpdateWithoutEventInput, TimeSlotUncheckedUpdateWithoutEventInput>
+    create: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput>
+  }
+
+  export type TimeSlotUpdateWithWhereUniqueWithoutEventInput = {
+    where: TimeSlotWhereUniqueInput
+    data: XOR<TimeSlotUpdateWithoutEventInput, TimeSlotUncheckedUpdateWithoutEventInput>
+  }
+
+  export type TimeSlotUpdateManyWithWhereWithoutEventInput = {
+    where: TimeSlotScalarWhereInput
+    data: XOR<TimeSlotUpdateManyMutationInput, TimeSlotUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type TimeSlotScalarWhereInput = {
+    AND?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
+    OR?: TimeSlotScalarWhereInput[]
+    NOT?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
+    id?: StringFilter<"TimeSlot"> | string
+    eventId?: StringFilter<"TimeSlot"> | string
+    label?: StringFilter<"TimeSlot"> | string
+    startsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+    endsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+  }
+
+  export type StudentRegistrationUpsertWithWhereUniqueWithoutEventInput = {
+    where: StudentRegistrationWhereUniqueInput
+    update: XOR<StudentRegistrationUpdateWithoutEventInput, StudentRegistrationUncheckedUpdateWithoutEventInput>
+    create: XOR<StudentRegistrationCreateWithoutEventInput, StudentRegistrationUncheckedCreateWithoutEventInput>
+  }
+
+  export type StudentRegistrationUpdateWithWhereUniqueWithoutEventInput = {
+    where: StudentRegistrationWhereUniqueInput
+    data: XOR<StudentRegistrationUpdateWithoutEventInput, StudentRegistrationUncheckedUpdateWithoutEventInput>
+  }
+
+  export type StudentRegistrationUpdateManyWithWhereWithoutEventInput = {
+    where: StudentRegistrationScalarWhereInput
+    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type SponsorshipHoldUpsertWithWhereUniqueWithoutEventInput = {
+    where: SponsorshipHoldWhereUniqueInput
+    update: XOR<SponsorshipHoldUpdateWithoutEventInput, SponsorshipHoldUncheckedUpdateWithoutEventInput>
+    create: XOR<SponsorshipHoldCreateWithoutEventInput, SponsorshipHoldUncheckedCreateWithoutEventInput>
+  }
+
+  export type SponsorshipHoldUpdateWithWhereUniqueWithoutEventInput = {
+    where: SponsorshipHoldWhereUniqueInput
+    data: XOR<SponsorshipHoldUpdateWithoutEventInput, SponsorshipHoldUncheckedUpdateWithoutEventInput>
+  }
+
+  export type SponsorshipHoldUpdateManyWithWhereWithoutEventInput = {
+    where: SponsorshipHoldScalarWhereInput
+    data: XOR<SponsorshipHoldUpdateManyMutationInput, SponsorshipHoldUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type SponsorshipUpsertWithWhereUniqueWithoutEventInput = {
+    where: SponsorshipWhereUniqueInput
+    update: XOR<SponsorshipUpdateWithoutEventInput, SponsorshipUncheckedUpdateWithoutEventInput>
+    create: XOR<SponsorshipCreateWithoutEventInput, SponsorshipUncheckedCreateWithoutEventInput>
+  }
+
+  export type SponsorshipUpdateWithWhereUniqueWithoutEventInput = {
+    where: SponsorshipWhereUniqueInput
+    data: XOR<SponsorshipUpdateWithoutEventInput, SponsorshipUncheckedUpdateWithoutEventInput>
+  }
+
+  export type SponsorshipUpdateManyWithWhereWithoutEventInput = {
+    where: SponsorshipScalarWhereInput
+    data: XOR<SponsorshipUpdateManyMutationInput, SponsorshipUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type EventCreateWithoutTimeSlotsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutTimeSlotsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutTimeSlotsInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutTimeSlotsInput, EventUncheckedCreateWithoutTimeSlotsInput>
+  }
+
+  export type StudentRegistrationCreateWithoutTimeSlotInput = {
+    id?: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
+    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+  }
+
+  export type StudentRegistrationUncheckedCreateWithoutTimeSlotInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationCreateOrConnectWithoutTimeSlotInput = {
+    where: StudentRegistrationWhereUniqueInput
+    create: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput>
+  }
+
+  export type StudentRegistrationCreateManyTimeSlotInputEnvelope = {
+    data: StudentRegistrationCreateManyTimeSlotInput | StudentRegistrationCreateManyTimeSlotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EventUpsertWithoutTimeSlotsInput = {
+    update: XOR<EventUpdateWithoutTimeSlotsInput, EventUncheckedUpdateWithoutTimeSlotsInput>
+    create: XOR<EventCreateWithoutTimeSlotsInput, EventUncheckedCreateWithoutTimeSlotsInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutTimeSlotsInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutTimeSlotsInput, EventUncheckedUpdateWithoutTimeSlotsInput>
+  }
+
+  export type EventUpdateWithoutTimeSlotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutTimeSlotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput = {
+    where: StudentRegistrationWhereUniqueInput
+    update: XOR<StudentRegistrationUpdateWithoutTimeSlotInput, StudentRegistrationUncheckedUpdateWithoutTimeSlotInput>
+    create: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput>
+  }
+
+  export type StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput = {
+    where: StudentRegistrationWhereUniqueInput
+    data: XOR<StudentRegistrationUpdateWithoutTimeSlotInput, StudentRegistrationUncheckedUpdateWithoutTimeSlotInput>
+  }
+
+  export type StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput = {
+    where: StudentRegistrationScalarWhereInput
+    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyWithoutTimeSlotInput>
+  }
+
+  export type EventCreateWithoutRegistrationsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutRegistrationsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutRegistrationsInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
+  }
+
+  export type StudentProfileCreateWithoutRegistrationsInput = {
+    id?: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+    user: UserCreateNestedOneWithoutStudentInput
+  }
+
+  export type StudentProfileUncheckedCreateWithoutRegistrationsInput = {
+    id?: string
+    userId: string
+    fullName: string
+    gradYear?: number | null
+    major?: string | null
+  }
+
+  export type StudentProfileCreateOrConnectWithoutRegistrationsInput = {
+    where: StudentProfileWhereUniqueInput
+    create: XOR<StudentProfileCreateWithoutRegistrationsInput, StudentProfileUncheckedCreateWithoutRegistrationsInput>
+  }
+
+  export type TimeSlotCreateWithoutRegistrationsInput = {
+    id?: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    event: EventCreateNestedOneWithoutTimeSlotsInput
+  }
+
+  export type TimeSlotUncheckedCreateWithoutRegistrationsInput = {
+    id?: string
+    eventId: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+  }
+
+  export type TimeSlotCreateOrConnectWithoutRegistrationsInput = {
+    where: TimeSlotWhereUniqueInput
+    create: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
+  }
+
+  export type CompanyCreateWithoutPreferredByInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutPreferredByInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutPreferredByInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
+  }
+
+  export type EventUpsertWithoutRegistrationsInput = {
+    update: XOR<EventUpdateWithoutRegistrationsInput, EventUncheckedUpdateWithoutRegistrationsInput>
+    create: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutRegistrationsInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutRegistrationsInput, EventUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type EventUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type StudentProfileUpsertWithoutRegistrationsInput = {
+    update: XOR<StudentProfileUpdateWithoutRegistrationsInput, StudentProfileUncheckedUpdateWithoutRegistrationsInput>
+    create: XOR<StudentProfileCreateWithoutRegistrationsInput, StudentProfileUncheckedCreateWithoutRegistrationsInput>
+    where?: StudentProfileWhereInput
+  }
+
+  export type StudentProfileUpdateToOneWithWhereWithoutRegistrationsInput = {
+    where?: StudentProfileWhereInput
+    data: XOR<StudentProfileUpdateWithoutRegistrationsInput, StudentProfileUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type StudentProfileUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutStudentNestedInput
+  }
+
+  export type StudentProfileUncheckedUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    gradYear?: NullableIntFieldUpdateOperationsInput | number | null
+    major?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TimeSlotUpsertWithoutRegistrationsInput = {
+    update: XOR<TimeSlotUpdateWithoutRegistrationsInput, TimeSlotUncheckedUpdateWithoutRegistrationsInput>
+    create: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
+    where?: TimeSlotWhereInput
+  }
+
+  export type TimeSlotUpdateToOneWithWhereWithoutRegistrationsInput = {
+    where?: TimeSlotWhereInput
+    data: XOR<TimeSlotUpdateWithoutRegistrationsInput, TimeSlotUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type TimeSlotUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutTimeSlotsNestedInput
+  }
+
+  export type TimeSlotUncheckedUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyUpsertWithoutPreferredByInput = {
+    update: XOR<CompanyUpdateWithoutPreferredByInput, CompanyUncheckedUpdateWithoutPreferredByInput>
+    create: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutPreferredByInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutPreferredByInput, CompanyUncheckedUpdateWithoutPreferredByInput>
+  }
+
+  export type CompanyUpdateWithoutPreferredByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutPreferredByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type EventCreateWithoutHoldsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutHoldsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutHoldsInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutHoldsInput, EventUncheckedCreateWithoutHoldsInput>
+  }
+
+  export type CompanyCreateWithoutHoldsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
+    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutHoldsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
+    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutHoldsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutHoldsInput, CompanyUncheckedCreateWithoutHoldsInput>
+  }
+
+  export type EventUpsertWithoutHoldsInput = {
+    update: XOR<EventUpdateWithoutHoldsInput, EventUncheckedUpdateWithoutHoldsInput>
+    create: XOR<EventCreateWithoutHoldsInput, EventUncheckedCreateWithoutHoldsInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutHoldsInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutHoldsInput, EventUncheckedUpdateWithoutHoldsInput>
+  }
+
+  export type EventUpdateWithoutHoldsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutHoldsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type CompanyUpsertWithoutHoldsInput = {
+    update: XOR<CompanyUpdateWithoutHoldsInput, CompanyUncheckedUpdateWithoutHoldsInput>
+    create: XOR<CompanyCreateWithoutHoldsInput, CompanyUncheckedCreateWithoutHoldsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutHoldsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutHoldsInput, CompanyUncheckedUpdateWithoutHoldsInput>
+  }
+
+  export type CompanyUpdateWithoutHoldsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
+    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutHoldsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
+    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type EventCreateWithoutSponsorshipsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutSponsorshipsInput = {
+    id?: string
+    name: string
+    startsAt?: Date | string | null
+    endsAt?: Date | string | null
+    totalTables: number
+    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutSponsorshipsInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutSponsorshipsInput, EventUncheckedCreateWithoutSponsorshipsInput>
+  }
+
+  export type CompanyCreateWithoutSponsorshipsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
+    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutSponsorshipsInput = {
+    id?: string
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
+    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutSponsorshipsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutSponsorshipsInput, CompanyUncheckedCreateWithoutSponsorshipsInput>
+  }
+
+  export type EventUpsertWithoutSponsorshipsInput = {
+    update: XOR<EventUpdateWithoutSponsorshipsInput, EventUncheckedUpdateWithoutSponsorshipsInput>
+    create: XOR<EventCreateWithoutSponsorshipsInput, EventUncheckedCreateWithoutSponsorshipsInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutSponsorshipsInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutSponsorshipsInput, EventUncheckedUpdateWithoutSponsorshipsInput>
+  }
+
+  export type EventUpdateWithoutSponsorshipsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutSponsorshipsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTables?: IntFieldUpdateOperationsInput | number
+    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type CompanyUpsertWithoutSponsorshipsInput = {
+    update: XOR<CompanyUpdateWithoutSponsorshipsInput, CompanyUncheckedUpdateWithoutSponsorshipsInput>
+    create: XOR<CompanyCreateWithoutSponsorshipsInput, CompanyUncheckedCreateWithoutSponsorshipsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutSponsorshipsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutSponsorshipsInput, CompanyUncheckedUpdateWithoutSponsorshipsInput>
+  }
+
+  export type CompanyUpdateWithoutSponsorshipsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
+    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutSponsorshipsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
+    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type AccountCreateManyUserInput = {
@@ -8708,6 +22433,388 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationCreateManyStudentInput = {
+    id?: string
+    eventId: string
+    timeSlotId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationUpdateWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
+    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+  }
+
+  export type StudentRegistrationUncheckedUpdateWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployerProfileCreateManyCompanyInput = {
+    id?: string
+    userId: string
+    fullName: string
+    title?: string | null
+    phone?: string | null
+  }
+
+  export type StudentRegistrationCreateManyPreferredCompanyInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    timeSlotId: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SponsorshipHoldCreateManyCompanyInput = {
+    id?: string
+    eventId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+  }
+
+  export type SponsorshipCreateManyCompanyInput = {
+    id?: string
+    eventId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+  }
+
+  export type EmployerProfileUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutEmployerNestedInput
+  }
+
+  export type EmployerProfileUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type EmployerProfileUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StudentRegistrationUpdateWithoutPreferredCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
+    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
+  }
+
+  export type StudentRegistrationUncheckedUpdateWithoutPreferredCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SponsorshipHoldUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+    event?: EventUpdateOneRequiredWithoutHoldsNestedInput
+  }
+
+  export type SponsorshipHoldUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    event?: EventUpdateOneRequiredWithoutSponsorshipsNestedInput
+  }
+
+  export type SponsorshipUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type SponsorshipUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TimeSlotCreateManyEventInput = {
+    id?: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+  }
+
+  export type StudentRegistrationCreateManyEventInput = {
+    id?: string
+    studentId: string
+    timeSlotId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SponsorshipHoldCreateManyEventInput = {
+    id?: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    expiresAt: Date | string
+    status?: $Enums.HoldStatus
+  }
+
+  export type SponsorshipCreateManyEventInput = {
+    id?: string
+    companyId: string
+    tier: $Enums.SponsorshipTier
+    tables: number
+    squarePaymentId?: string | null
+    paidAt?: Date | string | null
+  }
+
+  export type TimeSlotUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrations?: StudentRegistrationUpdateManyWithoutTimeSlotNestedInput
+  }
+
+  export type TimeSlotUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrations?: StudentRegistrationUncheckedUpdateManyWithoutTimeSlotNestedInput
+  }
+
+  export type TimeSlotUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
+    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
+    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+  }
+
+  export type StudentRegistrationUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    timeSlotId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SponsorshipHoldUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+    company?: CompanyUpdateOneRequiredWithoutHoldsNestedInput
+  }
+
+  export type SponsorshipHoldUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipHoldUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumHoldStatusFieldUpdateOperationsInput | $Enums.HoldStatus
+  }
+
+  export type SponsorshipUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutSponsorshipsNestedInput
+  }
+
+  export type SponsorshipUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type SponsorshipUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    tier?: EnumSponsorshipTierFieldUpdateOperationsInput | $Enums.SponsorshipTier
+    tables?: IntFieldUpdateOperationsInput | number
+    squarePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type StudentRegistrationCreateManyTimeSlotInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    preferredCompanyId?: string | null
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    consentAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationUpdateWithoutTimeSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
+    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+  }
+
+  export type StudentRegistrationUncheckedUpdateWithoutTimeSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentRegistrationUncheckedUpdateManyWithoutTimeSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

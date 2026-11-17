@@ -129,13 +129,86 @@ exports.Prisma.UserScalarFieldEnum = {
   name: 'name',
   email: 'email',
   emailVerified: 'emailVerified',
-  image: 'image'
+  image: 'image',
+  role: 'role'
 };
 
 exports.Prisma.VerificationTokenScalarFieldEnum = {
   identifier: 'identifier',
   token: 'token',
   expires: 'expires'
+};
+
+exports.Prisma.StudentProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  gradYear: 'gradYear',
+  major: 'major'
+};
+
+exports.Prisma.EmployerProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  title: 'title',
+  phone: 'phone',
+  companyId: 'companyId'
+};
+
+exports.Prisma.CompanyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  website: 'website',
+  emailDomain: 'emailDomain'
+};
+
+exports.Prisma.EventScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  totalTables: 'totalTables'
+};
+
+exports.Prisma.TimeSlotScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  label: 'label',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt'
+};
+
+exports.Prisma.StudentRegistrationScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  studentId: 'studentId',
+  timeSlotId: 'timeSlotId',
+  preferredCompanyId: 'preferredCompanyId',
+  resumeObjectKey: 'resumeObjectKey',
+  resumeFileName: 'resumeFileName',
+  consentAt: 'consentAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SponsorshipHoldScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  companyId: 'companyId',
+  tier: 'tier',
+  tables: 'tables',
+  expiresAt: 'expiresAt',
+  status: 'status'
+};
+
+exports.Prisma.SponsorshipScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  companyId: 'companyId',
+  tier: 'tier',
+  tables: 'tables',
+  squarePaymentId: 'squarePaymentId',
+  paidAt: 'paidAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -152,14 +225,38 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.Role = exports.$Enums.Role = {
+  STUDENT: 'STUDENT',
+  EMPLOYER: 'EMPLOYER',
+  ADMIN: 'ADMIN'
+};
 
+exports.SponsorshipTier = exports.$Enums.SponsorshipTier = {
+  SILVER: 'SILVER',
+  GOLD: 'GOLD',
+  PLATINUM: 'PLATINUM'
+};
+
+exports.HoldStatus = exports.$Enums.HoldStatus = {
+  HOLD: 'HOLD',
+  EXPIRED: 'EXPIRED',
+  CONVERTED: 'CONVERTED'
+};
 
 exports.Prisma.ModelName = {
   Post: 'Post',
   Account: 'Account',
   Session: 'Session',
   User: 'User',
-  VerificationToken: 'VerificationToken'
+  VerificationToken: 'VerificationToken',
+  StudentProfile: 'StudentProfile',
+  EmployerProfile: 'EmployerProfile',
+  Company: 'Company',
+  Event: 'Event',
+  TimeSlot: 'TimeSlot',
+  StudentRegistration: 'StudentRegistration',
+  SponsorshipHold: 'SponsorshipHold',
+  Sponsorship: 'Sponsorship'
 };
 /**
  * Create the Client
@@ -172,7 +269,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\sathv\\dev\\csa-website\\generated\\prisma",
+      "value": "C:\\Users\\Teddy\\Documents\\CSA-website\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -186,7 +283,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\sathv\\dev\\csa-website\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\Teddy\\Documents\\CSA-website\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -209,13 +306,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nmodel Post {\n  id        Int      @id @default(autoincrement())\n  name      String\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  createdBy   User   @relation(fields: [createdById], references: [id])\n  createdById String\n\n  @@index([name])\n}\n\nmodel Account {\n  id                       String  @id @default(cuid())\n  userId                   String\n  type                     String\n  provider                 String\n  providerAccountId        String\n  refresh_token            String? // @db.Text\n  access_token             String? // @db.Text\n  expires_at               Int?\n  token_type               String?\n  scope                    String?\n  id_token                 String? // @db.Text\n  session_state            String?\n  user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)\n  refresh_token_expires_in Int?\n\n  @@unique([provider, providerAccountId])\n}\n\nmodel Session {\n  id           String   @id @default(cuid())\n  sessionToken String   @unique\n  userId       String\n  expires      DateTime\n  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n\nmodel User {\n  id            String    @id @default(cuid())\n  name          String?\n  email         String?   @unique\n  emailVerified DateTime?\n  image         String?\n  accounts      Account[]\n  sessions      Session[]\n  posts         Post[]\n}\n\nmodel VerificationToken {\n  identifier String\n  token      String   @unique\n  expires    DateTime\n\n  @@unique([identifier, token])\n}\n",
-  "inlineSchemaHash": "69508780e91719746a3c8f42942419d7141e8250b9d3608040265258ae95d5fb",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nenum Role {\n  STUDENT\n  EMPLOYER\n  ADMIN\n}\n\nenum SponsorshipTier {\n  SILVER\n  GOLD\n  PLATINUM\n}\n\nenum HoldStatus {\n  HOLD\n  EXPIRED\n  CONVERTED\n}\n\nmodel Post {\n  id        Int      @id @default(autoincrement())\n  name      String\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  createdBy   User   @relation(fields: [createdById], references: [id])\n  createdById String\n\n  @@index([name])\n}\n\nmodel Account {\n  id                       String  @id @default(cuid())\n  userId                   String\n  type                     String\n  provider                 String\n  providerAccountId        String\n  refresh_token            String? // @db.Text\n  access_token             String? // @db.Text\n  expires_at               Int?\n  token_type               String?\n  scope                    String?\n  id_token                 String? // @db.Text\n  session_state            String?\n  user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)\n  refresh_token_expires_in Int?\n\n  @@unique([provider, providerAccountId])\n}\n\nmodel Session {\n  id           String   @id @default(cuid())\n  sessionToken String   @unique\n  userId       String\n  expires      DateTime\n  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n\nmodel User {\n  id            String           @id @default(cuid())\n  name          String?\n  email         String?          @unique\n  emailVerified DateTime?\n  image         String?\n  role          Role             @default(STUDENT)\n  accounts      Account[]\n  sessions      Session[]\n  student       StudentProfile?\n  employer      EmployerProfile?\n  posts         Post[]\n}\n\nmodel VerificationToken {\n  identifier String\n  token      String   @unique\n  expires    DateTime\n\n  @@unique([identifier, token])\n}\n\nmodel StudentProfile {\n  id            String                @id @default(cuid())\n  userId        String                @unique\n  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)\n  fullName      String\n  gradYear      Int?\n  major         String?\n  registrations StudentRegistration[]\n}\n\nmodel EmployerProfile {\n  id        String  @id @default(cuid())\n  userId    String  @unique\n  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)\n  fullName  String\n  title     String?\n  phone     String?\n  companyId String\n  company   Company @relation(fields: [companyId], references: [id])\n}\n\nmodel Company {\n  id           String                @id @default(cuid())\n  name         String\n  website      String?\n  emailDomain  String?               @unique // e.g. \"danis.com\"\n  employers    EmployerProfile[]\n  preferredBy  StudentRegistration[]\n  holds        SponsorshipHold[]\n  sponsorships Sponsorship[]\n}\n\nmodel Event {\n  id            String                @id @default(cuid())\n  name          String\n  startsAt      DateTime?\n  endsAt        DateTime?\n  totalTables   Int\n  timeSlots     TimeSlot[]\n  registrations StudentRegistration[]\n  holds         SponsorshipHold[]\n  sponsorships  Sponsorship[]\n}\n\nmodel TimeSlot {\n  id            String                @id @default(cuid())\n  eventId       String\n  event         Event                 @relation(fields: [eventId], references: [id], onDelete: Cascade)\n  label         String // \"9:00 AM\"\n  startsAt      DateTime\n  endsAt        DateTime\n  registrations StudentRegistration[]\n\n  @@unique([eventId, startsAt])\n}\n\nmodel StudentRegistration {\n  id                 String         @id @default(cuid())\n  eventId            String\n  event              Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)\n  studentId          String\n  student            StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)\n  timeSlotId         String\n  timeSlot           TimeSlot       @relation(fields: [timeSlotId], references: [id])\n  preferredCompanyId String?\n  preferredCompany   Company?       @relation(fields: [preferredCompanyId], references: [id])\n  resumeObjectKey    String?\n  resumeFileName     String?\n  consentAt          DateTime?\n  createdAt          DateTime       @default(now())\n\n  @@unique([eventId, studentId])\n}\n\n//For later sponsorship payment work\nmodel SponsorshipHold {\n  id        String          @id @default(cuid())\n  eventId   String\n  event     Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)\n  companyId String\n  company   Company         @relation(fields: [companyId], references: [id])\n  tier      SponsorshipTier\n  tables    Int\n  expiresAt DateTime\n  status    HoldStatus      @default(HOLD)\n\n  @@index([eventId, companyId, status])\n}\n\nmodel Sponsorship {\n  id              String          @id @default(cuid())\n  eventId         String\n  event           Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)\n  companyId       String\n  company         Company         @relation(fields: [companyId], references: [id])\n  tier            SponsorshipTier\n  tables          Int\n  squarePaymentId String?\n  paidAt          DateTime?\n\n  @@unique([eventId, companyId])\n}\n",
+  "inlineSchemaHash": "a9e71d956f2d1bf4d11cc5ebeaa8c671bb551b0bd5eaf5a974e9ebff0f6d6ad5",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Post\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdBy\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"PostToUser\"},{\"name\":\"createdById\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null},\"Account\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"provider\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"providerAccountId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"refresh_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"access_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires_at\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"token_type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"scope\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"session_state\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"AccountToUser\"},{\"name\":\"refresh_token_expires_in\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Session\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"sessionToken\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"SessionToUser\"}],\"dbName\":null},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"emailVerified\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"image\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"accounts\",\"kind\":\"object\",\"type\":\"Account\",\"relationName\":\"AccountToUser\"},{\"name\":\"sessions\",\"kind\":\"object\",\"type\":\"Session\",\"relationName\":\"SessionToUser\"},{\"name\":\"posts\",\"kind\":\"object\",\"type\":\"Post\",\"relationName\":\"PostToUser\"}],\"dbName\":null},\"VerificationToken\":{\"fields\":[{\"name\":\"identifier\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Post\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdBy\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"PostToUser\"},{\"name\":\"createdById\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null},\"Account\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"provider\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"providerAccountId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"refresh_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"access_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires_at\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"token_type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"scope\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"session_state\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"AccountToUser\"},{\"name\":\"refresh_token_expires_in\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Session\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"sessionToken\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"SessionToUser\"}],\"dbName\":null},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"emailVerified\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"image\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"Role\"},{\"name\":\"accounts\",\"kind\":\"object\",\"type\":\"Account\",\"relationName\":\"AccountToUser\"},{\"name\":\"sessions\",\"kind\":\"object\",\"type\":\"Session\",\"relationName\":\"SessionToUser\"},{\"name\":\"student\",\"kind\":\"object\",\"type\":\"StudentProfile\",\"relationName\":\"StudentProfileToUser\"},{\"name\":\"employer\",\"kind\":\"object\",\"type\":\"EmployerProfile\",\"relationName\":\"EmployerProfileToUser\"},{\"name\":\"posts\",\"kind\":\"object\",\"type\":\"Post\",\"relationName\":\"PostToUser\"}],\"dbName\":null},\"VerificationToken\":{\"fields\":[{\"name\":\"identifier\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"StudentProfile\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"StudentProfileToUser\"},{\"name\":\"fullName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"gradYear\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"major\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"registrations\",\"kind\":\"object\",\"type\":\"StudentRegistration\",\"relationName\":\"StudentProfileToStudentRegistration\"}],\"dbName\":null},\"EmployerProfile\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"EmployerProfileToUser\"},{\"name\":\"fullName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"companyId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"company\",\"kind\":\"object\",\"type\":\"Company\",\"relationName\":\"CompanyToEmployerProfile\"}],\"dbName\":null},\"Company\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"website\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"emailDomain\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"employers\",\"kind\":\"object\",\"type\":\"EmployerProfile\",\"relationName\":\"CompanyToEmployerProfile\"},{\"name\":\"preferredBy\",\"kind\":\"object\",\"type\":\"StudentRegistration\",\"relationName\":\"CompanyToStudentRegistration\"},{\"name\":\"holds\",\"kind\":\"object\",\"type\":\"SponsorshipHold\",\"relationName\":\"CompanyToSponsorshipHold\"},{\"name\":\"sponsorships\",\"kind\":\"object\",\"type\":\"Sponsorship\",\"relationName\":\"CompanyToSponsorship\"}],\"dbName\":null},\"Event\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"startsAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"endsAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"totalTables\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"timeSlots\",\"kind\":\"object\",\"type\":\"TimeSlot\",\"relationName\":\"EventToTimeSlot\"},{\"name\":\"registrations\",\"kind\":\"object\",\"type\":\"StudentRegistration\",\"relationName\":\"EventToStudentRegistration\"},{\"name\":\"holds\",\"kind\":\"object\",\"type\":\"SponsorshipHold\",\"relationName\":\"EventToSponsorshipHold\"},{\"name\":\"sponsorships\",\"kind\":\"object\",\"type\":\"Sponsorship\",\"relationName\":\"EventToSponsorship\"}],\"dbName\":null},\"TimeSlot\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"eventId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event\",\"kind\":\"object\",\"type\":\"Event\",\"relationName\":\"EventToTimeSlot\"},{\"name\":\"label\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"startsAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"endsAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"registrations\",\"kind\":\"object\",\"type\":\"StudentRegistration\",\"relationName\":\"StudentRegistrationToTimeSlot\"}],\"dbName\":null},\"StudentRegistration\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"eventId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event\",\"kind\":\"object\",\"type\":\"Event\",\"relationName\":\"EventToStudentRegistration\"},{\"name\":\"studentId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"student\",\"kind\":\"object\",\"type\":\"StudentProfile\",\"relationName\":\"StudentProfileToStudentRegistration\"},{\"name\":\"timeSlotId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"timeSlot\",\"kind\":\"object\",\"type\":\"TimeSlot\",\"relationName\":\"StudentRegistrationToTimeSlot\"},{\"name\":\"preferredCompanyId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"preferredCompany\",\"kind\":\"object\",\"type\":\"Company\",\"relationName\":\"CompanyToStudentRegistration\"},{\"name\":\"resumeObjectKey\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"resumeFileName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"consentAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"SponsorshipHold\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"eventId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event\",\"kind\":\"object\",\"type\":\"Event\",\"relationName\":\"EventToSponsorshipHold\"},{\"name\":\"companyId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"company\",\"kind\":\"object\",\"type\":\"Company\",\"relationName\":\"CompanyToSponsorshipHold\"},{\"name\":\"tier\",\"kind\":\"enum\",\"type\":\"SponsorshipTier\"},{\"name\":\"tables\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"expiresAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"HoldStatus\"}],\"dbName\":null},\"Sponsorship\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"eventId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event\",\"kind\":\"object\",\"type\":\"Event\",\"relationName\":\"EventToSponsorship\"},{\"name\":\"companyId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"company\",\"kind\":\"object\",\"type\":\"Company\",\"relationName\":\"CompanyToSponsorship\"},{\"name\":\"tier\",\"kind\":\"enum\",\"type\":\"SponsorshipTier\"},{\"name\":\"tables\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"squarePaymentId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"paidAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

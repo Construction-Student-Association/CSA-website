@@ -157,13 +157,86 @@ exports.Prisma.UserScalarFieldEnum = {
   name: 'name',
   email: 'email',
   emailVerified: 'emailVerified',
-  image: 'image'
+  image: 'image',
+  role: 'role'
 };
 
 exports.Prisma.VerificationTokenScalarFieldEnum = {
   identifier: 'identifier',
   token: 'token',
   expires: 'expires'
+};
+
+exports.Prisma.StudentProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  gradYear: 'gradYear',
+  major: 'major'
+};
+
+exports.Prisma.EmployerProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  title: 'title',
+  phone: 'phone',
+  companyId: 'companyId'
+};
+
+exports.Prisma.CompanyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  website: 'website',
+  emailDomain: 'emailDomain'
+};
+
+exports.Prisma.EventScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  totalTables: 'totalTables'
+};
+
+exports.Prisma.TimeSlotScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  label: 'label',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt'
+};
+
+exports.Prisma.StudentRegistrationScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  studentId: 'studentId',
+  timeSlotId: 'timeSlotId',
+  preferredCompanyId: 'preferredCompanyId',
+  resumeObjectKey: 'resumeObjectKey',
+  resumeFileName: 'resumeFileName',
+  consentAt: 'consentAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SponsorshipHoldScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  companyId: 'companyId',
+  tier: 'tier',
+  tables: 'tables',
+  expiresAt: 'expiresAt',
+  status: 'status'
+};
+
+exports.Prisma.SponsorshipScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  companyId: 'companyId',
+  tier: 'tier',
+  tables: 'tables',
+  squarePaymentId: 'squarePaymentId',
+  paidAt: 'paidAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -180,14 +253,38 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.Role = exports.$Enums.Role = {
+  STUDENT: 'STUDENT',
+  EMPLOYER: 'EMPLOYER',
+  ADMIN: 'ADMIN'
+};
 
+exports.SponsorshipTier = exports.$Enums.SponsorshipTier = {
+  SILVER: 'SILVER',
+  GOLD: 'GOLD',
+  PLATINUM: 'PLATINUM'
+};
+
+exports.HoldStatus = exports.$Enums.HoldStatus = {
+  HOLD: 'HOLD',
+  EXPIRED: 'EXPIRED',
+  CONVERTED: 'CONVERTED'
+};
 
 exports.Prisma.ModelName = {
   Post: 'Post',
   Account: 'Account',
   Session: 'Session',
   User: 'User',
-  VerificationToken: 'VerificationToken'
+  VerificationToken: 'VerificationToken',
+  StudentProfile: 'StudentProfile',
+  EmployerProfile: 'EmployerProfile',
+  Company: 'Company',
+  Event: 'Event',
+  TimeSlot: 'TimeSlot',
+  StudentRegistration: 'StudentRegistration',
+  SponsorshipHold: 'SponsorshipHold',
+  Sponsorship: 'Sponsorship'
 };
 
 /**

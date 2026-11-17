@@ -12,6 +12,24 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+enum Role {
+  STUDENT
+  EMPLOYER
+  ADMIN
+}
+
+enum SponsorshipTier {
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+enum HoldStatus {
+  HOLD
+  EXPIRED
+  CONVERTED
+}
+
 model Post {
   id        Int      @id @default(autoincrement())
   name      String
@@ -52,13 +70,16 @@ model Session {
 }
 
 model User {
-  id            String    @id @default(cuid())
+  id            String           @id @default(cuid())
   name          String?
-  email         String?   @unique
+  email         String?          @unique
   emailVerified DateTime?
   image         String?
+  role          Role             @default(STUDENT)
   accounts      Account[]
   sessions      Session[]
+  student       StudentProfile?
+  employer      EmployerProfile?
   posts         Post[]
 }
 
@@ -68,4 +89,107 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model StudentProfile {
+  id            String                @id @default(cuid())
+  userId        String                @unique
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName      String
+  gradYear      Int?
+  major         String?
+  registrations StudentRegistration[]
+}
+
+model EmployerProfile {
+  id        String  @id @default(cuid())
+  userId    String  @unique
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  title     String?
+  phone     String?
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id])
+}
+
+model Company {
+  id           String                @id @default(cuid())
+  name         String
+  website      String?
+  emailDomain  String?               @unique // e.g. "danis.com"
+  employers    EmployerProfile[]
+  preferredBy  StudentRegistration[]
+  holds        SponsorshipHold[]
+  sponsorships Sponsorship[]
+}
+
+model Event {
+  id            String                @id @default(cuid())
+  name          String
+  startsAt      DateTime?
+  endsAt        DateTime?
+  totalTables   Int
+  timeSlots     TimeSlot[]
+  registrations StudentRegistration[]
+  holds         SponsorshipHold[]
+  sponsorships  Sponsorship[]
+}
+
+model TimeSlot {
+  id            String                @id @default(cuid())
+  eventId       String
+  event         Event                 @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  label         String // "9:00 AM"
+  startsAt      DateTime
+  endsAt        DateTime
+  registrations StudentRegistration[]
+
+  @@unique([eventId, startsAt])
+}
+
+model StudentRegistration {
+  id                 String         @id @default(cuid())
+  eventId            String
+  event              Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  studentId          String
+  student            StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  timeSlotId         String
+  timeSlot           TimeSlot       @relation(fields: [timeSlotId], references: [id])
+  preferredCompanyId String?
+  preferredCompany   Company?       @relation(fields: [preferredCompanyId], references: [id])
+  resumeObjectKey    String?
+  resumeFileName     String?
+  consentAt          DateTime?
+  createdAt          DateTime       @default(now())
+
+  @@unique([eventId, studentId])
+}
+
+//For later sponsorship payment work
+model SponsorshipHold {
+  id        String          @id @default(cuid())
+  eventId   String
+  event     Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company         @relation(fields: [companyId], references: [id])
+  tier      SponsorshipTier
+  tables    Int
+  expiresAt DateTime
+  status    HoldStatus      @default(HOLD)
+
+  @@index([eventId, companyId, status])
+}
+
+model Sponsorship {
+  id              String          @id @default(cuid())
+  eventId         String
+  event           Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  companyId       String
+  company         Company         @relation(fields: [companyId], references: [id])
+  tier            SponsorshipTier
+  tables          Int
+  squarePaymentId String?
+  paidAt          DateTime?
+
+  @@unique([eventId, companyId])
 }
