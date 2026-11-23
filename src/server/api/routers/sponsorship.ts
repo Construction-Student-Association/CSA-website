@@ -1,0 +1,211 @@
+import { TRPCError } from "@trpc/server";
+import { z } from "zod";
+
+import {
+  DEFAULT_TOTAL_TABLES,
+  EVENT_NAME,
+  HOLD_MINUTES,
+  TIER_CONFIG,
+  formatUsd,
+} from "@/server/api/sponsorship";
+import {
+  createTRPCRouter,
+  protectedProcedure,
+} from "@/server/api/trpc";
+import type { HoldStatus, PrismaClient } from "../../../../generated/prisma";
+
+async function getOrCreateEvent(db: PrismaClient) {
+  const existing = await db.event.findFirst({
+    where: { name: EVENT_NAME },
+    orderBy: { id: "asc" },
+  });
+  if (existing) return existing;
+
+  return db.event.create({
+    data: {
+      name: EVENT_NAME,
+      totalTables: DEFAULT_TOTAL_TABLES,
+    },
+  });
+}
+
+async function expireStaleHolds(db: PrismaClient, eventId: string) {
+  await db.sponsorshipHold.updateMany({
+    where: {
+      eventId,
+      status: "HOLD",
+      expiresAt: { lt: new Date() },
+    },
+    data: { status: "EXPIRED" },
+  });
+}
+
+async function tablesUsed(db: PrismaClient, eventId: string) {
+  const [holds, paid] = await Promise.all([
+    db.sponsorshipHold.findMany({
+      where: { eventId, status: "HOLD" },
+      select: { tables: true },
+    }),
+    db.sponsorship.findMany({
+      where: { eventId },
+      select: { tables: true },
+    }),
+  ]);
+
+  return (
+    holds.reduce((sum, h) => sum + h.tables, 0) +
+    paid.reduce((sum, s) => sum + s.tables, 0)
+  );
+}
+
+async function requireEmployer(db: PrismaClient, userId: string) {
+  const employer = await db.employerProfile.findUnique({
+    where: { userId },
+    include: { company: true },
+  });
+  if (!employer) {
+    throw new TRPCError({
+      code: "PRECONDITION_FAILED",
+      message: "Complete employer registration first.",
+    });
+  }
+  return employer;
+}
+
+export const sponsorshipRouter = createTRPCRouter({
+  getDashboard: protectedProcedure.query(async ({ ctx }) => {
+    const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+    const event = await getOrCreateEvent(ctx.db);
+    await expireStaleHolds(ctx.db, event.id);
+
+    const [used, hold, sponsorship] = await Promise.all([
+      tablesUsed(ctx.db, event.id),
+      ctx.db.sponsorshipHold.findFirst({
+        where: {
+          eventId: event.id,
+          companyId: employer.companyId,
+          status: "HOLD",
+        },
+        orderBy: { expiresAt: "desc" },
+      }),
+      ctx.db.sponsorship.findUnique({
+        where: {
+          eventId_companyId: {
+            eventId: event.id,
+            companyId: employer.companyId,
+          },
+        },
+      }),
+    ]);
+
+    const tiers = (Object.keys(TIER_CONFIG) as Array<keyof typeof TIER_CONFIG>).map(
+      (key) => ({
+        tier: key,
+        ...TIER_CONFIG[key],
+        priceLabel: formatUsd(TIER_CONFIG[key].priceCents),
+      }),
+    );
+
+    return {
+      employer,
+      event: {
+        id: event.id,
+        name: event.name,
+        totalTables: event.totalTables,
+        tablesRemaining: Math.max(0, event.totalTables - used),
+      },
+      hold,
+      sponsorship,
+      tiers,
+      holdMinutes: HOLD_MINUTES,
+    };
+  }),
+
+  selectTier: protectedProcedure
+    .input(
+      z.object({
+        tier: z.enum(["SILVER", "GOLD", "PLATINUM"]),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+      const event = await getOrCreateEvent(ctx.db);
+      await expireStaleHolds(ctx.db, event.id);
+
+      const existingPaid = await ctx.db.sponsorship.findUnique({
+        where: {
+          eventId_companyId: {
+            eventId: event.id,
+            companyId: employer.companyId,
+          },
+        },
+      });
+      if (existingPaid) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Your company is already registered for this event.",
+        });
+      }
+
+      const activeHold = await ctx.db.sponsorshipHold.findFirst({
+        where: {
+          eventId: event.id,
+          companyId: employer.companyId,
+          status: "HOLD",
+        },
+      });
+      if (activeHold) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "You already have an active table hold. Pay or cancel it first.",
+        });
+      }
+
+      const config = TIER_CONFIG[input.tier];
+      const used = await tablesUsed(ctx.db, event.id);
+      const remaining = event.totalTables - used;
+      if (config.tables > remaining) {
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message: `Not enough tables left (need ${config.tables}, ${remaining} remaining).`,
+        });
+      }
+
+      const expiresAt = new Date(Date.now() + HOLD_MINUTES * 60_000);
+
+      return ctx.db.sponsorshipHold.create({
+        data: {
+          eventId: event.id,
+          companyId: employer.companyId,
+          tier: input.tier,
+          tables: config.tables,
+          expiresAt,
+          status: "HOLD" satisfies HoldStatus,
+        },
+      });
+    }),
+
+  cancelHold: protectedProcedure.mutation(async ({ ctx }) => {
+    const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+    const event = await getOrCreateEvent(ctx.db);
+
+    const hold = await ctx.db.sponsorshipHold.findFirst({
+      where: {
+        eventId: event.id,
+        companyId: employer.companyId,
+        status: "HOLD",
+      },
+    });
+    if (!hold) {
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: "No active hold to cancel.",
+      });
+    }
+
+    return ctx.db.sponsorshipHold.update({
+      where: { id: hold.id },
+      data: { status: "EXPIRED" },
+    });
+  }),
+});

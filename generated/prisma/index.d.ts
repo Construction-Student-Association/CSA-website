@@ -5576,6 +5576,7 @@ export namespace Prisma {
     email: string | null
     emailVerified: Date | null
     image: string | null
+    passwordHash: string | null
     role: $Enums.Role | null
   }
 
@@ -5585,6 +5586,7 @@ export namespace Prisma {
     email: string | null
     emailVerified: Date | null
     image: string | null
+    passwordHash: string | null
     role: $Enums.Role | null
   }
 
@@ -5594,6 +5596,7 @@ export namespace Prisma {
     email: number
     emailVerified: number
     image: number
+    passwordHash: number
     role: number
     _all: number
   }
@@ -5605,6 +5608,7 @@ export namespace Prisma {
     email?: true
     emailVerified?: true
     image?: true
+    passwordHash?: true
     role?: true
   }
 
@@ -5614,6 +5618,7 @@ export namespace Prisma {
     email?: true
     emailVerified?: true
     image?: true
+    passwordHash?: true
     role?: true
   }
 
@@ -5623,6 +5628,7 @@ export namespace Prisma {
     email?: true
     emailVerified?: true
     image?: true
+    passwordHash?: true
     role?: true
     _all?: true
   }
@@ -5705,6 +5711,7 @@ export namespace Prisma {
     email: string | null
     emailVerified: Date | null
     image: string | null
+    passwordHash: string | null
     role: $Enums.Role
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
@@ -5731,6 +5738,7 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    passwordHash?: boolean
     role?: boolean
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -5746,6 +5754,7 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    passwordHash?: boolean
     role?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -5755,6 +5764,7 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    passwordHash?: boolean
     role?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -5764,10 +5774,11 @@ export namespace Prisma {
     email?: boolean
     emailVerified?: boolean
     image?: boolean
+    passwordHash?: boolean
     role?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "passwordHash" | "role", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -5794,6 +5805,7 @@ export namespace Prisma {
       email: string | null
       emailVerified: Date | null
       image: string | null
+      passwordHash: string | null
       role: $Enums.Role
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -6228,6 +6240,7 @@ export namespace Prisma {
     readonly email: FieldRef<"User", 'String'>
     readonly emailVerified: FieldRef<"User", 'DateTime'>
     readonly image: FieldRef<"User", 'String'>
+    readonly passwordHash: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'Role'>
   }
     
@@ -8849,28 +8862,33 @@ export namespace Prisma {
   export type EmployerProfileMinAggregateOutputType = {
     id: string | null
     userId: string | null
-    fullName: string | null
-    title: string | null
-    phone: string | null
     companyId: string | null
+    phone: string | null
+    contactEmail: string | null
+    representative1: string | null
+    representative2: string | null
   }
 
   export type EmployerProfileMaxAggregateOutputType = {
     id: string | null
     userId: string | null
-    fullName: string | null
-    title: string | null
-    phone: string | null
     companyId: string | null
+    phone: string | null
+    contactEmail: string | null
+    representative1: string | null
+    representative2: string | null
   }
 
   export type EmployerProfileCountAggregateOutputType = {
     id: number
     userId: number
-    fullName: number
-    title: number
-    phone: number
     companyId: number
+    phone: number
+    contactEmail: number
+    representative1: number
+    representative2: number
+    seekingMajors: number
+    seekingFor: number
     _all: number
   }
 
@@ -8878,28 +8896,33 @@ export namespace Prisma {
   export type EmployerProfileMinAggregateInputType = {
     id?: true
     userId?: true
-    fullName?: true
-    title?: true
-    phone?: true
     companyId?: true
+    phone?: true
+    contactEmail?: true
+    representative1?: true
+    representative2?: true
   }
 
   export type EmployerProfileMaxAggregateInputType = {
     id?: true
     userId?: true
-    fullName?: true
-    title?: true
-    phone?: true
     companyId?: true
+    phone?: true
+    contactEmail?: true
+    representative1?: true
+    representative2?: true
   }
 
   export type EmployerProfileCountAggregateInputType = {
     id?: true
     userId?: true
-    fullName?: true
-    title?: true
-    phone?: true
     companyId?: true
+    phone?: true
+    contactEmail?: true
+    representative1?: true
+    representative2?: true
+    seekingMajors?: true
+    seekingFor?: true
     _all?: true
   }
 
@@ -8978,10 +9001,13 @@ export namespace Prisma {
   export type EmployerProfileGroupByOutputType = {
     id: string
     userId: string
-    fullName: string
-    title: string | null
-    phone: string | null
     companyId: string
+    phone: string | null
+    contactEmail: string | null
+    representative1: string
+    representative2: string | null
+    seekingMajors: string[]
+    seekingFor: string[]
     _count: EmployerProfileCountAggregateOutputType | null
     _min: EmployerProfileMinAggregateOutputType | null
     _max: EmployerProfileMaxAggregateOutputType | null
@@ -9004,10 +9030,13 @@ export namespace Prisma {
   export type EmployerProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
-    fullName?: boolean
-    title?: boolean
-    phone?: boolean
     companyId?: boolean
+    phone?: boolean
+    contactEmail?: boolean
+    representative1?: boolean
+    representative2?: boolean
+    seekingMajors?: boolean
+    seekingFor?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employerProfile"]>
@@ -9015,10 +9044,13 @@ export namespace Prisma {
   export type EmployerProfileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
-    fullName?: boolean
-    title?: boolean
-    phone?: boolean
     companyId?: boolean
+    phone?: boolean
+    contactEmail?: boolean
+    representative1?: boolean
+    representative2?: boolean
+    seekingMajors?: boolean
+    seekingFor?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employerProfile"]>
@@ -9026,10 +9058,13 @@ export namespace Prisma {
   export type EmployerProfileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
-    fullName?: boolean
-    title?: boolean
-    phone?: boolean
     companyId?: boolean
+    phone?: boolean
+    contactEmail?: boolean
+    representative1?: boolean
+    representative2?: boolean
+    seekingMajors?: boolean
+    seekingFor?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employerProfile"]>
@@ -9037,13 +9072,16 @@ export namespace Prisma {
   export type EmployerProfileSelectScalar = {
     id?: boolean
     userId?: boolean
-    fullName?: boolean
-    title?: boolean
-    phone?: boolean
     companyId?: boolean
+    phone?: boolean
+    contactEmail?: boolean
+    representative1?: boolean
+    representative2?: boolean
+    seekingMajors?: boolean
+    seekingFor?: boolean
   }
 
-  export type EmployerProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "fullName" | "title" | "phone" | "companyId", ExtArgs["result"]["employerProfile"]>
+  export type EmployerProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyId" | "phone" | "contactEmail" | "representative1" | "representative2" | "seekingMajors" | "seekingFor", ExtArgs["result"]["employerProfile"]>
   export type EmployerProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -9066,10 +9104,13 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string
-      fullName: string
-      title: string | null
-      phone: string | null
       companyId: string
+      phone: string | null
+      contactEmail: string | null
+      representative1: string
+      representative2: string | null
+      seekingMajors: string[]
+      seekingFor: string[]
     }, ExtArgs["result"]["employerProfile"]>
     composites: {}
   }
@@ -9497,10 +9538,13 @@ export namespace Prisma {
   interface EmployerProfileFieldRefs {
     readonly id: FieldRef<"EmployerProfile", 'String'>
     readonly userId: FieldRef<"EmployerProfile", 'String'>
-    readonly fullName: FieldRef<"EmployerProfile", 'String'>
-    readonly title: FieldRef<"EmployerProfile", 'String'>
-    readonly phone: FieldRef<"EmployerProfile", 'String'>
     readonly companyId: FieldRef<"EmployerProfile", 'String'>
+    readonly phone: FieldRef<"EmployerProfile", 'String'>
+    readonly contactEmail: FieldRef<"EmployerProfile", 'String'>
+    readonly representative1: FieldRef<"EmployerProfile", 'String'>
+    readonly representative2: FieldRef<"EmployerProfile", 'String'>
+    readonly seekingMajors: FieldRef<"EmployerProfile", 'String[]'>
+    readonly seekingFor: FieldRef<"EmployerProfile", 'String[]'>
   }
     
 
@@ -16797,6 +16841,7 @@ export namespace Prisma {
     email: 'email',
     emailVerified: 'emailVerified',
     image: 'image',
+    passwordHash: 'passwordHash',
     role: 'role'
   };
 
@@ -16826,10 +16871,13 @@ export namespace Prisma {
   export const EmployerProfileScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
-    fullName: 'fullName',
-    title: 'title',
+    companyId: 'companyId',
     phone: 'phone',
-    companyId: 'companyId'
+    contactEmail: 'contactEmail',
+    representative1: 'representative1',
+    representative2: 'representative2',
+    seekingMajors: 'seekingMajors',
+    seekingFor: 'seekingFor'
   };
 
   export type EmployerProfileScalarFieldEnum = (typeof EmployerProfileScalarFieldEnum)[keyof typeof EmployerProfileScalarFieldEnum]
@@ -17252,6 +17300,7 @@ export namespace Prisma {
     email?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     image?: StringNullableFilter<"User"> | string | null
+    passwordHash?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
     accounts?: AccountListRelationFilter
     sessions?: SessionListRelationFilter
@@ -17266,6 +17315,7 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
     image?: SortOrderInput | SortOrder
+    passwordHash?: SortOrderInput | SortOrder
     role?: SortOrder
     accounts?: AccountOrderByRelationAggregateInput
     sessions?: SessionOrderByRelationAggregateInput
@@ -17283,6 +17333,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     emailVerified?: DateTimeNullableFilter<"User"> | Date | string | null
     image?: StringNullableFilter<"User"> | string | null
+    passwordHash?: StringNullableFilter<"User"> | string | null
     role?: EnumRoleFilter<"User"> | $Enums.Role
     accounts?: AccountListRelationFilter
     sessions?: SessionListRelationFilter
@@ -17297,6 +17348,7 @@ export namespace Prisma {
     email?: SortOrderInput | SortOrder
     emailVerified?: SortOrderInput | SortOrder
     image?: SortOrderInput | SortOrder
+    passwordHash?: SortOrderInput | SortOrder
     role?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -17312,6 +17364,7 @@ export namespace Prisma {
     email?: StringNullableWithAggregatesFilter<"User"> | string | null
     emailVerified?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     image?: StringNullableWithAggregatesFilter<"User"> | string | null
+    passwordHash?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   }
 
@@ -17424,10 +17477,13 @@ export namespace Prisma {
     NOT?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
     id?: StringFilter<"EmployerProfile"> | string
     userId?: StringFilter<"EmployerProfile"> | string
-    fullName?: StringFilter<"EmployerProfile"> | string
-    title?: StringNullableFilter<"EmployerProfile"> | string | null
-    phone?: StringNullableFilter<"EmployerProfile"> | string | null
     companyId?: StringFilter<"EmployerProfile"> | string
+    phone?: StringNullableFilter<"EmployerProfile"> | string | null
+    contactEmail?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative1?: StringFilter<"EmployerProfile"> | string
+    representative2?: StringNullableFilter<"EmployerProfile"> | string | null
+    seekingMajors?: StringNullableListFilter<"EmployerProfile">
+    seekingFor?: StringNullableListFilter<"EmployerProfile">
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }
@@ -17435,10 +17491,13 @@ export namespace Prisma {
   export type EmployerProfileOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrder
-    fullName?: SortOrder
-    title?: SortOrderInput | SortOrder
-    phone?: SortOrderInput | SortOrder
     companyId?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    contactEmail?: SortOrderInput | SortOrder
+    representative1?: SortOrder
+    representative2?: SortOrderInput | SortOrder
+    seekingMajors?: SortOrder
+    seekingFor?: SortOrder
     user?: UserOrderByWithRelationInput
     company?: CompanyOrderByWithRelationInput
   }
@@ -17446,24 +17505,30 @@ export namespace Prisma {
   export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     userId?: string
+    companyId?: string
     AND?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
     OR?: EmployerProfileWhereInput[]
     NOT?: EmployerProfileWhereInput | EmployerProfileWhereInput[]
-    fullName?: StringFilter<"EmployerProfile"> | string
-    title?: StringNullableFilter<"EmployerProfile"> | string | null
     phone?: StringNullableFilter<"EmployerProfile"> | string | null
-    companyId?: StringFilter<"EmployerProfile"> | string
+    contactEmail?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative1?: StringFilter<"EmployerProfile"> | string
+    representative2?: StringNullableFilter<"EmployerProfile"> | string | null
+    seekingMajors?: StringNullableListFilter<"EmployerProfile">
+    seekingFor?: StringNullableListFilter<"EmployerProfile">
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
-  }, "id" | "userId">
+  }, "id" | "userId" | "companyId">
 
   export type EmployerProfileOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrder
-    fullName?: SortOrder
-    title?: SortOrderInput | SortOrder
-    phone?: SortOrderInput | SortOrder
     companyId?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    contactEmail?: SortOrderInput | SortOrder
+    representative1?: SortOrder
+    representative2?: SortOrderInput | SortOrder
+    seekingMajors?: SortOrder
+    seekingFor?: SortOrder
     _count?: EmployerProfileCountOrderByAggregateInput
     _max?: EmployerProfileMaxOrderByAggregateInput
     _min?: EmployerProfileMinOrderByAggregateInput
@@ -17475,10 +17540,13 @@ export namespace Prisma {
     NOT?: EmployerProfileScalarWhereWithAggregatesInput | EmployerProfileScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"EmployerProfile"> | string
     userId?: StringWithAggregatesFilter<"EmployerProfile"> | string
-    fullName?: StringWithAggregatesFilter<"EmployerProfile"> | string
-    title?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
-    phone?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
     companyId?: StringWithAggregatesFilter<"EmployerProfile"> | string
+    phone?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    contactEmail?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    representative1?: StringWithAggregatesFilter<"EmployerProfile"> | string
+    representative2?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    seekingMajors?: StringNullableListFilter<"EmployerProfile">
+    seekingFor?: StringNullableListFilter<"EmployerProfile">
   }
 
   export type CompanyWhereInput = {
@@ -18108,6 +18176,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -18122,6 +18191,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -18136,6 +18206,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -18150,6 +18221,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -18164,6 +18236,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
   }
 
@@ -18173,6 +18246,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
@@ -18182,6 +18256,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
   }
 
@@ -18288,9 +18363,12 @@ export namespace Prisma {
 
   export type EmployerProfileCreateInput = {
     id?: string
-    fullName: string
-    title?: string | null
     phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
     user: UserCreateNestedOneWithoutEmployerInput
     company: CompanyCreateNestedOneWithoutEmployersInput
   }
@@ -18298,17 +18376,23 @@ export namespace Prisma {
   export type EmployerProfileUncheckedCreateInput = {
     id?: string
     userId: string
-    fullName: string
-    title?: string | null
-    phone?: string | null
     companyId: string
+    phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
 
   export type EmployerProfileUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
     user?: UserUpdateOneRequiredWithoutEmployerNestedInput
     company?: CompanyUpdateOneRequiredWithoutEmployersNestedInput
   }
@@ -18316,35 +18400,47 @@ export namespace Prisma {
   export type EmployerProfileUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type EmployerProfileCreateManyInput = {
     id?: string
     userId: string
-    fullName: string
-    title?: string | null
-    phone?: string | null
     companyId: string
+    phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
 
   export type EmployerProfileUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type EmployerProfileUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type CompanyCreateInput = {
@@ -19094,6 +19190,7 @@ export namespace Prisma {
     email?: SortOrder
     emailVerified?: SortOrder
     image?: SortOrder
+    passwordHash?: SortOrder
     role?: SortOrder
   }
 
@@ -19103,6 +19200,7 @@ export namespace Prisma {
     email?: SortOrder
     emailVerified?: SortOrder
     image?: SortOrder
+    passwordHash?: SortOrder
     role?: SortOrder
   }
 
@@ -19112,6 +19210,7 @@ export namespace Prisma {
     email?: SortOrder
     emailVerified?: SortOrder
     image?: SortOrder
+    passwordHash?: SortOrder
     role?: SortOrder
   }
 
@@ -19204,6 +19303,14 @@ export namespace Prisma {
     gradYear?: SortOrder
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type CompanyScalarRelationFilter = {
     is?: CompanyWhereInput
     isNot?: CompanyWhereInput
@@ -19212,28 +19319,33 @@ export namespace Prisma {
   export type EmployerProfileCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
-    fullName?: SortOrder
-    title?: SortOrder
-    phone?: SortOrder
     companyId?: SortOrder
+    phone?: SortOrder
+    contactEmail?: SortOrder
+    representative1?: SortOrder
+    representative2?: SortOrder
+    seekingMajors?: SortOrder
+    seekingFor?: SortOrder
   }
 
   export type EmployerProfileMaxOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
-    fullName?: SortOrder
-    title?: SortOrder
-    phone?: SortOrder
     companyId?: SortOrder
+    phone?: SortOrder
+    contactEmail?: SortOrder
+    representative1?: SortOrder
+    representative2?: SortOrder
   }
 
   export type EmployerProfileMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
-    fullName?: SortOrder
-    title?: SortOrder
-    phone?: SortOrder
     companyId?: SortOrder
+    phone?: SortOrder
+    contactEmail?: SortOrder
+    representative1?: SortOrder
+    representative2?: SortOrder
   }
 
   export type EmployerProfileListRelationFilter = {
@@ -19858,6 +19970,14 @@ export namespace Prisma {
     deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
   }
 
+  export type EmployerProfileCreateseekingMajorsInput = {
+    set: string[]
+  }
+
+  export type EmployerProfileCreateseekingForInput = {
+    set: string[]
+  }
+
   export type UserCreateNestedOneWithoutEmployerInput = {
     create?: XOR<UserCreateWithoutEmployerInput, UserUncheckedCreateWithoutEmployerInput>
     connectOrCreate?: UserCreateOrConnectWithoutEmployerInput
@@ -19868,6 +19988,16 @@ export namespace Prisma {
     create?: XOR<CompanyCreateWithoutEmployersInput, CompanyUncheckedCreateWithoutEmployersInput>
     connectOrCreate?: CompanyCreateOrConnectWithoutEmployersInput
     connect?: CompanyWhereUniqueInput
+  }
+
+  export type EmployerProfileUpdateseekingMajorsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type EmployerProfileUpdateseekingForInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type UserUpdateOneRequiredWithoutEmployerNestedInput = {
@@ -20645,6 +20775,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -20658,6 +20789,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -20687,6 +20819,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -20700,6 +20833,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -20713,6 +20847,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     sessions?: SessionCreateNestedManyWithoutUserInput
     student?: StudentProfileCreateNestedOneWithoutUserInput
@@ -20726,6 +20861,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
@@ -20755,6 +20891,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     sessions?: SessionUpdateManyWithoutUserNestedInput
     student?: StudentProfileUpdateOneWithoutUserNestedInput
@@ -20768,6 +20905,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -20781,6 +20919,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     student?: StudentProfileCreateNestedOneWithoutUserInput
@@ -20794,6 +20933,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     student?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
@@ -20823,6 +20963,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     student?: StudentProfileUpdateOneWithoutUserNestedInput
@@ -20836,6 +20977,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     student?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -20928,18 +21070,24 @@ export namespace Prisma {
 
   export type EmployerProfileCreateWithoutUserInput = {
     id?: string
-    fullName: string
-    title?: string | null
     phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
     company: CompanyCreateNestedOneWithoutEmployersInput
   }
 
   export type EmployerProfileUncheckedCreateWithoutUserInput = {
     id?: string
-    fullName: string
-    title?: string | null
-    phone?: string | null
     companyId: string
+    phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
 
   export type EmployerProfileCreateOrConnectWithoutUserInput = {
@@ -21071,18 +21219,24 @@ export namespace Prisma {
 
   export type EmployerProfileUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
     company?: CompanyUpdateOneRequiredWithoutEmployersNestedInput
   }
 
   export type EmployerProfileUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type PostUpsertWithWhereUniqueWithoutCreatedByInput = {
@@ -21118,6 +21272,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -21131,6 +21286,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -21192,6 +21348,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -21205,6 +21362,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -21249,6 +21407,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
@@ -21262,6 +21421,7 @@ export namespace Prisma {
     email?: string | null
     emailVerified?: Date | string | null
     image?: string | null
+    passwordHash?: string | null
     role?: $Enums.Role
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
@@ -21316,6 +21476,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
@@ -21329,6 +21490,7 @@ export namespace Prisma {
     email?: NullableStringFieldUpdateOperationsInput | string | null
     emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -21369,18 +21531,24 @@ export namespace Prisma {
 
   export type EmployerProfileCreateWithoutCompanyInput = {
     id?: string
-    fullName: string
-    title?: string | null
     phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
     user: UserCreateNestedOneWithoutEmployerInput
   }
 
   export type EmployerProfileUncheckedCreateWithoutCompanyInput = {
     id?: string
     userId: string
-    fullName: string
-    title?: string | null
     phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
 
   export type EmployerProfileCreateOrConnectWithoutCompanyInput = {
@@ -21503,10 +21671,13 @@ export namespace Prisma {
     NOT?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
     id?: StringFilter<"EmployerProfile"> | string
     userId?: StringFilter<"EmployerProfile"> | string
-    fullName?: StringFilter<"EmployerProfile"> | string
-    title?: StringNullableFilter<"EmployerProfile"> | string | null
-    phone?: StringNullableFilter<"EmployerProfile"> | string | null
     companyId?: StringFilter<"EmployerProfile"> | string
+    phone?: StringNullableFilter<"EmployerProfile"> | string | null
+    contactEmail?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative1?: StringFilter<"EmployerProfile"> | string
+    representative2?: StringNullableFilter<"EmployerProfile"> | string | null
+    seekingMajors?: StringNullableListFilter<"EmployerProfile">
+    seekingFor?: StringNullableListFilter<"EmployerProfile">
   }
 
   export type StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput = {
@@ -22482,9 +22653,12 @@ export namespace Prisma {
   export type EmployerProfileCreateManyCompanyInput = {
     id?: string
     userId: string
-    fullName: string
-    title?: string | null
     phone?: string | null
+    contactEmail?: string | null
+    representative1: string
+    representative2?: string | null
+    seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
 
   export type StudentRegistrationCreateManyPreferredCompanyInput = {
@@ -22518,26 +22692,35 @@ export namespace Prisma {
 
   export type EmployerProfileUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
     user?: UserUpdateOneRequiredWithoutEmployerNestedInput
   }
 
   export type EmployerProfileUncheckedUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type EmployerProfileUncheckedUpdateManyWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    fullName?: StringFieldUpdateOperationsInput | string
-    title?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    representative1?: StringFieldUpdateOperationsInput | string
+    representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
+    seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type StudentRegistrationUpdateWithoutPreferredCompanyInput = {

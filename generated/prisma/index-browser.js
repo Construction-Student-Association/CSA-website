@@ -158,6 +158,7 @@ exports.Prisma.UserScalarFieldEnum = {
   email: 'email',
   emailVerified: 'emailVerified',
   image: 'image',
+  passwordHash: 'passwordHash',
   role: 'role'
 };
 
@@ -178,10 +179,13 @@ exports.Prisma.StudentProfileScalarFieldEnum = {
 exports.Prisma.EmployerProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  fullName: 'fullName',
-  title: 'title',
+  companyId: 'companyId',
   phone: 'phone',
-  companyId: 'companyId'
+  contactEmail: 'contactEmail',
+  representative1: 'representative1',
+  representative2: 'representative2',
+  seekingMajors: 'seekingMajors',
+  seekingFor: 'seekingFor'
 };
 
 exports.Prisma.CompanyScalarFieldEnum = {

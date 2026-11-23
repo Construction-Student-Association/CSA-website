@@ -20,14 +20,15 @@ export default function ConstructionConnections() {
         <Card>
           <H2>I’m an employer</H2>
           <p className="mb-4">
-            Employers taking part in Construction Connections sign in on the login page. Employer accounts are created
-            by CSA, so if you don’t have one yet, email{" "}
-            <a href={`mailto:${site.connectionsEmail}`} className={textLink}>
-              {site.connectionsEmail}
-            </a>
-            .
+            Create an account with your email, enter your company details, then
+            continue to your Construction Connections dashboard.
           </p>
-          <Button href={site.connectionsLoginUrl}>Employer login</Button>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/construction-connections/employer/signup">Create account</Button>
+            <Button href="/construction-connections/employer/login" variant="ghost">
+              Log in
+            </Button>
+          </div>
         </Card>
       </Section>
     </>
