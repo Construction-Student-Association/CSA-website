@@ -8,10 +8,8 @@ import {
   TIER_CONFIG,
   formatUsd,
 } from "@/server/api/sponsorship";
-import {
-  createTRPCRouter,
-  protectedProcedure,
-} from "@/server/api/trpc";
+import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
+import { square, squareLocationId } from "@/server/square";
 import type { HoldStatus, PrismaClient } from "../../../../generated/prisma";
 
 async function getOrCreateEvent(db: PrismaClient) {
@@ -98,13 +96,13 @@ export const sponsorshipRouter = createTRPCRouter({
       }),
     ]);
 
-    const tiers = (Object.keys(TIER_CONFIG) as Array<keyof typeof TIER_CONFIG>).map(
-      (key) => ({
-        tier: key,
-        ...TIER_CONFIG[key],
-        priceLabel: formatUsd(TIER_CONFIG[key].priceCents),
-      }),
-    );
+    const tiers = (
+      Object.keys(TIER_CONFIG) as Array<keyof typeof TIER_CONFIG>
+    ).map((key) => ({
+      tier: key,
+      ...TIER_CONFIG[key],
+      priceLabel: formatUsd(TIER_CONFIG[key].priceCents),
+    }));
 
     return {
       employer,
@@ -157,7 +155,8 @@ export const sponsorshipRouter = createTRPCRouter({
       if (activeHold) {
         throw new TRPCError({
           code: "CONFLICT",
-          message: "You already have an active table hold. Pay or cancel it first.",
+          message:
+            "You already have an active table hold. Pay or cancel it first.",
         });
       }
 
@@ -208,4 +207,110 @@ export const sponsorshipRouter = createTRPCRouter({
       data: { status: "EXPIRED" },
     });
   }),
+
+  createPayment: protectedProcedure
+    .input(
+      z.object({
+        sourceId: z.string().min(1),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+      const event = await getOrCreateEvent(ctx.db);
+      await expireStaleHolds(ctx.db, event.id);
+
+      const hold = await ctx.db.sponsorshipHold.findFirst({
+        where: {
+          eventId: event.id,
+          companyId: employer.companyId,
+          status: "HOLD",
+        },
+      });
+
+      if (!hold) {
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message:
+            "No active table hold. Go back and select a sponsorship level.",
+        });
+      }
+
+      if (hold.expiresAt.getTime() <= Date.now()) {
+        await ctx.db.sponsorshipHold.update({
+          where: { id: hold.id },
+          data: { status: "EXPIRED" },
+        });
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message: "Your hold expired. Select a sponsorship level again.",
+        });
+      }
+
+      const existingPaid = await ctx.db.sponsorship.findUnique({
+        where: {
+          eventId_companyId: {
+            eventId: event.id,
+            companyId: employer.companyId,
+          },
+        },
+      });
+      if (existingPaid) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Already paid for this event.",
+        });
+      }
+
+      const amountCents = TIER_CONFIG[hold.tier].priceCents;
+
+      let paymentId: string;
+      try {
+        const payment = await square.payments.create({
+          sourceId: input.sourceId,
+          idempotencyKey: hold.id,
+          amountMoney: {
+            amount: BigInt(amountCents),
+            currency: "USD",
+          },
+          locationId: squareLocationId,
+          referenceId: hold.id,
+          note: `${hold.tier} sponsorship — ${event.name}`,
+        });
+
+        paymentId = payment.payment?.id ?? "";
+        if (!paymentId) {
+          throw new Error("Square returned no payment id");
+        }
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : "Square payment failed";
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message,
+        });
+      }
+
+      const sponsorship = await ctx.db.$transaction(async (tx) => {
+        await tx.sponsorshipHold.update({
+          where: { id: hold.id },
+          data: { status: "CONVERTED" },
+        });
+
+        return tx.sponsorship.create({
+          data: {
+            eventId: event.id,
+            companyId: employer.companyId,
+            tier: hold.tier,
+            tables: hold.tables,
+            squarePaymentId: paymentId,
+            paidAt: new Date(),
+          },
+        });
+      });
+
+      return {
+        sponsorship,
+        amountLabel: formatUsd(amountCents),
+      };
+    }),
 });

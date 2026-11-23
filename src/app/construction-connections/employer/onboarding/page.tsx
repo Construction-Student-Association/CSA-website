@@ -31,7 +31,6 @@ export default function EmployerOnboardingPage() {
 
   const [companyName, setCompanyName] = useState("");
   const [phone, setPhone] = useState("");
-  const [contactEmail, setContactEmail] = useState("");
   const [representative1, setRepresentative1] = useState("");
   const [representative2, setRepresentative2] = useState("");
   const [seekingMajors, setSeekingMajors] = useState<string[]>([]);
@@ -112,18 +111,6 @@ export default function EmployerOnboardingPage() {
             </label>
 
             <label className="flex flex-col gap-1">
-              Email
-              <span className={helpClass}>Contact email for Construction Connections updates.</span>
-              <input
-                required
-                type="email"
-                value={contactEmail}
-                onChange={(e) => setContactEmail(e.target.value)}
-                className={fieldClass}
-              />
-            </label>
-
-            <label className="flex flex-col gap-1">
               Company Representative 1
               <span className={helpClass}>Primary representative attending the event.</span>
               <input
@@ -178,8 +165,8 @@ export default function EmployerOnboardingPage() {
               <p className="text-csa-red">{complete.error.message}</p>
             )}
 
-            <Button type="button" href="/construction-connections/employer/dashboard">
-                Continue to sponsorship
+            <Button type="submit" disabled={complete.isPending}>
+                {complete.isPending ? "Saving…" : "Continue to sponsorship"}
             </Button>
           </form>
         </Card>
