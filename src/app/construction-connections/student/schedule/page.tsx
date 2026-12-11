@@ -37,6 +37,15 @@ type BoardCompany = {
   slots: BoardSlot[];
 };
 
+type MyBooking = {
+  id: string;
+  slotId: string;
+  companyId: string;
+  companyName: string;
+  label: string;
+  startsAt: Date;
+};
+
 function companyMatchesMajors(
   company: BoardCompany,
   activeMajorValues: string[],
@@ -275,7 +284,7 @@ function StudentSchedulePage() {
     onSettled: () => {
       void utils.student.getScheduleBoard.invalidate();
     },
-    onError: (err, { slotId }) => {
+    onError: (err: { message: string }, { slotId }: { slotId: string }) => {
       const companyId = slotToCompanyId.get(slotId);
       if (!companyId) return;
       setSlotErrors((prev) => ({ ...prev, [companyId]: err.message }));
@@ -407,7 +416,7 @@ function StudentSchedulePage() {
   }
 
   const data = board.data;
-  const myBookings = data.myBookings ?? [];
+  const myBookings: MyBooking[] = data.myBookings ?? [];
 
   return (
     <>

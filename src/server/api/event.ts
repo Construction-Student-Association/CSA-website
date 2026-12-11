@@ -124,10 +124,8 @@ export function mapCompanySlotsToTemplate<T extends SlotMapRow & { label?: strin
       ordered.push(exactCanonical);
       continue;
     }
-    const chosen =
-      pool.find((c) => c.booking) ??
-      pool[0];
-    ordered.push(chosen);
+    const chosen = pool.find((c) => c.booking) ?? pool[0];
+    if (chosen) ordered.push(chosen);
   }
   return ordered;
 }
