@@ -131,12 +131,6 @@ export default function NavBar() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-[1.1rem] nav:flex">
-          <Link
-            href="/donate"
-            className="text-[0.95rem] font-semibold underline decoration-[1.5px] underline-offset-[0.3em]"
-          >
-            Donate
-          </Link>
           <Button href="/about" size="sm">
             Join CSA
           </Button>
@@ -201,9 +195,6 @@ export default function NavBar() {
         </nav>
         <div className="mt-5 flex flex-wrap gap-3">
           <Button href="/about">Join CSA</Button>
-          <Button href="/donate" variant="ghost">
-            Donate
-          </Button>
         </div>
       </div>
     </header>

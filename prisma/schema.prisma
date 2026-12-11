@@ -1,0 +1,244 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+    output   = "../generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+    url       = env("DATABASE_URL")
+    directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+    STUDENT
+    EMPLOYER
+    ADMIN
+}
+
+enum SponsorshipTier {
+    SILVER
+    GOLD
+    PLATINUM
+}
+
+enum HoldStatus {
+    HOLD
+    EXPIRED
+    CONVERTED
+}
+
+enum StudentRegistrationMode {
+    AUTO
+    FORCE_OPEN
+    FORCE_CLOSED
+}
+
+enum CompanySlotKind {
+    BOOKABLE
+    BREAK
+}
+
+enum EmployerApprovalStatus {
+    PENDING
+    APPROVED
+}
+
+model Post {
+    id        Int      @id @default(autoincrement())
+    name      String
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    createdBy   User   @relation(fields: [createdById], references: [id])
+    createdById String
+
+    @@index([name])
+}
+
+model Account {
+    id                       String  @id @default(cuid())
+    userId                   String
+    type                     String
+    provider                 String
+    providerAccountId        String
+    refresh_token            String?
+    access_token             String?
+    expires_at               Int?
+    token_type               String?
+    scope                    String?
+    id_token                 String?
+    session_state            String?
+    user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    refresh_token_expires_in Int?
+
+    @@unique([provider, providerAccountId])
+}
+
+model Session {
+    id           String   @id @default(cuid())
+    sessionToken String   @unique
+    userId       String
+    expires      DateTime
+    user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+    id            String    @id @default(cuid())
+    name          String?
+    email         String?   @unique
+    emailVerified DateTime?
+    image         String?
+    passwordHash  String?
+    role          Role      @default(STUDENT)
+    accounts      Account[]
+    sessions      Session[]
+    student       StudentProfile?
+    employer      EmployerProfile?
+    posts         Post[]
+}
+
+model VerificationToken {
+    identifier String
+    token      String   @unique
+    expires    DateTime
+
+    @@unique([identifier, token])
+}
+
+model StudentProfile {
+    id            String                @id @default(cuid())
+    userId        String                @unique
+    user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+    fullName      String
+    gradYear      Int?
+    major         String?
+    registrations StudentRegistration[]
+}
+
+model EmployerProfile {
+    id              String   @id @default(cuid())
+    userId          String   @unique
+    user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    companyId       String   @unique
+    company         Company  @relation(fields: [companyId], references: [id])
+    phone           String?
+    contactEmail    String?
+    representative1 String
+    representative2 String?
+    seekingMajors   String[]
+    seekingFor      String[]
+}
+
+model Company {
+    id           String             @id @default(cuid())
+    name         String
+    website      String?
+    emailDomain  String?            @unique
+    approvalStatus EmployerApprovalStatus @default(PENDING)
+    employers    EmployerProfile[]
+    timeSlots    CompanyTimeSlot[]
+    holds        SponsorshipHold[]
+    sponsorships Sponsorship[]
+}
+
+model Event {
+    id           String                @id @default(cuid())
+    name         String
+    startsAt     DateTime?
+    endsAt       DateTime?
+    totalTables  Int
+    studentRegistrationOpensAt  DateTime?
+    studentRegistrationClosesAt DateTime?
+    studentRegistrationMode       StudentRegistrationMode @default(AUTO)
+    employerRegistrationOpensAt  DateTime?
+    employerRegistrationClosesAt DateTime?
+    employerRegistrationMode       StudentRegistrationMode @default(AUTO)
+  /// Minutes from UTC midnight on the event day (e.g. 790 = 1:10 PM)
+    slotWindowStartMinutes        Int                     @default(790)
+    slotWindowEndMinutes          Int                     @default(950)
+    slotIntervalMinutes           Int                     @default(8)
+    silverPriceCents              Int                     @default(50000)
+    goldPriceCents                Int                     @default(100000)
+    platinumPriceCents            Int                     @default(200000)
+    silverTables                  Int                     @default(1)
+    goldTables                    Int                     @default(1)
+    platinumTables                Int                     @default(2)
+    timeSlots    CompanyTimeSlot[]
+    registrations StudentRegistration[]
+    holds        SponsorshipHold[]
+    sponsorships Sponsorship[]
+}
+
+model CompanyTimeSlot {
+    id        String              @id @default(cuid())
+    eventId   String
+    event     Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    companyId String
+    company   Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+    label     String
+    startsAt  DateTime
+    endsAt    DateTime
+    slotKind  CompanySlotKind       @default(BOOKABLE)
+    /// Shown to admins only when slot is blocked/break
+    adminBlockReason String?
+    booking   StudentSlotBooking?
+
+    @@unique([eventId, companyId, startsAt])
+    @@index([eventId, companyId])
+}
+
+model StudentRegistration {
+    id              String               @id @default(cuid())
+    eventId         String
+    event           Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    studentId       String
+    student         StudentProfile       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+    resumeObjectKey String?
+    resumeFileName  String?
+    createdAt       DateTime             @default(now())
+    bookings        StudentSlotBooking[]
+
+    @@unique([eventId, studentId])
+}
+
+model StudentSlotBooking {
+    id             String              @id @default(cuid())
+    registrationId String
+    registration   StudentRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+    slotId         String              @unique
+    slot           CompanyTimeSlot     @relation(fields: [slotId], references: [id], onDelete: Cascade)
+    createdAt      DateTime            @default(now())
+
+    @@index([registrationId])
+}
+
+model SponsorshipHold {
+    id        String          @id @default(cuid())
+    eventId   String
+    event     Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    companyId String
+    company   Company         @relation(fields: [companyId], references: [id])
+    tier      SponsorshipTier
+    tables    Int
+    expiresAt DateTime
+    status    HoldStatus      @default(HOLD)
+
+    @@index([eventId, companyId, status])
+}
+
+model Sponsorship {
+    id              String          @id @default(cuid())
+    eventId         String
+    event           Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    companyId       String
+    company         Company         @relation(fields: [companyId], references: [id])
+    tier            SponsorshipTier
+    tables          Int
+    squarePaymentId String?
+    paidAt          DateTime?
+
+    @@unique([eventId, companyId])
+}

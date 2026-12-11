@@ -1,0 +1,107 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { signIn } from "next-auth/react";
+
+import Button from "@/app/_components/button";
+import PageHero from "@/app/_components/page-hero";
+import { Card, H2, Section, textLink } from "@/app/_components/ui";
+import { api } from "@/trpc/react";
+
+export default function StudentSignupPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const register = api.student.register.useMutation({
+    onSuccess: async () => {
+      const res = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
+      if (res?.error) {
+        setError("Account created, but automatic login failed. Please log in.");
+        router.push("/construction-connections/student/login");
+        return;
+      }
+      router.push("/construction-connections/student/schedule");
+      router.refresh();
+    },
+    onError: (err) => setError(err.message),
+  });
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (password !== confirm) {
+      setError("Passwords do not match.");
+      return;
+    }
+    register.mutate({ email, password });
+  }
+
+  return (
+    <>
+      <PageHero title="Create student account" />
+      <Section>
+        <Card>
+          <H2>Sign up</H2>
+          <form onSubmit={onSubmit} className="mt-4 flex max-w-lg flex-col gap-3">
+            <label className="flex flex-col gap-1">
+              Email
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="rounded border border-steel px-3 py-2"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              Password (at least 10 characters)
+              <input
+                type="password"
+                required
+                minLength={10}
+                maxLength={72}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="rounded border border-steel px-3 py-2"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              Confirm password
+              <input
+                type="password"
+                required
+                autoComplete="new-password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                className="rounded border border-steel px-3 py-2"
+              />
+            </label>
+            {error && <p className="text-csa-red">{error}</p>}
+            <div className="flex flex-wrap gap-3">
+              <Button type="submit" disabled={register.isPending}>
+                {register.isPending ? "Creating account…" : "Create account"}
+              </Button>
+            </div>
+          </form>
+          <p className="mt-4">
+            Already have an account?{" "}
+            <Link href="/construction-connections/student/login" className={textLink}>
+              Log in
+            </Link>
+          </p>
+        </Card>
+      </Section>
+    </>
+  );
+}

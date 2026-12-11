@@ -1,9 +1,13 @@
+import "@/styles/globals.css";
+
 import type { Metadata, Viewport } from "next";
 import { Public_Sans, Rajdhani } from "next/font/google";
 import localFont from "next/font/local";
-import Footer from "@/components/footer";
-import NavBar from "@/components/nav-bar";
-import "./globals.css";
+
+import Footer from "@/app/_components/footer";
+import NavBar from "@/app/_components/nav-bar";
+import { TRPCReactProvider } from "@/trpc/react";
+import { AuthSessionProvider } from "@/app/_components/session-provider";
 
 // Google only serves the merged, wider "Big Shoulders" family, so the static Display cut is self-hosted.
 const bigShoulders = localFont({
@@ -39,7 +43,9 @@ export const viewport: Viewport = {
   themeColor: "#173a57",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
@@ -47,17 +53,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${bigShoulders.variable} ${publicSans.variable} ${rajdhani.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <a
-          href="#main"
-          className="absolute -top-16 left-4 z-100 rounded-[10px] bg-charcoal px-4 py-[0.6rem] text-white focus:top-4"
-        >
-          Skip to content
-        </a>
-        <NavBar />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <Footer />
+        <AuthSessionProvider>
+          <TRPCReactProvider>
+            <a
+              href="#main"
+              className="absolute -top-16 left-4 z-100 rounded-[10px] bg-charcoal px-4 py-[0.6rem] text-white focus:top-4"
+            >
+              Skip to content
+            </a>
+            <NavBar />
+            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+              {children}
+            </main>
+            <Footer />
+          </TRPCReactProvider>
+        </AuthSessionProvider>
       </body>
     </html>
   );

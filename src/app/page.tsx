@@ -1,36 +1,27 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
-import Button from "@/components/button";
-import { competitions } from "@/data/competitions";
-import { site } from "@/data/site";
-import { sponsorCount, tiers, type TierKey } from "@/data/sponsors";
+import Button from "@/app/_components/button";
+import { competitions } from "@/app/_data/competitions";
+import { site } from "@/app/_data/site";
+import { sponsorCount, tiers, type TierKey } from "@/app/_data/sponsors";
 
 const ways = [
   {
     title: "Compete",
     body: "Five student competitions a season, from an 18-hour commercial proposal in Chicago to a semester-long housing development for NAHB.",
-    links: [{ label: "See the competitions", href: "/competitions" }],
   },
   {
     title: "Meet employers",
     body: `Construction Connections puts members in front of ${sponsorCount} sponsoring firms, from general contractors to structural engineers.`,
-    links: [{ label: "Explore Construction Connections", href: "/construction-connections" }],
+    link: { label: "Explore Construction Connections", href: "/construction-connections" },
   },
   {
     title: "Give back",
     body: "Three or four volunteer days a year, plus CANstruction, where students build alongside industry professionals for a good cause.",
-    links: [
-      { label: "Community service", href: "/community-service" },
-      { label: "CANstruction", href: "/canstruction" },
-    ],
   },
   {
     title: "Find your people",
     body: "SWIC supports women in construction through college and beyond. Sigma Lambda Chi honors the top students in the major.",
-    links: [
-      { label: "SWIC", href: "/swic" },
-      { label: "Sigma Lambda Chi", href: "/sigma-lambda-chi" },
-    ],
   },
 ];
 
@@ -198,17 +189,16 @@ export default function Home() {
               >
                 <h3 className="font-display text-[2rem] leading-none font-extrabold text-csa-red">{w.title}</h3>
                 <p className="max-w-[38rem] text-[1.05rem] leading-[1.6] sm:col-start-2">{w.body}</p>
-                <p className="mt-[0.4rem] flex max-w-[38rem] flex-wrap gap-x-[1.4rem] gap-y-[0.35rem] text-[1.05rem] leading-[1.6] sm:col-start-2">
-                  {w.links.map((l) => (
+                {w.link && (
+                  <p className="mt-[0.4rem] max-w-[38rem] text-[1.05rem] leading-[1.6] sm:col-start-2">
                     <Link
-                      key={l.href}
-                      href={l.href}
+                      href={w.link.href}
                       className="font-semibold text-ink underline decoration-csa-red decoration-2 underline-offset-[0.3em] transition-colors duration-200 ease-out hover:text-csa-red"
                     >
-                      {l.label}
+                      {w.link.label}
                     </Link>
-                  ))}
-                </p>
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -235,13 +225,8 @@ export default function Home() {
                 }`}
               >
                 <span className="block text-[0.9rem] font-semibold text-muted">{c.season}</span>
-                <h3 className="mt-[0.15rem] mb-[0.35rem] font-display text-[2rem] leading-none font-extrabold">
-                  <Link
-                    href={`/competitions/${c.slug}`}
-                    className="text-ink transition-colors duration-200 ease-out hover:text-csa-red"
-                  >
-                    {c.name}
-                  </Link>
+                <h3 className="mt-[0.15rem] mb-[0.35rem] font-display text-[2rem] leading-none font-extrabold text-ink">
+                  {c.name}
                 </h3>
                 <p className="text-[0.98rem] leading-[1.45]">
                   {c.where.replace("University of Cincinnati campus", "UC campus")}
@@ -270,13 +255,8 @@ export default function Home() {
               key={key}
               className="border-t border-rule py-6 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:items-baseline md:gap-8"
             >
-              <h3 className="mb-3 font-head text-[0.95rem] leading-[1.1] font-semibold">
-                <Link
-                  href={`/sponsors/${key}`}
-                  className="text-muted underline decoration-[#b7c1c8] underline-offset-[0.25em]"
-                >
-                  {tiers[key].title}
-                </Link>
+              <h3 className="mb-3 font-head text-[0.95rem] leading-[1.1] font-semibold text-muted">
+                {tiers[key].title}
               </h3>
               <ul className={`flex flex-wrap ${tierNames[key]}`}>
                 {tiers[key].sponsors.map((s) => (
@@ -311,9 +291,6 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/about" variant="light">
                 Join CSA
-              </Button>
-              <Button href="/calendar" variant="light">
-                View the calendar
               </Button>
             </div>
           </div>
