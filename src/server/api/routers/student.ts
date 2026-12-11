@@ -12,6 +12,7 @@ import {
   mapCompanySlotsToTemplate,
   MAX_STUDENT_SLOT_BOOKINGS,
 } from "@/server/api/event";
+import { scheduleCompanyWhere } from "@/server/api/employer-companies";
 import { isStudentRegistrationOpen } from "@/server/api/registration";
 import {
   createTRPCRouter,
@@ -287,7 +288,12 @@ export const studentRouter = createTRPCRouter({
     }
 
     const companies = await ctx.db.company.findMany({
-      where: { employers: { some: {} } },
+      where: {
+        ...scheduleCompanyWhere,
+        sponsorships: {
+          some: { eventId: event.id, paidAt: { not: null } },
+        },
+      },
       orderBy: { name: "asc" },
       include: {
         employers: {

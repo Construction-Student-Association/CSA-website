@@ -192,7 +192,8 @@ exports.Prisma.CompanyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   website: 'website',
-  emailDomain: 'emailDomain'
+  emailDomain: 'emailDomain',
+  approvalStatus: 'approvalStatus'
 };
 
 exports.Prisma.EventScalarFieldEnum = {
@@ -209,7 +210,13 @@ exports.Prisma.EventScalarFieldEnum = {
   employerRegistrationMode: 'employerRegistrationMode',
   slotWindowStartMinutes: 'slotWindowStartMinutes',
   slotWindowEndMinutes: 'slotWindowEndMinutes',
-  slotIntervalMinutes: 'slotIntervalMinutes'
+  slotIntervalMinutes: 'slotIntervalMinutes',
+  silverPriceCents: 'silverPriceCents',
+  goldPriceCents: 'goldPriceCents',
+  platinumPriceCents: 'platinumPriceCents',
+  silverTables: 'silverTables',
+  goldTables: 'goldTables',
+  platinumTables: 'platinumTables'
 };
 
 exports.Prisma.CompanyTimeSlotScalarFieldEnum = {
@@ -277,6 +284,11 @@ exports.Role = exports.$Enums.Role = {
   STUDENT: 'STUDENT',
   EMPLOYER: 'EMPLOYER',
   ADMIN: 'ADMIN'
+};
+
+exports.EmployerApprovalStatus = exports.$Enums.EmployerApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED'
 };
 
 exports.StudentRegistrationMode = exports.$Enums.StudentRegistrationMode = {

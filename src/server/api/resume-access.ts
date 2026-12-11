@@ -31,6 +31,13 @@ export async function requirePaidEmployer(db: PrismaClient, userId: string) {
     });
   }
 
+  if (employer.company.approvalStatus !== "APPROVED") {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Resume access isn’t available yet.",
+    });
+  }
+
   return { employer, event, sponsorship };
 }
 

@@ -21,6 +21,4 @@ export function normalizeSeekingMajor(raw: string | null | undefined) {
 export const SEEKING_FOR = [
   { value: "full_time", label: "Full-time" },
   { value: "co_op", label: "Co-op" },
-  { value: "internship", label: "Internship" },
-  { value: "part_time", label: "Part-time" },
 ] as const;

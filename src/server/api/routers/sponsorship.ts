@@ -1,7 +1,12 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
-import { HOLD_MINUTES, TIER_CONFIG, formatUsd } from "@/server/api/sponsorship";
+import {
+  HOLD_MINUTES,
+  eventTierConfig,
+  formatUsd,
+} from "@/server/api/sponsorship";
+import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
 import { getOrCreateEvent } from "@/server/api/event";
 import { resumeListWhere } from "@/server/api/resume-access";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
@@ -19,25 +24,7 @@ async function expireStaleHolds(db: PrismaClient, eventId: string) {
   });
 }
 
-async function tablesUsed(db: PrismaClient, eventId: string) {
-  const [holds, paid] = await Promise.all([
-    db.sponsorshipHold.findMany({
-      where: { eventId, status: "HOLD" },
-      select: { tables: true },
-    }),
-    db.sponsorship.findMany({
-      where: { eventId },
-      select: { tables: true },
-    }),
-  ]);
-
-  return (
-    holds.reduce((sum, h) => sum + h.tables, 0) +
-    paid.reduce((sum, s) => sum + s.tables, 0)
-  );
-}
-
-async function requireEmployer(db: PrismaClient, userId: string) {
+async function requireEmployerProfile(db: PrismaClient, userId: string) {
   const employer = await db.employerProfile.findUnique({
     where: { userId },
     include: { company: true },
@@ -53,7 +40,7 @@ async function requireEmployer(db: PrismaClient, userId: string) {
 
 export const sponsorshipRouter = createTRPCRouter({
   getDashboard: protectedProcedure.query(async ({ ctx }) => {
-    const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+    const employer = await requireEmployerProfile(ctx.db, ctx.session.user.id);
     const event = await getOrCreateEvent(ctx.db);
     await expireStaleHolds(ctx.db, event.id);
 
@@ -77,12 +64,13 @@ export const sponsorshipRouter = createTRPCRouter({
       }),
     ]);
 
+    const tierMap = eventTierConfig(event);
     const tiers = (
-      Object.keys(TIER_CONFIG) as Array<keyof typeof TIER_CONFIG>
+      Object.keys(tierMap) as Array<keyof typeof tierMap>
     ).map((key) => ({
       tier: key,
-      ...TIER_CONFIG[key],
-      priceLabel: formatUsd(TIER_CONFIG[key].priceCents),
+      ...tierMap[key],
+      priceLabel: formatUsd(tierMap[key].priceCents),
     }));
 
     return {
@@ -107,7 +95,7 @@ export const sponsorshipRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+      const employer = await requireEmployerProfile(ctx.db, ctx.session.user.id);
       const event = await getOrCreateEvent(ctx.db);
       await expireStaleHolds(ctx.db, event.id);
 
@@ -141,9 +129,9 @@ export const sponsorshipRouter = createTRPCRouter({
         });
       }
 
-      const config = TIER_CONFIG[input.tier];
-      const used = await tablesUsed(ctx.db, event.id);
-      const remaining = event.totalTables - used;
+      const tierMap = eventTierConfig(event);
+      const config = tierMap[input.tier];
+      const remaining = await tablesRemaining(ctx.db, event);
       if (config.tables > remaining) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
@@ -166,7 +154,7 @@ export const sponsorshipRouter = createTRPCRouter({
     }),
 
   cancelHold: protectedProcedure.mutation(async ({ ctx }) => {
-    const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+    const employer = await requireEmployerProfile(ctx.db, ctx.session.user.id);
     const event = await getOrCreateEvent(ctx.db);
 
     const hold = await ctx.db.sponsorshipHold.findFirst({
@@ -196,7 +184,7 @@ export const sponsorshipRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const employer = await requireEmployer(ctx.db, ctx.session.user.id);
+      const employer = await requireEmployerProfile(ctx.db, ctx.session.user.id);
       const event = await getOrCreateEvent(ctx.db);
       await expireStaleHolds(ctx.db, event.id);
 
@@ -242,7 +230,7 @@ export const sponsorshipRouter = createTRPCRouter({
         });
       }
 
-      const amountCents = TIER_CONFIG[hold.tier].priceCents;
+      const amountCents = eventTierConfig(event)[hold.tier].priceCents;
 
       let paymentId: string;
       try {
@@ -298,6 +286,7 @@ export const sponsorshipRouter = createTRPCRouter({
     listResumes: protectedProcedure.query(async ({ ctx }) => {
     const employer = await ctx.db.employerProfile.findUnique({
       where: { userId: ctx.session.user.id },
+      include: { company: true },
     });
     if (!employer) {
       return { tier: null, resumes: [] };
@@ -312,8 +301,8 @@ export const sponsorshipRouter = createTRPCRouter({
         },
       },
     });
-    if (!sponsorship) {
-      return { tier: null, resumes: [] };
+    if (!sponsorship || employer.company.approvalStatus !== "APPROVED") {
+      return { tier: sponsorship?.tier ?? null, resumes: [] };
     }
 
     const rows = await ctx.db.studentRegistration.findMany({

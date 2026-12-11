@@ -1,7 +1,7 @@
 import { getOrCreateEvent } from "@/server/api/event";
 import {
   constructionConnectionsLandingCards,
-  isEmployerRegistrationOpen,
+  isEmployerSignupOpen,
   isStudentRegistrationOpen,
 } from "@/server/api/registration";
 import { formatRegistrationWindowLabel } from "@/lib/event-timezone";
@@ -10,9 +10,9 @@ import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 export const ccRouter = createTRPCRouter({
   publicLanding: publicProcedure.query(async ({ ctx }) => {
     const event = await getOrCreateEvent(ctx.db);
-    const cards = constructionConnectionsLandingCards(event);
+    const employerOpen = await isEmployerSignupOpen(ctx.db, event);
+    const cards = constructionConnectionsLandingCards(event, employerOpen);
     const studentOpen = isStudentRegistrationOpen(event);
-    const employerOpen = isEmployerRegistrationOpen(event);
 
     return {
       eventName: event.name,

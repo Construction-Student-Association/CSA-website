@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import AdminAccordionSection from "@/app/admin/_components/admin-accordion-section";
 import AdminExportsCard from "@/app/admin/_components/admin-exports-card";
-import AdminSlotTools from "@/app/admin/_components/admin-slot-tools";
+import AdminInterviewSlotSection from "@/app/admin/_components/admin-interview-slot-section";
 import AdminStudentLookup from "@/app/admin/_components/admin-student-lookup";
 import AdminStudentMetrics from "@/app/admin/_components/admin-student-metrics";
 import EasternDateTimeFields, {
@@ -82,19 +82,6 @@ function AdminCcStudentsContent() {
       await utils.cc.publicLanding.invalidate();
     },
   });
-  const applySlotSmart = api.admin.applySlotTemplateSmart.useMutation({
-    onSuccess: async () => {
-      await utils.admin.masterPlanBoard.invalidate();
-      await utils.admin.studentDashboardMetrics.invalidate();
-      const fresh = await utils.admin.getEventSettings.fetch();
-      setRegenPlan(null);
-      setSlotBaseline({
-        slotWindowStartMinutes: fresh.slotWindowStartMinutes,
-        slotWindowEndMinutes: fresh.slotWindowEndMinutes,
-        slotIntervalMinutes: fresh.slotIntervalMinutes,
-      });
-    },
-  });
   const setRegistrationOpen = api.admin.setStudentRegistrationOpen.useMutation({
     onSuccess: async () => {
       await utils.admin.getEventSettings.invalidate();
@@ -103,50 +90,11 @@ function AdminCcStudentsContent() {
   });
   const [eventForm, setEventForm] = useState<EventFormState | null>(null);
   const [openPanel, setOpenPanel] = useState<string | null>(null);
-  const [slotBaseline, setSlotBaseline] = useState<{
-    slotWindowStartMinutes: number;
-    slotWindowEndMinutes: number;
-    slotIntervalMinutes: number;
-  } | null>(null);
-  const [regenPlan, setRegenPlan] = useState<{
-    strategy: "none" | "extend" | "full_regen";
-    reason: string;
-    newSlotCount: number;
-    bookingCount: number;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!settings.data || slotBaseline) return;
-    setSlotBaseline({
-      slotWindowStartMinutes: settings.data.slotWindowStartMinutes,
-      slotWindowEndMinutes: settings.data.slotWindowEndMinutes,
-      slotIntervalMinutes: settings.data.slotIntervalMinutes,
-    });
-  }, [settings.data, slotBaseline]);
-
   const form = useMemo(() => {
     if (!settings.data) return null;
     if (eventForm) return eventForm;
     return buildFormFromSettings(settings.data);
   }, [settings.data, eventForm]);
-
-  async function refreshRegenPlan() {
-    if (!slotBaseline) return;
-    const plan = await utils.admin.previewSlotRegen.fetch({
-      previousStartMinutes: slotBaseline.slotWindowStartMinutes,
-      previousEndMinutes: slotBaseline.slotWindowEndMinutes,
-      previousInterval: slotBaseline.slotIntervalMinutes,
-    });
-    setRegenPlan(plan);
-    if (plan.strategy === "none") {
-      const fresh = await utils.admin.getEventSettings.fetch();
-      setSlotBaseline({
-        slotWindowStartMinutes: fresh.slotWindowStartMinutes,
-        slotWindowEndMinutes: fresh.slotWindowEndMinutes,
-        slotIntervalMinutes: fresh.slotIntervalMinutes,
-      });
-    }
-  }
 
   function saveEventSettings() {
     if (!form) return;
@@ -175,19 +123,11 @@ function AdminCcStudentsContent() {
 
   function saveSlotTemplateOnly() {
     if (!form) return;
-    updateSettings.mutate(
-      {
-        slotWindowStartMinutes: timeInputToMinutes(form.slotStart),
-        slotWindowEndMinutes: timeInputToMinutes(form.slotEnd),
-        slotIntervalMinutes: form.interval,
-      },
-      {
-        onSuccess: async () => {
-          await utils.admin.getEventSettings.invalidate();
-          await refreshRegenPlan();
-        },
-      },
-    );
+    updateSettings.mutate({
+      slotWindowStartMinutes: timeInputToMinutes(form.slotStart),
+      slotWindowEndMinutes: timeInputToMinutes(form.slotEnd),
+      slotIntervalMinutes: form.interval,
+    });
   }
 
   return (
@@ -299,6 +239,9 @@ function AdminCcStudentsContent() {
               />
               <hr className="my-4 border-line" />
               <H3>Event day</H3>
+              <p className="text-sm text-steel">
+                These dates apply to the whole event.
+              </p>
               <EasternDateTimeFields
                 label="Event day starts"
                 utcValue={settings.data.startsAt}
@@ -343,112 +286,16 @@ function AdminCcStudentsContent() {
           openId={openPanel}
           onOpenIdChange={setOpenPanel}
         >
-          <div className="flex max-w-lg flex-col gap-4">
-            <p className="text-sm text-steel">
-              <strong>General template</strong> applies to every company. After
-              you save grid changes, use <strong>smart sync</strong> below:
-              extending the day only adds empty slots and keeps bookings; a
-              shorter window or new interval needs a full regen (clears all
-              bookings — email students to re-pick times).
-            </p>
-            {form && (
-              <>
-                <label className="flex flex-col gap-1 text-sm">
-                  Daily window start (ET)
-                  <input
-                    type="time"
-                    value={form.slotStart}
-                    onChange={(e) =>
-                      setEventForm({ ...form, slotStart: e.target.value })
-                    }
-                    className="admin-scroll-time max-h-32 min-h-11 rounded border border-steel px-3 py-2"
-                  />
-                </label>
-                <label className="flex flex-col gap-1 text-sm">
-                  Daily window end (ET)
-                  <input
-                    type="time"
-                    value={form.slotEnd}
-                    onChange={(e) =>
-                      setEventForm({ ...form, slotEnd: e.target.value })
-                    }
-                    className="admin-scroll-time max-h-32 min-h-11 rounded border border-steel px-3 py-2"
-                  />
-                </label>
-                <label className="flex flex-col gap-1 text-sm">
-                  Slot interval (minutes)
-                  <input
-                    type="number"
-                    min={5}
-                    max={60}
-                    value={form.interval}
-                    onChange={(e) =>
-                      setEventForm({
-                        ...form,
-                        interval: Number(e.target.value),
-                      })
-                    }
-                    className="rounded border border-steel px-3 py-2"
-                  />
-                </label>
-                <Button
-                  type="button"
-                  size="sm"
-                  disabled={updateSettings.isPending}
-                  onClick={saveSlotTemplateOnly}
-                >
-                  Save slot template settings
-                </Button>
-              </>
-            )}
-
-            {regenPlan && regenPlan.strategy !== "none" && (
-              <div className="rounded-xl border border-line bg-mist/40 p-4">
-                <H3>Smart slot sync</H3>
-                <p className="mt-2 text-sm text-steel">{regenPlan.reason}</p>
-                <p className="mt-1 text-sm text-steel">
-                  {regenPlan.bookingCount} student bookings on the grid ·{" "}
-                  {regenPlan.newSlotCount} slots per company after sync.
-                </p>
-                {regenPlan.strategy === "extend" && (
-                  <Button
-                    type="button"
-                    size="sm"
-                    className="mt-3"
-                    disabled={applySlotSmart.isPending}
-                    onClick={() =>
-                      applySlotSmart.mutate({ mode: "extend" })
-                    }
-                  >
-                    Add new slots (keep bookings)
-                  </Button>
-                )}
-                {regenPlan.strategy === "full_regen" && (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    className="mt-3"
-                    disabled={applySlotSmart.isPending}
-                    onClick={() => {
-                      if (
-                        !window.confirm(
-                          "Full regen deletes all slots and clears every student booking. Continue?",
-                        )
-                      ) {
-                        return;
-                      }
-                      applySlotSmart.mutate({ mode: "full_regen" });
-                    }}
-                  >
-                    Full regen (clear bookings)
-                  </Button>
-                )}
-              </div>
-            )}
-
-            <AdminSlotTools />
-          </div>
+          {form && (
+            <div className="mt-4">
+              <AdminInterviewSlotSection
+                form={form}
+                onFormChange={(next) => setEventForm({ ...form, ...next })}
+                onSaveTemplate={saveSlotTemplateOnly}
+                saveTemplatePending={updateSettings.isPending}
+              />
+            </div>
+          )}
         </AdminAccordionSection>
       </Section>
     </>

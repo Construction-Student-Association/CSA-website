@@ -26,6 +26,8 @@ type ActiveBlock = {
   startsAtMs: number;
   label: string;
   adminBlockReason: string | null;
+  blockedCompanyCount: number;
+  companyCount: number;
 };
 
 type TemplateTime = {
@@ -36,18 +38,26 @@ type TemplateTime = {
 function BlockPill({
   label,
   reason,
+  coverage,
   selected,
   onToggle,
 }: {
   label: string;
   reason: string | null;
+  coverage: string | null;
   selected: boolean;
   onToggle: () => void;
 }) {
+  const title = [
+    reason ? `Blocked: ${reason}` : "Blocked time",
+    coverage,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <button
       type="button"
-      title={reason ? `Blocked: ${reason}` : "Blocked for all employers"}
+      title={title}
       onClick={onToggle}
       className={`inline-block rounded-full bg-mist px-3 py-1.5 text-sm font-medium text-steel ${
         selected
@@ -165,10 +175,10 @@ export default function AdminSlotBlockBoard() {
   const [reason, setReason] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
 
-  const blocksQuery = api.admin.adminGlobalTimeBlocks.useQuery({
+  const blocksQuery = api.admin.adminGlobalTimeBlocks.useQuery(undefined, {
     enabled: !employerMode,
   });
-  const board = api.admin.adminSchedulingBoard.useQuery({
+  const board = api.admin.adminSchedulingBoard.useQuery(undefined, {
     enabled: employerMode,
   });
 
@@ -300,7 +310,15 @@ export default function AdminSlotBlockBoard() {
       {!employerMode && blocksQuery.isPending && (
         <p className="text-sm text-steel">Loading…</p>
       )}
-      {!employerMode && !blocksQuery.isPending && employerCount === 0 && (
+      {!employerMode && blocksQuery.isError && (
+        <p className="text-sm text-csa-red" role="alert">
+          Could not load blocks: {blocksQuery.error.message}
+        </p>
+      )}
+      {!employerMode &&
+        !blocksQuery.isPending &&
+        !blocksQuery.isError &&
+        employerCount === 0 && (
         <p className="text-sm text-steel">No companies on the event yet.</p>
       )}
 
@@ -339,8 +357,17 @@ export default function AdminSlotBlockBoard() {
                 {activeBlocks.map((row) => (
                   <BlockPill
                     key={row.startsAtMs}
-                    label={row.label}
+                    label={
+                      row.blockedCompanyCount < row.companyCount
+                        ? `${row.label} (${row.blockedCompanyCount}/${row.companyCount})`
+                        : row.label
+                    }
                     reason={row.adminBlockReason}
+                    coverage={
+                      row.blockedCompanyCount < row.companyCount
+                        ? "Not on every employer yet"
+                        : "All employers"
+                    }
                     selected={selectedBlockTimes.has(row.startsAtMs)}
                     onToggle={() => {
                       if (addBlockMode) return;
@@ -350,6 +377,13 @@ export default function AdminSlotBlockBoard() {
                         else next.add(row.startsAtMs);
                         return next;
                       });
+                      if (
+                        !reason.trim() &&
+                        row.adminBlockReason &&
+                        !selectedBlockTimes.has(row.startsAtMs)
+                      ) {
+                        setReason(row.adminBlockReason);
+                      }
                       setActionError(null);
                     }}
                   />
@@ -359,6 +393,43 @@ export default function AdminSlotBlockBoard() {
 
             {!addBlockMode && activeBlocks.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  disabled={
+                    applyGlobal.isPending ||
+                    selectedBlockList.length === 0 ||
+                    !selectedBlockList.some((ms) => {
+                      const row = activeBlocks.find((b) => b.startsAtMs === ms);
+                      return (
+                        row &&
+                        row.blockedCompanyCount < row.companyCount &&
+                        row.adminBlockReason
+                      );
+                    })
+                  }
+                  onClick={() => {
+                    const toSync = selectedBlockList.filter((ms) => {
+                      const row = activeBlocks.find((b) => b.startsAtMs === ms);
+                      return (
+                        row &&
+                        row.blockedCompanyCount < row.companyCount &&
+                        row.adminBlockReason
+                      );
+                    });
+                    if (toSync.length === 0) return;
+                    const reasonForSync =
+                      activeBlocks.find((b) => b.startsAtMs === toSync[0])
+                        ?.adminBlockReason ?? "";
+                    applyGlobal.mutate({
+                      startsAtMs: toSync,
+                      reason: reasonForSync,
+                    });
+                  }}
+                >
+                  Apply to all employers
+                </Button>
                 <Button
                   type="button"
                   size="sm"
@@ -379,6 +450,38 @@ export default function AdminSlotBlockBoard() {
                   onClick={() => setSelectedBlockTimes(new Set())}
                 >
                   Clear selection
+                </Button>
+              </div>
+            )}
+            {!addBlockMode && selectedBlockList.length > 0 && (
+              <div className="mt-4 border-t border-line pt-4">
+                <label className="flex max-w-lg flex-col gap-1 text-sm">
+                  Reason for selected times (admins only)
+                  <textarea
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                    rows={2}
+                    placeholder="e.g. Lunch break…"
+                    className="rounded border border-steel px-3 py-2"
+                  />
+                </label>
+                <Button
+                  type="button"
+                  size="sm"
+                  className="mt-2"
+                  disabled={
+                    applyGlobal.isPending ||
+                    !reason.trim() ||
+                    selectedBlockList.length === 0
+                  }
+                  onClick={() =>
+                    applyGlobal.mutate({
+                      startsAtMs: selectedBlockList,
+                      reason: reason.trim(),
+                    })
+                  }
+                >
+                  Save reason / re-apply block
                 </Button>
               </div>
             )}

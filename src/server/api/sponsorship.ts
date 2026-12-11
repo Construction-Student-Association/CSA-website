@@ -1,4 +1,4 @@
-import type { SponsorshipTier } from "../../../generated/prisma";
+import type { Event, SponsorshipTier } from "../../../generated/prisma";
 
 export const HOLD_MINUTES = 15;
 export const DEFAULT_TOTAL_TABLES = 45;
@@ -50,4 +50,36 @@ export function formatUsd(cents: number) {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(cents / 100);
+}
+
+export type TierConfigEntry = (typeof TIER_CONFIG)[SponsorshipTier];
+
+export function eventTierConfig(
+  event: Pick<
+    Event,
+    | "silverPriceCents"
+    | "goldPriceCents"
+    | "platinumPriceCents"
+    | "silverTables"
+    | "goldTables"
+    | "platinumTables"
+  >,
+): Record<SponsorshipTier, TierConfigEntry> {
+  return {
+    SILVER: {
+      ...TIER_CONFIG.SILVER,
+      priceCents: event.silverPriceCents,
+      tables: event.silverTables,
+    },
+    GOLD: {
+      ...TIER_CONFIG.GOLD,
+      priceCents: event.goldPriceCents,
+      tables: event.goldTables,
+    },
+    PLATINUM: {
+      ...TIER_CONFIG.PLATINUM,
+      priceCents: event.platinumPriceCents,
+      tables: event.platinumTables,
+    },
+  };
 }

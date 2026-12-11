@@ -1,4 +1,10 @@
 import type { Event, StudentRegistrationMode } from "../../../generated/prisma";
+import type { PrismaClient } from "../../../generated/prisma";
+import type { Prisma } from "../../../generated/prisma";
+
+import { tablesRemaining } from "@/server/api/table-inventory";
+
+type Db = PrismaClient | Prisma.TransactionClient;
 
 type RegistrationWindow = {
   opensAt: Date | null;
@@ -61,6 +67,26 @@ export function isEmployerRegistrationOpen(
   );
 }
 
+/** Employer signup stays closed when table inventory is full. */
+export async function isEmployerSignupOpen(
+  db: Db,
+  event: Pick<
+    Event,
+    | "id"
+    | "totalTables"
+    | "employerRegistrationOpensAt"
+    | "employerRegistrationClosesAt"
+    | "employerRegistrationMode"
+  >,
+  now: Date = new Date(),
+) {
+  if (event.employerRegistrationMode === "FORCE_CLOSED") return false;
+  const remaining = await tablesRemaining(db, event);
+  if (remaining <= 0) return false;
+  if (event.employerRegistrationMode === "FORCE_OPEN") return true;
+  return isEmployerRegistrationOpen(event, now);
+}
+
 /** Only one registration path on the public landing page at a time. */
 export function constructionConnectionsLandingCards(
   event: Pick<
@@ -72,10 +98,10 @@ export function constructionConnectionsLandingCards(
     | "employerRegistrationClosesAt"
     | "employerRegistrationMode"
   >,
+  employerOpen: boolean,
   now: Date = new Date(),
 ) {
   const studentOpen = isStudentRegistrationOpen(event, now);
-  const employerOpen = isEmployerRegistrationOpen(event, now);
 
   return {
     studentOpen,

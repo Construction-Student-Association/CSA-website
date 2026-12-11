@@ -209,6 +209,88 @@ async function reconcileCompanySlotsToTemplate(
   }
 }
 
+function canonicalSlotForTemplate<
+  T extends {
+    label: string;
+    startsAt: Date;
+    slotKind: string;
+    adminBlockReason: string | null;
+    id: string;
+    booking?: { id: string } | null;
+  },
+>(companySlots: T[], def: { label: string; startsAt: Date }) {
+  const defMs = def.startsAt.getTime();
+  return (
+    companySlots.find((s) => s.startsAt.getTime() === defMs) ??
+    companySlots.find((s) => s.label === def.label)
+  );
+}
+
+/** Copy event-wide breaks when every other employer already has that time blocked. */
+async function syncGlobalBlocksForCompanies(
+  db: PrismaDbClient,
+  eventId: string,
+  event: Event,
+  companyIds: string[],
+) {
+  if (companyIds.length === 0) return;
+
+  const defs = buildSlotDefinitionsForEvent(event);
+  const allIds = (
+    await db.company.findMany({
+      where: { employers: { some: {} } },
+      select: { id: true },
+    })
+  ).map((c) => c.id);
+
+  const slots = await db.companyTimeSlot.findMany({
+    where: { eventId, companyId: { in: allIds } },
+    include: { booking: { select: { id: true } } },
+  });
+  const byCompany = new Map<string, typeof slots>();
+  for (const slot of slots) {
+    const list = byCompany.get(slot.companyId) ?? [];
+    list.push(slot);
+    byCompany.set(slot.companyId, list);
+  }
+
+  for (const companyId of companyIds) {
+    const others = allIds.filter((id) => id !== companyId);
+    if (others.length === 0) continue;
+
+    const companySlots = byCompany.get(companyId) ?? [];
+
+    for (const def of defs) {
+      let blockedOthers = 0;
+      let reason: string | null = null;
+
+      for (const otherId of others) {
+        const row = canonicalSlotForTemplate(
+          byCompany.get(otherId) ?? [],
+          def,
+        );
+        if (row?.slotKind === "BREAK") {
+          blockedOthers++;
+          if (row.adminBlockReason) reason = row.adminBlockReason;
+        }
+      }
+
+      if (blockedOthers !== others.length) continue;
+
+      const target = canonicalSlotForTemplate(companySlots, def);
+      if (!target || target.slotKind === "BREAK" || target.booking) continue;
+
+      await db.companyTimeSlot.update({
+        where: { id: target.id },
+        data: {
+          slotKind: "BREAK",
+          adminBlockReason: reason ?? "Event-wide block",
+        },
+      });
+    }
+  }
+}
+
 /** Add any template grid rows missing per company (keeps every employer in sync). */
 export async function ensureCompanySlotsForEvent(
   db: PrismaDbClient,
@@ -222,6 +304,7 @@ export async function ensureCompanySlotsForEvent(
   for (const companyId of companyIds) {
     await reconcileCompanySlotsToTemplate(db, eventId, companyId, defs);
   }
+  await syncGlobalBlocksForCompanies(db, eventId, event, companyIds);
 }
 
 export async function ensureCompanySlots(

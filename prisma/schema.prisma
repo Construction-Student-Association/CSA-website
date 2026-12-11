@@ -41,6 +41,11 @@ enum CompanySlotKind {
     BREAK
 }
 
+enum EmployerApprovalStatus {
+    PENDING
+    APPROVED
+}
+
 model Post {
     id        Int      @id @default(autoincrement())
     name      String
@@ -132,6 +137,7 @@ model Company {
     name         String
     website      String?
     emailDomain  String?            @unique
+    approvalStatus EmployerApprovalStatus @default(PENDING)
     employers    EmployerProfile[]
     timeSlots    CompanyTimeSlot[]
     holds        SponsorshipHold[]
@@ -154,6 +160,12 @@ model Event {
     slotWindowStartMinutes        Int                     @default(790)
     slotWindowEndMinutes          Int                     @default(950)
     slotIntervalMinutes           Int                     @default(8)
+    silverPriceCents              Int                     @default(50000)
+    goldPriceCents                Int                     @default(100000)
+    platinumPriceCents            Int                     @default(200000)
+    silverTables                  Int                     @default(1)
+    goldTables                    Int                     @default(1)
+    platinumTables                Int                     @default(2)
     timeSlots    CompanyTimeSlot[]
     registrations StudentRegistration[]
     holds        SponsorshipHold[]

@@ -76,13 +76,12 @@ function AdminDashboard() {
               <Card>
                 <H3>Employers</H3>
                 <p className="mt-2 text-sm text-steel">
-                  Employer sponsorship and roster tools (coming soon).
+                  Table inventory and tier pricing, employer registration
+                  windows, approve or deny paid sponsors, and shared event-day
+                  settings.
                 </p>
                 <div className="mt-4">
-                  <Button
-                    href="/admin/construction-connections/employers"
-                    variant="ghost"
-                  >
+                  <Button href="/admin/construction-connections/employers">
                     Open
                   </Button>
                 </div>

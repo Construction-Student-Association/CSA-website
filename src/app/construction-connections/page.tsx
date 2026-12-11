@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import ConnectionsFaq from "@/app/construction-connections/_components/connections-faq";
+import ConnectionsPrepare from "@/app/construction-connections/_components/connections-prepare";
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
 import { Card, H2, Section, twoColumns } from "@/app/_components/ui";
@@ -52,6 +54,15 @@ export default async function ConstructionConnections() {
               CSA for help.
             </p>
           )}
+          <p className="mt-4 text-sm text-steel">
+            <a href="#prepare" className="text-csa-red-dark underline">
+              Preparation tips
+            </a>
+            {" · "}
+            <a href="#faq" className="text-csa-red-dark underline">
+              FAQ
+            </a>
+          </p>
         </Card>
       </Section>
 
@@ -103,6 +114,14 @@ export default async function ConstructionConnections() {
           )}
         </Section>
       )}
+
+      <Section mist>
+        <ConnectionsPrepare />
+      </Section>
+
+      <Section>
+        <ConnectionsFaq />
+      </Section>
     </>
   );
 }

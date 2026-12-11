@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 
+import EmployerProfileForm from "@/app/construction-connections/employer/employer-profile-form";
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
 import { Card, H2, H3, Section } from "@/app/_components/ui";
@@ -45,6 +46,7 @@ export default function EmployerDashboardPage() {
   }, [userId, utils]);
 
   const [tier, setTier] = useState<SponsorshipTier | "">("");
+  const [editingProfile, setEditingProfile] = useState(false);
 
   const dash = api.sponsorship.getDashboard.useQuery(undefined, {
     enabled: isEmployer,
@@ -134,6 +136,15 @@ export default function EmployerDashboardPage() {
 
   const { employer, event, hold, sponsorship, tiers } = dash.data;
 
+  if (editingProfile) {
+    return (
+      <>
+        <PageHero title="Edit your information" />
+        <EmployerProfileForm onDone={() => setEditingProfile(false)} />
+      </>
+    );
+  }
+
   return (
     <>
       <PageHero title="Employer dashboard" />
@@ -145,6 +156,16 @@ export default function EmployerDashboardPage() {
             {event.name} · Tables remaining:{" "}
             <strong>{event.tablesRemaining}</strong> / {event.totalTables}
           </p>
+          <div className="mt-4">
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setEditingProfile(true)}
+            >
+              Edit your information
+            </Button>
+          </div>
         </Card>
 
         {sponsorship ? (

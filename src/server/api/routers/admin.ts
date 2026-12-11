@@ -15,10 +15,14 @@ import {
 } from "@/server/api/slot-regen";
 import { MAX_STUDENT_SLOT_BOOKINGS } from "@/server/api/event";
 import { normalizeSeekingMajor, SEEKING_MAJORS } from "@/data/employer-options";
+import { scheduleCompanyWhere } from "@/server/api/employer-companies";
+import { removeEmployerCompany } from "@/server/api/employer-removal";
 import {
   isEmployerRegistrationOpen,
+  isEmployerSignupOpen,
   isStudentRegistrationOpen,
 } from "@/server/api/registration";
+import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
 import { formatRegistrationWindowLabel } from "@/lib/event-timezone";
 import { adminProcedure, createTRPCRouter } from "@/server/api/trpc";
 
@@ -27,11 +31,19 @@ const registrationModeSchema = z.enum(["AUTO", "FORCE_OPEN", "FORCE_CLOSED"]);
 export const adminRouter = createTRPCRouter({
   getEventSettings: adminProcedure.query(async ({ ctx }) => {
     const event = await getOrCreateEvent(ctx.db);
+    const [used, remaining, employerSignupOpen] = await Promise.all([
+      tablesUsed(ctx.db, event.id),
+      tablesRemaining(ctx.db, event),
+      isEmployerSignupOpen(ctx.db, event),
+    ]);
     return {
       id: event.id,
       name: event.name,
       startsAt: event.startsAt,
       endsAt: event.endsAt,
+      totalTables: event.totalTables,
+      tablesUsed: used,
+      tablesRemaining: remaining,
       studentRegistrationOpensAt: event.studentRegistrationOpensAt,
       studentRegistrationClosesAt: event.studentRegistrationClosesAt,
       studentRegistrationMode: event.studentRegistrationMode,
@@ -49,7 +61,8 @@ export const adminRouter = createTRPCRouter({
       employerRegistrationOpensAt: event.employerRegistrationOpensAt,
       employerRegistrationClosesAt: event.employerRegistrationClosesAt,
       employerRegistrationMode: event.employerRegistrationMode,
-      employerRegistrationOpen: isEmployerRegistrationOpen(event),
+      employerRegistrationOpen: employerSignupOpen,
+      employerRegistrationScheduledOpen: isEmployerRegistrationOpen(event),
       employerRegistrationManual:
         event.employerRegistrationMode === "FORCE_OPEN"
           ? ("open" as const)
@@ -63,6 +76,12 @@ export const adminRouter = createTRPCRouter({
       slotWindowStartMinutes: event.slotWindowStartMinutes,
       slotWindowEndMinutes: event.slotWindowEndMinutes,
       slotIntervalMinutes: event.slotIntervalMinutes,
+      silverPriceCents: event.silverPriceCents,
+      goldPriceCents: event.goldPriceCents,
+      platinumPriceCents: event.platinumPriceCents,
+      silverTables: event.silverTables,
+      goldTables: event.goldTables,
+      platinumTables: event.platinumTables,
     };
   }),
 
@@ -81,6 +100,13 @@ export const adminRouter = createTRPCRouter({
         slotWindowStartMinutes: z.number().int().min(0).max(24 * 60).optional(),
         slotWindowEndMinutes: z.number().int().min(0).max(24 * 60).optional(),
         slotIntervalMinutes: z.number().int().min(5).max(60).optional(),
+        totalTables: z.number().int().min(0).max(500).optional(),
+        silverPriceCents: z.number().int().min(0).optional(),
+        goldPriceCents: z.number().int().min(0).optional(),
+        platinumPriceCents: z.number().int().min(0).optional(),
+        silverTables: z.number().int().min(1).max(10).optional(),
+        goldTables: z.number().int().min(1).max(10).optional(),
+        platinumTables: z.number().int().min(1).max(10).optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -438,34 +464,34 @@ export const adminRouter = createTRPCRouter({
       startsAtMs: number;
       label: string;
       adminBlockReason: string | null;
+      blockedCompanyCount: number;
+      companyCount: number;
     }[] = [];
 
     if (companyCount > 0) {
       for (const def of defs) {
-        const defMinute = easternMinutesFromUtc(def.startsAt);
+        const defMs = def.startsAt.getTime();
         let reason: string | null = null;
-        let allBlocked = true;
+        let blocked = 0;
 
         for (const companyId of companyIds) {
-          const mapped = mapCompanySlotsToTemplate(
-            defs,
-            byCompany.get(companyId) ?? [],
-          );
-          const row = mapped.find(
-            (s) => easternMinutesFromUtc(s.startsAt) === defMinute,
-          );
-          if (!row || row.slotKind !== "BREAK") {
-            allBlocked = false;
-            break;
+          const companySlots = byCompany.get(companyId) ?? [];
+          const row =
+            companySlots.find((s) => s.startsAt.getTime() === defMs) ??
+            companySlots.find((s) => s.label === def.label);
+          if (row?.slotKind === "BREAK") {
+            blocked++;
+            if (row.adminBlockReason) reason = row.adminBlockReason;
           }
-          if (row.adminBlockReason) reason = row.adminBlockReason;
         }
 
-        if (allBlocked) {
+        if (blocked > 0) {
           blocks.push({
-            startsAtMs: def.startsAt.getTime(),
+            startsAtMs: defMs,
             label: def.label,
             adminBlockReason: reason,
+            blockedCompanyCount: blocked,
+            companyCount,
           });
         }
       }
@@ -872,6 +898,220 @@ export const adminRouter = createTRPCRouter({
         throw new TRPCError({
           code: "NOT_FOUND",
           message: "Student account not found.",
+        });
+      }
+
+      const data: { email?: string; passwordHash?: string } = {};
+      if (input.email) {
+        data.email = input.email.toLowerCase();
+      }
+      if (input.password) {
+        data.passwordHash = await bcrypt.hash(input.password, 12);
+      }
+      if (Object.keys(data).length === 0) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Nothing to update.",
+        });
+      }
+
+      await ctx.db.user.update({
+        where: { id: user.id },
+        data,
+      });
+      return { ok: true };
+    }),
+
+  employerDashboardMetrics: adminProcedure.query(async ({ ctx }) => {
+    const event = await getOrCreateEvent(ctx.db);
+    const [used, remaining, pending, approved, paidCount] = await Promise.all([
+      tablesUsed(ctx.db, event.id),
+      tablesRemaining(ctx.db, event),
+      ctx.db.company.count({
+        where: {
+          employers: { some: {} },
+          approvalStatus: "PENDING",
+        },
+      }),
+      ctx.db.company.count({ where: scheduleCompanyWhere }),
+      ctx.db.sponsorship.count({
+        where: { eventId: event.id, paidAt: { not: null } },
+      }),
+    ]);
+    return {
+      totalTables: event.totalTables,
+      tablesUsed: used,
+      tablesRemaining: remaining,
+      pendingApprovals: pending,
+      approvedCompanies: approved,
+      paidSponsors: paidCount,
+    };
+  }),
+
+  listRegisteredEmployers: adminProcedure.query(async ({ ctx }) => {
+    const event = await getOrCreateEvent(ctx.db);
+    const majorLabel = Object.fromEntries(
+      SEEKING_MAJORS.map((m) => [m.value, m.label]),
+    ) as Record<string, string>;
+
+    const employers = await ctx.db.employerProfile.findMany({
+      include: {
+        user: { select: { id: true, email: true } },
+        company: {
+          include: {
+            sponsorships: { where: { eventId: event.id } },
+            holds: {
+              where: { eventId: event.id, status: "HOLD" },
+              orderBy: { expiresAt: "desc" },
+              take: 1,
+            },
+          },
+        },
+      },
+      orderBy: { company: { name: "asc" } },
+    });
+
+    return employers.map((ep) => {
+      const sponsorship = ep.company.sponsorships[0] ?? null;
+      const hold = ep.company.holds[0] ?? null;
+      return {
+        userId: ep.user.id,
+        companyId: ep.company.id,
+        companyName: ep.company.name,
+        email: ep.user.email,
+        approvalStatus: ep.company.approvalStatus,
+        representative1: ep.representative1,
+        phone: ep.phone,
+        contactEmail: ep.contactEmail,
+        seekingLabel: ep.seekingMajors
+          .map((v) => majorLabel[v] ?? v)
+          .join(", "),
+        tier: sponsorship?.tier ?? hold?.tier ?? null,
+        tables: sponsorship?.tables ?? hold?.tables ?? null,
+        paidAt: sponsorship?.paidAt ?? null,
+        holdExpiresAt: hold?.expiresAt ?? null,
+      };
+    });
+  }),
+
+  searchRegisteredEmployers: adminProcedure
+    .input(z.object({ query: z.string().min(2) }))
+    .query(async ({ ctx, input }) => {
+      const event = await getOrCreateEvent(ctx.db);
+      const q = input.query.trim();
+      const majorLabel = Object.fromEntries(
+        SEEKING_MAJORS.map((m) => [m.value, m.label]),
+      ) as Record<string, string>;
+
+      const employers = await ctx.db.employerProfile.findMany({
+        where: {
+          OR: [
+            { company: { name: { contains: q, mode: "insensitive" } } },
+            { user: { email: { contains: q, mode: "insensitive" } } },
+            { representative1: { contains: q, mode: "insensitive" } },
+          ],
+        },
+        take: 15,
+        include: {
+          user: { select: { id: true, email: true } },
+          company: {
+            include: {
+              sponsorships: { where: { eventId: event.id } },
+              holds: {
+                where: { eventId: event.id, status: "HOLD" },
+                orderBy: { expiresAt: "desc" },
+                take: 1,
+              },
+            },
+          },
+        },
+      });
+
+      return employers.map((ep) => {
+        const sponsorship = ep.company.sponsorships[0] ?? null;
+        const hold = ep.company.holds[0] ?? null;
+        return {
+          userId: ep.user.id,
+          companyId: ep.company.id,
+          companyName: ep.company.name,
+          email: ep.user.email,
+          approvalStatus: ep.company.approvalStatus,
+          representative1: ep.representative1,
+          seekingLabel: ep.seekingMajors
+            .map((v) => majorLabel[v] ?? v)
+            .join(", "),
+          tier: sponsorship?.tier ?? hold?.tier ?? null,
+          paidAt: sponsorship?.paidAt ?? null,
+        };
+      });
+    }),
+
+  approveEmployerCompany: adminProcedure
+    .input(z.object({ companyId: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const event = await getOrCreateEvent(ctx.db);
+      const company = await ctx.db.company.findFirst({
+        where: { id: input.companyId, employers: { some: {} } },
+      });
+      if (!company) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Company not found.",
+        });
+      }
+      if (company.approvalStatus === "APPROVED") {
+        return { ok: true };
+      }
+      await ctx.db.company.update({
+        where: { id: company.id },
+        data: { approvalStatus: "APPROVED" },
+      });
+      await ensureCompanySlotsForEvent(ctx.db, event.id, [company.id], event);
+      return { ok: true };
+    }),
+
+  denyEmployerCompany: adminProcedure
+    .input(z.object({ companyId: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const event = await getOrCreateEvent(ctx.db);
+      const company = await ctx.db.company.findFirst({
+        where: { id: input.companyId, employers: { some: {} } },
+      });
+      if (!company) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Company not found.",
+        });
+      }
+      await ctx.db.$transaction(async (tx) => {
+        await removeEmployerCompany(tx, company.id, event.id);
+      });
+      return { ok: true };
+    }),
+
+  updateEmployerAccount: adminProcedure
+    .input(
+      z
+        .object({
+          userId: z.string().min(1),
+          email: z.string().email().optional(),
+          password: z.string().min(10).max(72).optional(),
+          confirmPassword: z.string().min(10).max(72).optional(),
+        })
+        .refine((v) => !v.password || v.password === v.confirmPassword, {
+          message: "Passwords do not match.",
+          path: ["confirmPassword"],
+        }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const user = await ctx.db.user.findUnique({
+        where: { id: input.userId },
+        select: { id: true, role: true },
+      });
+      if (!user || user.role !== "EMPLOYER") {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Employer account not found.",
         });
       }
 

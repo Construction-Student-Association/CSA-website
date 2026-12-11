@@ -131,6 +131,14 @@ export const CompanySlotKind: {
 
 export type CompanySlotKind = (typeof CompanySlotKind)[keyof typeof CompanySlotKind]
 
+
+export const EmployerApprovalStatus: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED'
+};
+
+export type EmployerApprovalStatus = (typeof EmployerApprovalStatus)[keyof typeof EmployerApprovalStatus]
+
 }
 
 export type Role = $Enums.Role
@@ -152,6 +160,10 @@ export const StudentRegistrationMode: typeof $Enums.StudentRegistrationMode
 export type CompanySlotKind = $Enums.CompanySlotKind
 
 export const CompanySlotKind: typeof $Enums.CompanySlotKind
+
+export type EmployerApprovalStatus = $Enums.EmployerApprovalStatus
+
+export const EmployerApprovalStatus: typeof $Enums.EmployerApprovalStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -10090,6 +10102,7 @@ export namespace Prisma {
     name: string | null
     website: string | null
     emailDomain: string | null
+    approvalStatus: $Enums.EmployerApprovalStatus | null
   }
 
   export type CompanyMaxAggregateOutputType = {
@@ -10097,6 +10110,7 @@ export namespace Prisma {
     name: string | null
     website: string | null
     emailDomain: string | null
+    approvalStatus: $Enums.EmployerApprovalStatus | null
   }
 
   export type CompanyCountAggregateOutputType = {
@@ -10104,6 +10118,7 @@ export namespace Prisma {
     name: number
     website: number
     emailDomain: number
+    approvalStatus: number
     _all: number
   }
 
@@ -10113,6 +10128,7 @@ export namespace Prisma {
     name?: true
     website?: true
     emailDomain?: true
+    approvalStatus?: true
   }
 
   export type CompanyMaxAggregateInputType = {
@@ -10120,6 +10136,7 @@ export namespace Prisma {
     name?: true
     website?: true
     emailDomain?: true
+    approvalStatus?: true
   }
 
   export type CompanyCountAggregateInputType = {
@@ -10127,6 +10144,7 @@ export namespace Prisma {
     name?: true
     website?: true
     emailDomain?: true
+    approvalStatus?: true
     _all?: true
   }
 
@@ -10207,6 +10225,7 @@ export namespace Prisma {
     name: string
     website: string | null
     emailDomain: string | null
+    approvalStatus: $Enums.EmployerApprovalStatus
     _count: CompanyCountAggregateOutputType | null
     _min: CompanyMinAggregateOutputType | null
     _max: CompanyMaxAggregateOutputType | null
@@ -10231,6 +10250,7 @@ export namespace Prisma {
     name?: boolean
     website?: boolean
     emailDomain?: boolean
+    approvalStatus?: boolean
     employers?: boolean | Company$employersArgs<ExtArgs>
     timeSlots?: boolean | Company$timeSlotsArgs<ExtArgs>
     holds?: boolean | Company$holdsArgs<ExtArgs>
@@ -10243,6 +10263,7 @@ export namespace Prisma {
     name?: boolean
     website?: boolean
     emailDomain?: boolean
+    approvalStatus?: boolean
   }, ExtArgs["result"]["company"]>
 
   export type CompanySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10250,6 +10271,7 @@ export namespace Prisma {
     name?: boolean
     website?: boolean
     emailDomain?: boolean
+    approvalStatus?: boolean
   }, ExtArgs["result"]["company"]>
 
   export type CompanySelectScalar = {
@@ -10257,9 +10279,10 @@ export namespace Prisma {
     name?: boolean
     website?: boolean
     emailDomain?: boolean
+    approvalStatus?: boolean
   }
 
-  export type CompanyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "website" | "emailDomain", ExtArgs["result"]["company"]>
+  export type CompanyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "website" | "emailDomain" | "approvalStatus", ExtArgs["result"]["company"]>
   export type CompanyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employers?: boolean | Company$employersArgs<ExtArgs>
     timeSlots?: boolean | Company$timeSlotsArgs<ExtArgs>
@@ -10283,6 +10306,7 @@ export namespace Prisma {
       name: string
       website: string | null
       emailDomain: string | null
+      approvalStatus: $Enums.EmployerApprovalStatus
     }, ExtArgs["result"]["company"]>
     composites: {}
   }
@@ -10714,6 +10738,7 @@ export namespace Prisma {
     readonly name: FieldRef<"Company", 'String'>
     readonly website: FieldRef<"Company", 'String'>
     readonly emailDomain: FieldRef<"Company", 'String'>
+    readonly approvalStatus: FieldRef<"Company", 'EmployerApprovalStatus'>
   }
     
 
@@ -11233,6 +11258,12 @@ export namespace Prisma {
     slotWindowStartMinutes: number | null
     slotWindowEndMinutes: number | null
     slotIntervalMinutes: number | null
+    silverPriceCents: number | null
+    goldPriceCents: number | null
+    platinumPriceCents: number | null
+    silverTables: number | null
+    goldTables: number | null
+    platinumTables: number | null
   }
 
   export type EventSumAggregateOutputType = {
@@ -11240,6 +11271,12 @@ export namespace Prisma {
     slotWindowStartMinutes: number | null
     slotWindowEndMinutes: number | null
     slotIntervalMinutes: number | null
+    silverPriceCents: number | null
+    goldPriceCents: number | null
+    platinumPriceCents: number | null
+    silverTables: number | null
+    goldTables: number | null
+    platinumTables: number | null
   }
 
   export type EventMinAggregateOutputType = {
@@ -11257,6 +11294,12 @@ export namespace Prisma {
     slotWindowStartMinutes: number | null
     slotWindowEndMinutes: number | null
     slotIntervalMinutes: number | null
+    silverPriceCents: number | null
+    goldPriceCents: number | null
+    platinumPriceCents: number | null
+    silverTables: number | null
+    goldTables: number | null
+    platinumTables: number | null
   }
 
   export type EventMaxAggregateOutputType = {
@@ -11274,6 +11317,12 @@ export namespace Prisma {
     slotWindowStartMinutes: number | null
     slotWindowEndMinutes: number | null
     slotIntervalMinutes: number | null
+    silverPriceCents: number | null
+    goldPriceCents: number | null
+    platinumPriceCents: number | null
+    silverTables: number | null
+    goldTables: number | null
+    platinumTables: number | null
   }
 
   export type EventCountAggregateOutputType = {
@@ -11291,6 +11340,12 @@ export namespace Prisma {
     slotWindowStartMinutes: number
     slotWindowEndMinutes: number
     slotIntervalMinutes: number
+    silverPriceCents: number
+    goldPriceCents: number
+    platinumPriceCents: number
+    silverTables: number
+    goldTables: number
+    platinumTables: number
     _all: number
   }
 
@@ -11300,6 +11355,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: true
     slotWindowEndMinutes?: true
     slotIntervalMinutes?: true
+    silverPriceCents?: true
+    goldPriceCents?: true
+    platinumPriceCents?: true
+    silverTables?: true
+    goldTables?: true
+    platinumTables?: true
   }
 
   export type EventSumAggregateInputType = {
@@ -11307,6 +11368,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: true
     slotWindowEndMinutes?: true
     slotIntervalMinutes?: true
+    silverPriceCents?: true
+    goldPriceCents?: true
+    platinumPriceCents?: true
+    silverTables?: true
+    goldTables?: true
+    platinumTables?: true
   }
 
   export type EventMinAggregateInputType = {
@@ -11324,6 +11391,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: true
     slotWindowEndMinutes?: true
     slotIntervalMinutes?: true
+    silverPriceCents?: true
+    goldPriceCents?: true
+    platinumPriceCents?: true
+    silverTables?: true
+    goldTables?: true
+    platinumTables?: true
   }
 
   export type EventMaxAggregateInputType = {
@@ -11341,6 +11414,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: true
     slotWindowEndMinutes?: true
     slotIntervalMinutes?: true
+    silverPriceCents?: true
+    goldPriceCents?: true
+    platinumPriceCents?: true
+    silverTables?: true
+    goldTables?: true
+    platinumTables?: true
   }
 
   export type EventCountAggregateInputType = {
@@ -11358,6 +11437,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: true
     slotWindowEndMinutes?: true
     slotIntervalMinutes?: true
+    silverPriceCents?: true
+    goldPriceCents?: true
+    platinumPriceCents?: true
+    silverTables?: true
+    goldTables?: true
+    platinumTables?: true
     _all?: true
   }
 
@@ -11462,6 +11547,12 @@ export namespace Prisma {
     slotWindowStartMinutes: number
     slotWindowEndMinutes: number
     slotIntervalMinutes: number
+    silverPriceCents: number
+    goldPriceCents: number
+    platinumPriceCents: number
+    silverTables: number
+    goldTables: number
+    platinumTables: number
     _count: EventCountAggregateOutputType | null
     _avg: EventAvgAggregateOutputType | null
     _sum: EventSumAggregateOutputType | null
@@ -11498,6 +11589,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: boolean
     slotWindowEndMinutes?: boolean
     slotIntervalMinutes?: boolean
+    silverPriceCents?: boolean
+    goldPriceCents?: boolean
+    platinumPriceCents?: boolean
+    silverTables?: boolean
+    goldTables?: boolean
+    platinumTables?: boolean
     timeSlots?: boolean | Event$timeSlotsArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     holds?: boolean | Event$holdsArgs<ExtArgs>
@@ -11520,6 +11617,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: boolean
     slotWindowEndMinutes?: boolean
     slotIntervalMinutes?: boolean
+    silverPriceCents?: boolean
+    goldPriceCents?: boolean
+    platinumPriceCents?: boolean
+    silverTables?: boolean
+    goldTables?: boolean
+    platinumTables?: boolean
   }, ExtArgs["result"]["event"]>
 
   export type EventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11537,6 +11640,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: boolean
     slotWindowEndMinutes?: boolean
     slotIntervalMinutes?: boolean
+    silverPriceCents?: boolean
+    goldPriceCents?: boolean
+    platinumPriceCents?: boolean
+    silverTables?: boolean
+    goldTables?: boolean
+    platinumTables?: boolean
   }, ExtArgs["result"]["event"]>
 
   export type EventSelectScalar = {
@@ -11554,9 +11663,15 @@ export namespace Prisma {
     slotWindowStartMinutes?: boolean
     slotWindowEndMinutes?: boolean
     slotIntervalMinutes?: boolean
+    silverPriceCents?: boolean
+    goldPriceCents?: boolean
+    platinumPriceCents?: boolean
+    silverTables?: boolean
+    goldTables?: boolean
+    platinumTables?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "startsAt" | "endsAt" | "totalTables" | "studentRegistrationOpensAt" | "studentRegistrationClosesAt" | "studentRegistrationMode" | "employerRegistrationOpensAt" | "employerRegistrationClosesAt" | "employerRegistrationMode" | "slotWindowStartMinutes" | "slotWindowEndMinutes" | "slotIntervalMinutes", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "startsAt" | "endsAt" | "totalTables" | "studentRegistrationOpensAt" | "studentRegistrationClosesAt" | "studentRegistrationMode" | "employerRegistrationOpensAt" | "employerRegistrationClosesAt" | "employerRegistrationMode" | "slotWindowStartMinutes" | "slotWindowEndMinutes" | "slotIntervalMinutes" | "silverPriceCents" | "goldPriceCents" | "platinumPriceCents" | "silverTables" | "goldTables" | "platinumTables", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     timeSlots?: boolean | Event$timeSlotsArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
@@ -11593,6 +11708,12 @@ export namespace Prisma {
       slotWindowStartMinutes: number
       slotWindowEndMinutes: number
       slotIntervalMinutes: number
+      silverPriceCents: number
+      goldPriceCents: number
+      platinumPriceCents: number
+      silverTables: number
+      goldTables: number
+      platinumTables: number
     }, ExtArgs["result"]["event"]>
     composites: {}
   }
@@ -12034,6 +12155,12 @@ export namespace Prisma {
     readonly slotWindowStartMinutes: FieldRef<"Event", 'Int'>
     readonly slotWindowEndMinutes: FieldRef<"Event", 'Int'>
     readonly slotIntervalMinutes: FieldRef<"Event", 'Int'>
+    readonly silverPriceCents: FieldRef<"Event", 'Int'>
+    readonly goldPriceCents: FieldRef<"Event", 'Int'>
+    readonly platinumPriceCents: FieldRef<"Event", 'Int'>
+    readonly silverTables: FieldRef<"Event", 'Int'>
+    readonly goldTables: FieldRef<"Event", 'Int'>
+    readonly platinumTables: FieldRef<"Event", 'Int'>
   }
     
 
@@ -18187,7 +18314,8 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     website: 'website',
-    emailDomain: 'emailDomain'
+    emailDomain: 'emailDomain',
+    approvalStatus: 'approvalStatus'
   };
 
   export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
@@ -18207,7 +18335,13 @@ export namespace Prisma {
     employerRegistrationMode: 'employerRegistrationMode',
     slotWindowStartMinutes: 'slotWindowStartMinutes',
     slotWindowEndMinutes: 'slotWindowEndMinutes',
-    slotIntervalMinutes: 'slotIntervalMinutes'
+    slotIntervalMinutes: 'slotIntervalMinutes',
+    silverPriceCents: 'silverPriceCents',
+    goldPriceCents: 'goldPriceCents',
+    platinumPriceCents: 'platinumPriceCents',
+    silverTables: 'silverTables',
+    goldTables: 'goldTables',
+    platinumTables: 'platinumTables'
   };
 
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
@@ -18357,6 +18491,20 @@ export namespace Prisma {
    * Reference to a field of type 'Role[]'
    */
   export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmployerApprovalStatus'
+   */
+  export type EnumEmployerApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmployerApprovalStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmployerApprovalStatus[]'
+   */
+  export type ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmployerApprovalStatus[]'>
     
 
 
@@ -18904,6 +19052,7 @@ export namespace Prisma {
     name?: StringFilter<"Company"> | string
     website?: StringNullableFilter<"Company"> | string | null
     emailDomain?: StringNullableFilter<"Company"> | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFilter<"Company"> | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileListRelationFilter
     timeSlots?: CompanyTimeSlotListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
@@ -18915,6 +19064,7 @@ export namespace Prisma {
     name?: SortOrder
     website?: SortOrderInput | SortOrder
     emailDomain?: SortOrderInput | SortOrder
+    approvalStatus?: SortOrder
     employers?: EmployerProfileOrderByRelationAggregateInput
     timeSlots?: CompanyTimeSlotOrderByRelationAggregateInput
     holds?: SponsorshipHoldOrderByRelationAggregateInput
@@ -18929,6 +19079,7 @@ export namespace Prisma {
     NOT?: CompanyWhereInput | CompanyWhereInput[]
     name?: StringFilter<"Company"> | string
     website?: StringNullableFilter<"Company"> | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFilter<"Company"> | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileListRelationFilter
     timeSlots?: CompanyTimeSlotListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
@@ -18940,6 +19091,7 @@ export namespace Prisma {
     name?: SortOrder
     website?: SortOrderInput | SortOrder
     emailDomain?: SortOrderInput | SortOrder
+    approvalStatus?: SortOrder
     _count?: CompanyCountOrderByAggregateInput
     _max?: CompanyMaxOrderByAggregateInput
     _min?: CompanyMinOrderByAggregateInput
@@ -18953,6 +19105,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Company"> | string
     website?: StringNullableWithAggregatesFilter<"Company"> | string | null
     emailDomain?: StringNullableWithAggregatesFilter<"Company"> | string | null
+    approvalStatus?: EnumEmployerApprovalStatusWithAggregatesFilter<"Company"> | $Enums.EmployerApprovalStatus
   }
 
   export type EventWhereInput = {
@@ -18973,6 +19126,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFilter<"Event"> | number
     slotWindowEndMinutes?: IntFilter<"Event"> | number
     slotIntervalMinutes?: IntFilter<"Event"> | number
+    silverPriceCents?: IntFilter<"Event"> | number
+    goldPriceCents?: IntFilter<"Event"> | number
+    platinumPriceCents?: IntFilter<"Event"> | number
+    silverTables?: IntFilter<"Event"> | number
+    goldTables?: IntFilter<"Event"> | number
+    platinumTables?: IntFilter<"Event"> | number
     timeSlots?: CompanyTimeSlotListRelationFilter
     registrations?: StudentRegistrationListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
@@ -18994,6 +19153,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
     timeSlots?: CompanyTimeSlotOrderByRelationAggregateInput
     registrations?: StudentRegistrationOrderByRelationAggregateInput
     holds?: SponsorshipHoldOrderByRelationAggregateInput
@@ -19018,6 +19183,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFilter<"Event"> | number
     slotWindowEndMinutes?: IntFilter<"Event"> | number
     slotIntervalMinutes?: IntFilter<"Event"> | number
+    silverPriceCents?: IntFilter<"Event"> | number
+    goldPriceCents?: IntFilter<"Event"> | number
+    platinumPriceCents?: IntFilter<"Event"> | number
+    silverTables?: IntFilter<"Event"> | number
+    goldTables?: IntFilter<"Event"> | number
+    platinumTables?: IntFilter<"Event"> | number
     timeSlots?: CompanyTimeSlotListRelationFilter
     registrations?: StudentRegistrationListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
@@ -19039,6 +19210,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
     _count?: EventCountOrderByAggregateInput
     _avg?: EventAvgOrderByAggregateInput
     _max?: EventMaxOrderByAggregateInput
@@ -19064,6 +19241,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntWithAggregatesFilter<"Event"> | number
     slotWindowEndMinutes?: IntWithAggregatesFilter<"Event"> | number
     slotIntervalMinutes?: IntWithAggregatesFilter<"Event"> | number
+    silverPriceCents?: IntWithAggregatesFilter<"Event"> | number
+    goldPriceCents?: IntWithAggregatesFilter<"Event"> | number
+    platinumPriceCents?: IntWithAggregatesFilter<"Event"> | number
+    silverTables?: IntWithAggregatesFilter<"Event"> | number
+    goldTables?: IntWithAggregatesFilter<"Event"> | number
+    platinumTables?: IntWithAggregatesFilter<"Event"> | number
   }
 
   export type CompanyTimeSlotWhereInput = {
@@ -19893,6 +20076,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
@@ -19904,6 +20088,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
@@ -19915,6 +20100,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
     timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
@@ -19926,6 +20112,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
@@ -19937,6 +20124,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
   }
 
   export type CompanyUpdateManyMutationInput = {
@@ -19944,6 +20132,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
   }
 
   export type CompanyUncheckedUpdateManyInput = {
@@ -19951,6 +20140,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
   }
 
   export type EventCreateInput = {
@@ -19968,6 +20158,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
@@ -19989,6 +20185,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
@@ -20010,6 +20212,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
@@ -20031,6 +20239,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
@@ -20052,6 +20266,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
   }
 
   export type EventUpdateManyMutationInput = {
@@ -20069,6 +20289,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventUncheckedUpdateManyInput = {
@@ -20086,6 +20312,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
   }
 
   export type CompanyTimeSlotCreateInput = {
@@ -20908,6 +21140,13 @@ export namespace Prisma {
     representative2?: SortOrder
   }
 
+  export type EnumEmployerApprovalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmployerApprovalStatus | EnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmployerApprovalStatusFilter<$PrismaModel> | $Enums.EmployerApprovalStatus
+  }
+
   export type EmployerProfileListRelationFilter = {
     every?: EmployerProfileWhereInput
     some?: EmployerProfileWhereInput
@@ -20953,6 +21192,7 @@ export namespace Prisma {
     name?: SortOrder
     website?: SortOrder
     emailDomain?: SortOrder
+    approvalStatus?: SortOrder
   }
 
   export type CompanyMaxOrderByAggregateInput = {
@@ -20960,6 +21200,7 @@ export namespace Prisma {
     name?: SortOrder
     website?: SortOrder
     emailDomain?: SortOrder
+    approvalStatus?: SortOrder
   }
 
   export type CompanyMinOrderByAggregateInput = {
@@ -20967,6 +21208,17 @@ export namespace Prisma {
     name?: SortOrder
     website?: SortOrder
     emailDomain?: SortOrder
+    approvalStatus?: SortOrder
+  }
+
+  export type EnumEmployerApprovalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmployerApprovalStatus | EnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmployerApprovalStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmployerApprovalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmployerApprovalStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmployerApprovalStatusFilter<$PrismaModel>
   }
 
   export type EnumStudentRegistrationModeFilter<$PrismaModel = never> = {
@@ -20991,6 +21243,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
   }
 
   export type EventAvgOrderByAggregateInput = {
@@ -20998,6 +21256,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
   }
 
   export type EventMaxOrderByAggregateInput = {
@@ -21015,6 +21279,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
   }
 
   export type EventMinOrderByAggregateInput = {
@@ -21032,6 +21302,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
   }
 
   export type EventSumOrderByAggregateInput = {
@@ -21039,6 +21315,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: SortOrder
     slotWindowEndMinutes?: SortOrder
     slotIntervalMinutes?: SortOrder
+    silverPriceCents?: SortOrder
+    goldPriceCents?: SortOrder
+    platinumPriceCents?: SortOrder
+    silverTables?: SortOrder
+    goldTables?: SortOrder
+    platinumTables?: SortOrder
   }
 
   export type EnumStudentRegistrationModeWithAggregatesFilter<$PrismaModel = never> = {
@@ -21734,6 +22016,10 @@ export namespace Prisma {
     connectOrCreate?: SponsorshipCreateOrConnectWithoutCompanyInput | SponsorshipCreateOrConnectWithoutCompanyInput[]
     createMany?: SponsorshipCreateManyCompanyInputEnvelope
     connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
+  }
+
+  export type EnumEmployerApprovalStatusFieldUpdateOperationsInput = {
+    set?: $Enums.EmployerApprovalStatus
   }
 
   export type EmployerProfileUpdateManyWithoutCompanyNestedInput = {
@@ -22449,6 +22735,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRoleFilter<$PrismaModel>
     _max?: NestedEnumRoleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmployerApprovalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmployerApprovalStatus | EnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmployerApprovalStatusFilter<$PrismaModel> | $Enums.EmployerApprovalStatus
+  }
+
+  export type NestedEnumEmployerApprovalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmployerApprovalStatus | EnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmployerApprovalStatus[] | ListEnumEmployerApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmployerApprovalStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmployerApprovalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmployerApprovalStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmployerApprovalStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumStudentRegistrationModeFilter<$PrismaModel = never> = {
@@ -23182,6 +23485,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
@@ -23192,6 +23496,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
@@ -23257,6 +23562,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
@@ -23267,6 +23573,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
@@ -23706,6 +24013,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
@@ -23726,6 +24039,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
@@ -23741,6 +24060,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
@@ -23751,6 +24071,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
@@ -23804,6 +24125,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
@@ -23824,6 +24151,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
@@ -23845,6 +24178,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
@@ -23855,6 +24189,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
@@ -23898,6 +24233,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
@@ -23918,6 +24259,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
@@ -23997,6 +24344,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
@@ -24017,6 +24370,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
@@ -24202,6 +24561,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
@@ -24222,6 +24587,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
@@ -24237,6 +24608,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
@@ -24247,6 +24619,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
@@ -24283,6 +24656,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
@@ -24303,6 +24682,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
@@ -24324,6 +24709,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
     timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
@@ -24334,6 +24720,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
@@ -24354,6 +24741,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
@@ -24374,6 +24767,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: number
     slotWindowEndMinutes?: number
     slotIntervalMinutes?: number
+    silverPriceCents?: number
+    goldPriceCents?: number
+    platinumPriceCents?: number
+    silverTables?: number
+    goldTables?: number
+    platinumTables?: number
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
@@ -24389,6 +24788,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
@@ -24399,6 +24799,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
+    approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
@@ -24435,6 +24836,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
@@ -24455,6 +24862,12 @@ export namespace Prisma {
     slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
     slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
     slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    silverPriceCents?: IntFieldUpdateOperationsInput | number
+    goldPriceCents?: IntFieldUpdateOperationsInput | number
+    platinumPriceCents?: IntFieldUpdateOperationsInput | number
+    silverTables?: IntFieldUpdateOperationsInput | number
+    goldTables?: IntFieldUpdateOperationsInput | number
+    platinumTables?: IntFieldUpdateOperationsInput | number
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
@@ -24476,6 +24889,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
     timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
@@ -24486,6 +24900,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
