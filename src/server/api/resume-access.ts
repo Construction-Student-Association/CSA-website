@@ -1,0 +1,64 @@
+import { TRPCError } from "@trpc/server";
+
+import { getOrCreateEvent } from "@/server/api/event";
+import type { Prisma, PrismaClient, SponsorshipTier } from "../../../generated/prisma";
+
+export async function requirePaidEmployer(db: PrismaClient, userId: string) {
+  const employer = await db.employerProfile.findUnique({
+    where: { userId },
+    include: { company: true },
+  });
+  if (!employer) {
+    throw new TRPCError({
+      code: "PRECONDITION_FAILED",
+      message: "Complete employer registration first.",
+    });
+  }
+
+  const event = await getOrCreateEvent(db);
+  const sponsorship = await db.sponsorship.findUnique({
+    where: {
+      eventId_companyId: {
+        eventId: event.id,
+        companyId: employer.companyId,
+      },
+    },
+  });
+  if (!sponsorship) {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Pay for a sponsorship to access resumes.",
+    });
+  }
+
+  return { employer, event, sponsorship };
+}
+
+export function resumeListWhere(
+  eventId: string,
+  companyId: string,
+  tier: SponsorshipTier,
+): Prisma.StudentRegistrationWhereInput {
+  const base: Prisma.StudentRegistrationWhereInput = {
+    eventId,
+    resumeObjectKey: { not: null },
+  };
+
+  if (tier === "SILVER") {
+    return {
+      ...base,
+      bookings: {
+        some: {
+          slot: { companyId },
+        },
+      },
+    };
+  }
+
+  return base;
+}
+
+export function safeDownloadName(fullName: string, registrationId: string) {
+  const base = fullName.replace(/[^\w.\- ]+/g, "_").trim() || "resume";
+  return `${base}-${registrationId.slice(0, 8)}.pdf`;
+}

@@ -92,20 +92,46 @@ async function loadSquareScript() {
 export default function EmployerPayPage() {
   const router = useRouter();
   const { status } = useSession();
+  const utils = api.useUtils();
   const cardRef = useRef<SquareCard | null>(null);
   const [squareReady, setSquareReady] = useState(false);
   const [uiError, setUiError] = useState<string | null>(null);
+  const [completing, setCompleting] = useState(false);
 
   const dash = api.sponsorship.getDashboard.useQuery(undefined, {
     enabled: status === "authenticated",
-    refetchInterval: 10_000,
+    refetchInterval: completing ? false : 10_000,
   });
 
   const createPayment = api.sponsorship.createPayment.useMutation({
-    onSuccess: () => {
-      router.push("/construction-connections/employer/dashboard");
+    onSuccess: async () => {
+      setCompleting(true);
+      setUiError(null);
+      try {
+        await utils.sponsorship.getDashboard.invalidate();
+        await utils.sponsorship.listResumes.invalidate();
+        // Wait until the server says sponsorship exists before leaving.
+        const fresh = await utils.sponsorship.getDashboard.fetch();
+        if (!fresh.sponsorship) {
+          setCompleting(false);
+          setUiError(
+            "Payment went through, but confirmation is still pending. Refresh the dashboard in a moment.",
+          );
+          return;
+        }
+        router.replace("/construction-connections/employer/dashboard");
+      } catch (e) {
+        setCompleting(false);
+        setUiError(
+          e instanceof Error
+            ? e.message
+            : "Payment succeeded, but we couldn’t confirm it yet.",
+        );
+      }
     },
   });
+
+  const busy = createPayment.isPending || completing;
 
   const { label: countdown, expired } = useCountdown(
     dash.data?.hold?.expiresAt,
@@ -118,14 +144,14 @@ export default function EmployerPayPage() {
   }, [status, router]);
 
   useEffect(() => {
-    if (expired) {
+    if (expired && !busy) {
       setUiError("Your table hold expired. Go back and select a level again.");
       setSquareReady(false);
     }
-  }, [expired]);
+  }, [expired, busy]);
 
   useEffect(() => {
-    if (!dash.data?.hold || expired) return;
+    if (!dash.data?.hold || expired || busy) return;
 
     let cancelled = false;
     const holdId = dash.data.hold.id;
@@ -138,7 +164,6 @@ export default function EmployerPayPage() {
         await loadSquareScript();
         if (cancelled || !window.Square) return;
 
-        // Tear down any previous instance before attaching one card.
         if (cardRef.current) {
           await cardRef.current.destroy?.();
           cardRef.current = null;
@@ -179,7 +204,7 @@ export default function EmployerPayPage() {
       })();
       void holdId;
     };
-  }, [dash.data?.hold?.id, expired]);
+  }, [dash.data?.hold?.id, expired, busy]);
 
   if (status === "loading" || dash.isLoading) {
     return (
@@ -187,6 +212,22 @@ export default function EmployerPayPage() {
         <PageHero title="Payment" />
         <Section>
           <p>Loading…</p>
+        </Section>
+      </>
+    );
+  }
+
+  if (busy) {
+    return (
+      <>
+        <PageHero title="Payment" />
+        <Section>
+          <Card>
+            <H2>Processing payment…</H2>
+            <p className="text-steel">
+              Please wait while we confirm with Square. Don’t close this page.
+            </p>
+          </Card>
         </Section>
       </>
     );
@@ -251,7 +292,7 @@ export default function EmployerPayPage() {
           <div className="flex flex-wrap gap-3">
             <Button
               type="button"
-              disabled={!squareReady || createPayment.isPending || expired}
+              disabled={!squareReady || busy || expired}
               onClick={() => {
                 void (async () => {
                   setUiError(null);
@@ -268,7 +309,7 @@ export default function EmployerPayPage() {
                 })();
               }}
             >
-              {createPayment.isPending ? "Processing…" : "Pay now"}
+              Pay now
             </Button>
             <Button
               href="/construction-connections/employer/dashboard"

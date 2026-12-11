@@ -2,9 +2,34 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/app/_components/button";
 import { navGroups, type NavLink } from "@/app/_data/site";
+
+type AuthNavButtonProps = { size?: "sm" | "md" };
+
+function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
+  const { data: session, status } = useSession();
+
+  if (status === "authenticated" && session?.user) {
+    return (
+      <Button
+        type="button"
+        size={size}
+        onClick={() => void signOut({ callbackUrl: "/" })}
+      >
+        Log out
+      </Button>
+    );
+  }
+
+  return (
+    <Button href="/about" size={size}>
+      Join CSA
+    </Button>
+  );
+}
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -131,9 +156,7 @@ export default function NavBar() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-[1.1rem] nav:flex">
-          <Button href="/about" size="sm">
-            Join CSA
-          </Button>
+          <AuthNavButton size="sm" />
         </div>
 
         <button
@@ -194,7 +217,7 @@ export default function NavBar() {
           )}
         </nav>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Button href="/about">Join CSA</Button>
+          <AuthNavButton />
         </div>
       </div>
     </header>

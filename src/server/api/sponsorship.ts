@@ -18,9 +18,9 @@ export const TIER_CONFIG: Record<
     priceCents: 200_000, // $2,000 — filler
     tables: 2,
     benefits: [
-      "Full Page Feature in Event Virtual Pamphlet (Company Profile, Logo, Pictures)",
-      "2 Tables at Event (2–4 reps)",
-      "Student Resume Packet (All student resumes)",
+      "Full Page Feature on Website",
+      "2 Tables at Event",
+      "All student resumes",
     ],
   },
   GOLD: {
@@ -28,9 +28,9 @@ export const TIER_CONFIG: Record<
     priceCents: 100_000, // $1,000 — filler
     tables: 1,
     benefits: [
-      "Half Page Feature in Event Virtual Pamphlet (Company Profile, Logo, Pictures)",
-      "1 Table at Event (1–2 reps)",
-      "Student Resume Packet (All student resumes)",
+      "Half Page Feature on Website",
+      "1 Table at Event",
+      "All student resumes",
     ],
   },
   SILVER: {
@@ -38,9 +38,8 @@ export const TIER_CONFIG: Record<
     priceCents: 50_000, // $500 — filler
     tables: 1,
     benefits: [
-      "Company Logo in virtual pamphlet",
-      "1 Table at Event (1–2 reps)",
-      "Student Resume Packet (Only students scheduled with table)",
+      "1 Table at Event",
+      "Resumes only for students scheduled with table",
     ],
   },
 };

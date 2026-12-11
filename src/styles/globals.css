@@ -103,4 +103,26 @@
   :where(a, button, input, textarea):focus-visible {
     @apply outline-3 outline-offset-3 outline-steel;
   }
+
+  .admin-scroll-time {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-steel) 55%, transparent)
+      var(--color-mist);
+  }
+
+  .admin-scroll-time::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .admin-scroll-time::-webkit-scrollbar-track {
+    background: var(--color-mist);
+    border-radius: 4px;
+  }
+
+  .admin-scroll-time::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-steel) 50%, transparent);
+    border-radius: 4px;
+  }
 }

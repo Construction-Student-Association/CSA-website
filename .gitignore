@@ -8,6 +8,8 @@
 # testing
 /coverage
 
+/storage
+
 # database
 /prisma/db.sqlite
 /prisma/db.sqlite-journal

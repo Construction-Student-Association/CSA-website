@@ -1,31 +1,12 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
-import {
-  DEFAULT_TOTAL_TABLES,
-  EVENT_NAME,
-  HOLD_MINUTES,
-  TIER_CONFIG,
-  formatUsd,
-} from "@/server/api/sponsorship";
+import { HOLD_MINUTES, TIER_CONFIG, formatUsd } from "@/server/api/sponsorship";
+import { getOrCreateEvent } from "@/server/api/event";
+import { resumeListWhere } from "@/server/api/resume-access";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { square, squareLocationId } from "@/server/square";
 import type { HoldStatus, PrismaClient } from "../../../../generated/prisma";
-
-async function getOrCreateEvent(db: PrismaClient) {
-  const existing = await db.event.findFirst({
-    where: { name: EVENT_NAME },
-    orderBy: { id: "asc" },
-  });
-  if (existing) return existing;
-
-  return db.event.create({
-    data: {
-      name: EVENT_NAME,
-      totalTables: DEFAULT_TOTAL_TABLES,
-    },
-  });
-}
 
 async function expireStaleHolds(db: PrismaClient, eventId: string) {
   await db.sponsorshipHold.updateMany({
@@ -313,4 +294,57 @@ export const sponsorshipRouter = createTRPCRouter({
         amountLabel: formatUsd(amountCents),
       };
     }),
+
+    listResumes: protectedProcedure.query(async ({ ctx }) => {
+    const employer = await ctx.db.employerProfile.findUnique({
+      where: { userId: ctx.session.user.id },
+    });
+    if (!employer) {
+      return { tier: null, resumes: [] };
+    }
+
+    const event = await getOrCreateEvent(ctx.db);
+    const sponsorship = await ctx.db.sponsorship.findUnique({
+      where: {
+        eventId_companyId: {
+          eventId: event.id,
+          companyId: employer.companyId,
+        },
+      },
+    });
+    if (!sponsorship) {
+      return { tier: null, resumes: [] };
+    }
+
+    const rows = await ctx.db.studentRegistration.findMany({
+      where: resumeListWhere(
+        event.id,
+        employer.companyId,
+        sponsorship.tier,
+      ),
+      include: {
+        student: true,
+        bookings: {
+          where: {
+            slot: { companyId: employer.companyId },
+          },
+          include: { slot: true },
+          orderBy: { slot: { startsAt: "asc" } },
+        },
+      },
+      orderBy: { createdAt: "asc" },
+    });
+
+    return {
+      tier: sponsorship.tier,
+      resumes: rows.map((r) => ({
+        id: r.id,
+        fullName: r.student.fullName,
+        major: r.student.major,
+        gradYear: r.student.gradYear,
+        timeSlotLabel: r.bookings.map((b) => b.slot.label).join(", "),
+        resumeFileName: r.resumeFileName,
+      })),
+    };
+  }),
 });

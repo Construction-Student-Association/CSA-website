@@ -2,6 +2,8 @@ import bcrypt from "bcryptjs";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
+import { getOrCreateEvent } from "@/server/api/event";
+import { isEmployerRegistrationOpen } from "@/server/api/registration";
 import {
   createTRPCRouter,
   protectedProcedure,
@@ -17,6 +19,14 @@ export const employerRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
+      const event = await getOrCreateEvent(ctx.db);
+      if (!isEmployerRegistrationOpen(event)) {
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message: "Employer registration is closed for this event.",
+        });
+      }
+
       const email = input.email.toLowerCase();
 
       const existing = await ctx.db.user.findUnique({ where: { email } });

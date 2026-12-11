@@ -30,6 +30,17 @@ enum HoldStatus {
   CONVERTED
 }
 
+enum StudentRegistrationMode {
+  AUTO
+  FORCE_OPEN
+  FORCE_CLOSED
+}
+
+enum CompanySlotKind {
+  BOOKABLE
+  BREAK
+}
+
 model Post {
   id        Int      @id @default(autoincrement())
   name      String
@@ -48,12 +59,12 @@ model Account {
   type                     String
   provider                 String
   providerAccountId        String
-  refresh_token            String? // @db.Text
-  access_token             String? // @db.Text
+  refresh_token            String?
+  access_token             String?
   expires_at               Int?
   token_type               String?
   scope                    String?
-  id_token                 String? // @db.Text
+  id_token                 String?
   session_state            String?
   user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   refresh_token_expires_in Int?
@@ -117,59 +128,81 @@ model EmployerProfile {
 }
 
 model Company {
-  id           String                @id @default(cuid())
+  id           String            @id @default(cuid())
   name         String
   website      String?
-  emailDomain  String?               @unique // e.g. "danis.com"
+  emailDomain  String?           @unique
   employers    EmployerProfile[]
-  preferredBy  StudentRegistration[]
+  timeSlots    CompanyTimeSlot[]
   holds        SponsorshipHold[]
   sponsorships Sponsorship[]
 }
 
 model Event {
-  id            String                @id @default(cuid())
-  name          String
-  startsAt      DateTime?
-  endsAt        DateTime?
-  totalTables   Int
-  timeSlots     TimeSlot[]
-  registrations StudentRegistration[]
-  holds         SponsorshipHold[]
-  sponsorships  Sponsorship[]
+  id                           String                  @id @default(cuid())
+  name                         String
+  startsAt                     DateTime?
+  endsAt                       DateTime?
+  totalTables                  Int
+  studentRegistrationOpensAt   DateTime?
+  studentRegistrationClosesAt  DateTime?
+  studentRegistrationMode      StudentRegistrationMode @default(AUTO)
+  employerRegistrationOpensAt  DateTime?
+  employerRegistrationClosesAt DateTime?
+  employerRegistrationMode     StudentRegistrationMode @default(AUTO)
+  /// Minutes from UTC midnight on the event day (e.g. 790 = 1:10 PM)
+  slotWindowStartMinutes       Int                     @default(790)
+  slotWindowEndMinutes         Int                     @default(950)
+  slotIntervalMinutes          Int                     @default(8)
+  timeSlots                    CompanyTimeSlot[]
+  registrations                StudentRegistration[]
+  holds                        SponsorshipHold[]
+  sponsorships                 Sponsorship[]
 }
 
-model TimeSlot {
-  id            String                @id @default(cuid())
-  eventId       String
-  event         Event                 @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  label         String // "9:00 AM"
-  startsAt      DateTime
-  endsAt        DateTime
-  registrations StudentRegistration[]
+model CompanyTimeSlot {
+  id               String              @id @default(cuid())
+  eventId          String
+  event            Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  companyId        String
+  company          Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  label            String
+  startsAt         DateTime
+  endsAt           DateTime
+  slotKind         CompanySlotKind     @default(BOOKABLE)
+  /// Shown to admins only when slot is blocked/break
+  adminBlockReason String?
+  booking          StudentSlotBooking?
 
-  @@unique([eventId, startsAt])
+  @@unique([eventId, companyId, startsAt])
+  @@index([eventId, companyId])
 }
 
 model StudentRegistration {
-  id                 String         @id @default(cuid())
-  eventId            String
-  event              Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  studentId          String
-  student            StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  timeSlotId         String
-  timeSlot           TimeSlot       @relation(fields: [timeSlotId], references: [id])
-  preferredCompanyId String?
-  preferredCompany   Company?       @relation(fields: [preferredCompanyId], references: [id])
-  resumeObjectKey    String?
-  resumeFileName     String?
-  consentAt          DateTime?
-  createdAt          DateTime       @default(now())
+  id              String               @id @default(cuid())
+  eventId         String
+  event           Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  studentId       String
+  student         StudentProfile       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  resumeObjectKey String?
+  resumeFileName  String?
+  createdAt       DateTime             @default(now())
+  bookings        StudentSlotBooking[]
 
   @@unique([eventId, studentId])
 }
 
-//For later sponsorship payment work
+model StudentSlotBooking {
+  id             String              @id @default(cuid())
+  registrationId String
+  registration   StudentRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  slotId         String              @unique
+  slot           CompanyTimeSlot     @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  createdAt      DateTime            @default(now())
+
+  @@index([registrationId])
+}
+
 model SponsorshipHold {
   id        String          @id @default(cuid())
   eventId   String

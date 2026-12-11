@@ -32,7 +32,12 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      <p className="mt-8 mb-4 wrap-6xl border-t border-white/14 pt-5 text-[0.85rem] text-white/60">
+      <p className="mt-8 mb-2 wrap-6xl border-t border-white/14 pt-5 text-[0.85rem] text-white/60">
+        <a href="/admin/login" className={link}>
+          Admin login
+        </a>
+      </p>
+      <p className="mb-4 wrap-6xl text-[0.85rem] text-white/60">
         © <CurrentYear /> {site.org}
       </p>
     </footer>

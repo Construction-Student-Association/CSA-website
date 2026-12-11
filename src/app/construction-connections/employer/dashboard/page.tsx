@@ -33,13 +33,26 @@ function useCountdown(expiresAt: string | Date | null | undefined) {
 
 export default function EmployerDashboardPage() {
   const router = useRouter();
-  const { status } = useSession();
+  const { data: session, status } = useSession();
+  const userId = session?.user?.id;
+  const role = session?.user?.role;
   const utils = api.useUtils();
+  const isEmployer = status === "authenticated" && role === "EMPLOYER";
+
+  useEffect(() => {
+    if (!userId) return;
+    void utils.invalidate();
+  }, [userId, utils]);
+
   const [tier, setTier] = useState<SponsorshipTier | "">("");
 
   const dash = api.sponsorship.getDashboard.useQuery(undefined, {
-    enabled: status === "authenticated",
+    enabled: isEmployer,
     refetchInterval: 10_000,
+  });
+
+  const resumes = api.sponsorship.listResumes.useQuery(undefined, {
+    enabled: isEmployer && !!dash.data?.sponsorship,
   });
 
   const selectTier = api.sponsorship.selectTier.useMutation({
@@ -65,12 +78,22 @@ export default function EmployerDashboardPage() {
   }, [status, router]);
 
   useEffect(() => {
+    if (status === "authenticated" && role === "STUDENT") {
+      router.replace("/construction-connections/student/schedule");
+    }
+  }, [status, role, router]);
+
+  useEffect(() => {
     if (dash.error?.data?.code === "PRECONDITION_FAILED") {
       router.replace("/construction-connections/employer/onboarding");
     }
   }, [dash.error, router]);
 
-  if (status === "loading" || (status === "authenticated" && dash.isPending)) {
+  if (
+    status === "loading" ||
+    (status === "authenticated" && role === "STUDENT") ||
+    (isEmployer && dash.isPending)
+  ) {
     return (
       <>
         <PageHero title="Employer dashboard" />
@@ -131,13 +154,68 @@ export default function EmployerDashboardPage() {
               Tier: <strong>{sponsorship.tier}</strong> · Tables:{" "}
               <strong>{sponsorship.tables}</strong>
             </p>
+
             <H3>Resumes</H3>
-            <p className="text-steel">
+            <p className="mb-4 text-steel">
               {sponsorship.tier === "SILVER"
-                ? "You’ll see resumes from students who signed up with your company."
-                : "You’ll see all student resumes."}{" "}
-              Download UI comes next. Ads come later.
+                ? "Showing students who preferred your company."
+                : "Showing all student resumes for this event."}
             </p>
+
+            {resumes.isPending && <p>Loading resumes…</p>}
+            {resumes.isError && (
+              <p className="text-csa-red">{resumes.error.message}</p>
+            )}
+
+            {resumes.data && (
+              <>
+                <div className="mb-4">
+                  <Button
+                    type="button"
+                    disabled={resumes.data.resumes.length === 0}
+                    onClick={() => {
+                      window.location.href = "/api/resumes/download-all";
+                    }}
+                  >
+                    Download all
+                  </Button>
+                </div>
+
+                {resumes.data.resumes.length === 0 ? (
+                  <p className="text-steel">No resumes available yet.</p>
+                ) : (
+                  <ul className="divide-y divide-line">
+                    {resumes.data.resumes.map((r) => (
+                      <li
+                        key={r.id}
+                        className="flex flex-wrap items-center justify-between gap-3 py-3"
+                      >
+                        <div>
+                          <p className="font-semibold text-steel-dark">
+                            {r.fullName}
+                          </p>
+                          <p className="text-sm text-steel">
+                            {[r.major, r.gradYear, r.timeSlotLabel]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                        </div>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            window.location.href = `/api/resumes/${r.id}`;
+                          }}
+                        >
+                          Download
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
           </Card>
         ) : hold ? (
           <Card>

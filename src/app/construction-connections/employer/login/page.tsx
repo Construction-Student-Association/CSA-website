@@ -8,9 +8,11 @@ import { signIn } from "next-auth/react";
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
 import { Card, H2, Section, textLink } from "@/app/_components/ui";
+import { api } from "@/trpc/react";
 
 export default function EmployerLoginPage() {
   const router = useRouter();
+  const utils = api.useUtils();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -27,13 +29,14 @@ export default function EmployerLoginPage() {
       redirect: false,
     });
 
-    setPending(false);
-
     if (res?.error) {
+      setPending(false);
       setError("Invalid email or password.");
       return;
     }
 
+    await utils.invalidate();
+    setPending(false);
     router.push("/construction-connections/employer/dashboard");
     router.refresh();
   }
@@ -69,9 +72,9 @@ export default function EmployerLoginPage() {
             </label>
             {error && <p className="text-csa-red">{error}</p>}
             <div className="flex flex-wrap gap-3">
-                <Button type="submit" disabled={pending}>
-                    {pending ? "Logging in…" : "Log in"}
-                </Button>
+              <Button type="submit" disabled={pending}>
+                {pending ? "Logging in…" : "Log in"}
+              </Button>
             </div>
           </form>
           <p className="mt-4">

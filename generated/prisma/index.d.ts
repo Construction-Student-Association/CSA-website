@@ -59,15 +59,20 @@ export type Company = $Result.DefaultSelection<Prisma.$CompanyPayload>
  */
 export type Event = $Result.DefaultSelection<Prisma.$EventPayload>
 /**
- * Model TimeSlot
+ * Model CompanyTimeSlot
  * 
  */
-export type TimeSlot = $Result.DefaultSelection<Prisma.$TimeSlotPayload>
+export type CompanyTimeSlot = $Result.DefaultSelection<Prisma.$CompanyTimeSlotPayload>
 /**
  * Model StudentRegistration
  * 
  */
 export type StudentRegistration = $Result.DefaultSelection<Prisma.$StudentRegistrationPayload>
+/**
+ * Model StudentSlotBooking
+ * 
+ */
+export type StudentSlotBooking = $Result.DefaultSelection<Prisma.$StudentSlotBookingPayload>
 /**
  * Model SponsorshipHold
  * 
@@ -109,6 +114,23 @@ export const HoldStatus: {
 
 export type HoldStatus = (typeof HoldStatus)[keyof typeof HoldStatus]
 
+
+export const StudentRegistrationMode: {
+  AUTO: 'AUTO',
+  FORCE_OPEN: 'FORCE_OPEN',
+  FORCE_CLOSED: 'FORCE_CLOSED'
+};
+
+export type StudentRegistrationMode = (typeof StudentRegistrationMode)[keyof typeof StudentRegistrationMode]
+
+
+export const CompanySlotKind: {
+  BOOKABLE: 'BOOKABLE',
+  BREAK: 'BREAK'
+};
+
+export type CompanySlotKind = (typeof CompanySlotKind)[keyof typeof CompanySlotKind]
+
 }
 
 export type Role = $Enums.Role
@@ -122,6 +144,14 @@ export const SponsorshipTier: typeof $Enums.SponsorshipTier
 export type HoldStatus = $Enums.HoldStatus
 
 export const HoldStatus: typeof $Enums.HoldStatus
+
+export type StudentRegistrationMode = $Enums.StudentRegistrationMode
+
+export const StudentRegistrationMode: typeof $Enums.StudentRegistrationMode
+
+export type CompanySlotKind = $Enums.CompanySlotKind
+
+export const CompanySlotKind: typeof $Enums.CompanySlotKind
 
 /**
  * ##  Prisma Client ʲˢ
@@ -332,14 +362,14 @@ export class PrismaClient<
   get event(): Prisma.EventDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.timeSlot`: Exposes CRUD operations for the **TimeSlot** model.
+   * `prisma.companyTimeSlot`: Exposes CRUD operations for the **CompanyTimeSlot** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more TimeSlots
-    * const timeSlots = await prisma.timeSlot.findMany()
+    * // Fetch zero or more CompanyTimeSlots
+    * const companyTimeSlots = await prisma.companyTimeSlot.findMany()
     * ```
     */
-  get timeSlot(): Prisma.TimeSlotDelegate<ExtArgs, ClientOptions>;
+  get companyTimeSlot(): Prisma.CompanyTimeSlotDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.studentRegistration`: Exposes CRUD operations for the **StudentRegistration** model.
@@ -350,6 +380,16 @@ export class PrismaClient<
     * ```
     */
   get studentRegistration(): Prisma.StudentRegistrationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.studentSlotBooking`: Exposes CRUD operations for the **StudentSlotBooking** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StudentSlotBookings
+    * const studentSlotBookings = await prisma.studentSlotBooking.findMany()
+    * ```
+    */
+  get studentSlotBooking(): Prisma.StudentSlotBookingDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.sponsorshipHold`: Exposes CRUD operations for the **SponsorshipHold** model.
@@ -820,8 +860,9 @@ export namespace Prisma {
     EmployerProfile: 'EmployerProfile',
     Company: 'Company',
     Event: 'Event',
-    TimeSlot: 'TimeSlot',
+    CompanyTimeSlot: 'CompanyTimeSlot',
     StudentRegistration: 'StudentRegistration',
+    StudentSlotBooking: 'StudentSlotBooking',
     SponsorshipHold: 'SponsorshipHold',
     Sponsorship: 'Sponsorship'
   };
@@ -842,7 +883,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "account" | "session" | "user" | "verificationToken" | "studentProfile" | "employerProfile" | "company" | "event" | "timeSlot" | "studentRegistration" | "sponsorshipHold" | "sponsorship"
+      modelProps: "post" | "account" | "session" | "user" | "verificationToken" | "studentProfile" | "employerProfile" | "company" | "event" | "companyTimeSlot" | "studentRegistration" | "studentSlotBooking" | "sponsorshipHold" | "sponsorship"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1512,77 +1553,77 @@ export namespace Prisma {
           }
         }
       }
-      TimeSlot: {
-        payload: Prisma.$TimeSlotPayload<ExtArgs>
-        fields: Prisma.TimeSlotFieldRefs
+      CompanyTimeSlot: {
+        payload: Prisma.$CompanyTimeSlotPayload<ExtArgs>
+        fields: Prisma.CompanyTimeSlotFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.TimeSlotFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload> | null
+            args: Prisma.CompanyTimeSlotFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.TimeSlotFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+            args: Prisma.CompanyTimeSlotFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>
           }
           findFirst: {
-            args: Prisma.TimeSlotFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload> | null
+            args: Prisma.CompanyTimeSlotFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.TimeSlotFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+            args: Prisma.CompanyTimeSlotFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>
           }
           findMany: {
-            args: Prisma.TimeSlotFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>[]
+            args: Prisma.CompanyTimeSlotFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>[]
           }
           create: {
-            args: Prisma.TimeSlotCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+            args: Prisma.CompanyTimeSlotCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>
           }
           createMany: {
-            args: Prisma.TimeSlotCreateManyArgs<ExtArgs>
+            args: Prisma.CompanyTimeSlotCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.TimeSlotCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>[]
+            args: Prisma.CompanyTimeSlotCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>[]
           }
           delete: {
-            args: Prisma.TimeSlotDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+            args: Prisma.CompanyTimeSlotDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>
           }
           update: {
-            args: Prisma.TimeSlotUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+            args: Prisma.CompanyTimeSlotUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>
           }
           deleteMany: {
-            args: Prisma.TimeSlotDeleteManyArgs<ExtArgs>
+            args: Prisma.CompanyTimeSlotDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.TimeSlotUpdateManyArgs<ExtArgs>
+            args: Prisma.CompanyTimeSlotUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.TimeSlotUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>[]
+            args: Prisma.CompanyTimeSlotUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>[]
           }
           upsert: {
-            args: Prisma.TimeSlotUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TimeSlotPayload>
+            args: Prisma.CompanyTimeSlotUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyTimeSlotPayload>
           }
           aggregate: {
-            args: Prisma.TimeSlotAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateTimeSlot>
+            args: Prisma.CompanyTimeSlotAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCompanyTimeSlot>
           }
           groupBy: {
-            args: Prisma.TimeSlotGroupByArgs<ExtArgs>
-            result: $Utils.Optional<TimeSlotGroupByOutputType>[]
+            args: Prisma.CompanyTimeSlotGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CompanyTimeSlotGroupByOutputType>[]
           }
           count: {
-            args: Prisma.TimeSlotCountArgs<ExtArgs>
-            result: $Utils.Optional<TimeSlotCountAggregateOutputType> | number
+            args: Prisma.CompanyTimeSlotCountArgs<ExtArgs>
+            result: $Utils.Optional<CompanyTimeSlotCountAggregateOutputType> | number
           }
         }
       }
@@ -1657,6 +1698,80 @@ export namespace Prisma {
           count: {
             args: Prisma.StudentRegistrationCountArgs<ExtArgs>
             result: $Utils.Optional<StudentRegistrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      StudentSlotBooking: {
+        payload: Prisma.$StudentSlotBookingPayload<ExtArgs>
+        fields: Prisma.StudentSlotBookingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StudentSlotBookingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StudentSlotBookingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>
+          }
+          findFirst: {
+            args: Prisma.StudentSlotBookingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StudentSlotBookingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>
+          }
+          findMany: {
+            args: Prisma.StudentSlotBookingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>[]
+          }
+          create: {
+            args: Prisma.StudentSlotBookingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>
+          }
+          createMany: {
+            args: Prisma.StudentSlotBookingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StudentSlotBookingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>[]
+          }
+          delete: {
+            args: Prisma.StudentSlotBookingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>
+          }
+          update: {
+            args: Prisma.StudentSlotBookingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>
+          }
+          deleteMany: {
+            args: Prisma.StudentSlotBookingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StudentSlotBookingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StudentSlotBookingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>[]
+          }
+          upsert: {
+            args: Prisma.StudentSlotBookingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentSlotBookingPayload>
+          }
+          aggregate: {
+            args: Prisma.StudentSlotBookingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStudentSlotBooking>
+          }
+          groupBy: {
+            args: Prisma.StudentSlotBookingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StudentSlotBookingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StudentSlotBookingCountArgs<ExtArgs>
+            result: $Utils.Optional<StudentSlotBookingCountAggregateOutputType> | number
           }
         }
       }
@@ -1913,8 +2028,9 @@ export namespace Prisma {
     employerProfile?: EmployerProfileOmit
     company?: CompanyOmit
     event?: EventOmit
-    timeSlot?: TimeSlotOmit
+    companyTimeSlot?: CompanyTimeSlotOmit
     studentRegistration?: StudentRegistrationOmit
+    studentSlotBooking?: StudentSlotBookingOmit
     sponsorshipHold?: SponsorshipHoldOmit
     sponsorship?: SponsorshipOmit
   }
@@ -2078,14 +2194,14 @@ export namespace Prisma {
 
   export type CompanyCountOutputType = {
     employers: number
-    preferredBy: number
+    timeSlots: number
     holds: number
     sponsorships: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employers?: boolean | CompanyCountOutputTypeCountEmployersArgs
-    preferredBy?: boolean | CompanyCountOutputTypeCountPreferredByArgs
+    timeSlots?: boolean | CompanyCountOutputTypeCountTimeSlotsArgs
     holds?: boolean | CompanyCountOutputTypeCountHoldsArgs
     sponsorships?: boolean | CompanyCountOutputTypeCountSponsorshipsArgs
   }
@@ -2111,8 +2227,8 @@ export namespace Prisma {
   /**
    * CompanyCountOutputType without action
    */
-  export type CompanyCountOutputTypeCountPreferredByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: StudentRegistrationWhereInput
+  export type CompanyCountOutputTypeCountTimeSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyTimeSlotWhereInput
   }
 
   /**
@@ -2163,7 +2279,7 @@ export namespace Prisma {
    * EventCountOutputType without action
    */
   export type EventCountOutputTypeCountTimeSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
   }
 
   /**
@@ -2189,33 +2305,33 @@ export namespace Prisma {
 
 
   /**
-   * Count Type TimeSlotCountOutputType
+   * Count Type StudentRegistrationCountOutputType
    */
 
-  export type TimeSlotCountOutputType = {
-    registrations: number
+  export type StudentRegistrationCountOutputType = {
+    bookings: number
   }
 
-  export type TimeSlotCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    registrations?: boolean | TimeSlotCountOutputTypeCountRegistrationsArgs
+  export type StudentRegistrationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bookings?: boolean | StudentRegistrationCountOutputTypeCountBookingsArgs
   }
 
   // Custom InputTypes
   /**
-   * TimeSlotCountOutputType without action
+   * StudentRegistrationCountOutputType without action
    */
-  export type TimeSlotCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type StudentRegistrationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlotCountOutputType
+     * Select specific fields to fetch from the StudentRegistrationCountOutputType
      */
-    select?: TimeSlotCountOutputTypeSelect<ExtArgs> | null
+    select?: StudentRegistrationCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * TimeSlotCountOutputType without action
+   * StudentRegistrationCountOutputType without action
    */
-  export type TimeSlotCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: StudentRegistrationWhereInput
+  export type StudentRegistrationCountOutputTypeCountBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentSlotBookingWhereInput
   }
 
 
@@ -10116,7 +10232,7 @@ export namespace Prisma {
     website?: boolean
     emailDomain?: boolean
     employers?: boolean | Company$employersArgs<ExtArgs>
-    preferredBy?: boolean | Company$preferredByArgs<ExtArgs>
+    timeSlots?: boolean | Company$timeSlotsArgs<ExtArgs>
     holds?: boolean | Company$holdsArgs<ExtArgs>
     sponsorships?: boolean | Company$sponsorshipsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
@@ -10146,7 +10262,7 @@ export namespace Prisma {
   export type CompanyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "website" | "emailDomain", ExtArgs["result"]["company"]>
   export type CompanyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employers?: boolean | Company$employersArgs<ExtArgs>
-    preferredBy?: boolean | Company$preferredByArgs<ExtArgs>
+    timeSlots?: boolean | Company$timeSlotsArgs<ExtArgs>
     holds?: boolean | Company$holdsArgs<ExtArgs>
     sponsorships?: boolean | Company$sponsorshipsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
@@ -10158,7 +10274,7 @@ export namespace Prisma {
     name: "Company"
     objects: {
       employers: Prisma.$EmployerProfilePayload<ExtArgs>[]
-      preferredBy: Prisma.$StudentRegistrationPayload<ExtArgs>[]
+      timeSlots: Prisma.$CompanyTimeSlotPayload<ExtArgs>[]
       holds: Prisma.$SponsorshipHoldPayload<ExtArgs>[]
       sponsorships: Prisma.$SponsorshipPayload<ExtArgs>[]
     }
@@ -10562,7 +10678,7 @@ export namespace Prisma {
   export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     employers<T extends Company$employersArgs<ExtArgs> = {}>(args?: Subset<T, Company$employersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployerProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    preferredBy<T extends Company$preferredByArgs<ExtArgs> = {}>(args?: Subset<T, Company$preferredByArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    timeSlots<T extends Company$timeSlotsArgs<ExtArgs> = {}>(args?: Subset<T, Company$timeSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     holds<T extends Company$holdsArgs<ExtArgs> = {}>(args?: Subset<T, Company$holdsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sponsorships<T extends Company$sponsorshipsArgs<ExtArgs> = {}>(args?: Subset<T, Company$sponsorshipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -11010,27 +11126,27 @@ export namespace Prisma {
   }
 
   /**
-   * Company.preferredBy
+   * Company.timeSlots
    */
-  export type Company$preferredByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Company$timeSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the StudentRegistration
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: StudentRegistrationSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the StudentRegistration
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: StudentRegistrationOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: StudentRegistrationInclude<ExtArgs> | null
-    where?: StudentRegistrationWhereInput
-    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
-    cursor?: StudentRegistrationWhereUniqueInput
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
+    where?: CompanyTimeSlotWhereInput
+    orderBy?: CompanyTimeSlotOrderByWithRelationInput | CompanyTimeSlotOrderByWithRelationInput[]
+    cursor?: CompanyTimeSlotWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+    distinct?: CompanyTimeSlotScalarFieldEnum | CompanyTimeSlotScalarFieldEnum[]
   }
 
   /**
@@ -11114,10 +11230,16 @@ export namespace Prisma {
 
   export type EventAvgAggregateOutputType = {
     totalTables: number | null
+    slotWindowStartMinutes: number | null
+    slotWindowEndMinutes: number | null
+    slotIntervalMinutes: number | null
   }
 
   export type EventSumAggregateOutputType = {
     totalTables: number | null
+    slotWindowStartMinutes: number | null
+    slotWindowEndMinutes: number | null
+    slotIntervalMinutes: number | null
   }
 
   export type EventMinAggregateOutputType = {
@@ -11126,6 +11248,15 @@ export namespace Prisma {
     startsAt: Date | null
     endsAt: Date | null
     totalTables: number | null
+    studentRegistrationOpensAt: Date | null
+    studentRegistrationClosesAt: Date | null
+    studentRegistrationMode: $Enums.StudentRegistrationMode | null
+    employerRegistrationOpensAt: Date | null
+    employerRegistrationClosesAt: Date | null
+    employerRegistrationMode: $Enums.StudentRegistrationMode | null
+    slotWindowStartMinutes: number | null
+    slotWindowEndMinutes: number | null
+    slotIntervalMinutes: number | null
   }
 
   export type EventMaxAggregateOutputType = {
@@ -11134,6 +11265,15 @@ export namespace Prisma {
     startsAt: Date | null
     endsAt: Date | null
     totalTables: number | null
+    studentRegistrationOpensAt: Date | null
+    studentRegistrationClosesAt: Date | null
+    studentRegistrationMode: $Enums.StudentRegistrationMode | null
+    employerRegistrationOpensAt: Date | null
+    employerRegistrationClosesAt: Date | null
+    employerRegistrationMode: $Enums.StudentRegistrationMode | null
+    slotWindowStartMinutes: number | null
+    slotWindowEndMinutes: number | null
+    slotIntervalMinutes: number | null
   }
 
   export type EventCountAggregateOutputType = {
@@ -11142,16 +11282,31 @@ export namespace Prisma {
     startsAt: number
     endsAt: number
     totalTables: number
+    studentRegistrationOpensAt: number
+    studentRegistrationClosesAt: number
+    studentRegistrationMode: number
+    employerRegistrationOpensAt: number
+    employerRegistrationClosesAt: number
+    employerRegistrationMode: number
+    slotWindowStartMinutes: number
+    slotWindowEndMinutes: number
+    slotIntervalMinutes: number
     _all: number
   }
 
 
   export type EventAvgAggregateInputType = {
     totalTables?: true
+    slotWindowStartMinutes?: true
+    slotWindowEndMinutes?: true
+    slotIntervalMinutes?: true
   }
 
   export type EventSumAggregateInputType = {
     totalTables?: true
+    slotWindowStartMinutes?: true
+    slotWindowEndMinutes?: true
+    slotIntervalMinutes?: true
   }
 
   export type EventMinAggregateInputType = {
@@ -11160,6 +11315,15 @@ export namespace Prisma {
     startsAt?: true
     endsAt?: true
     totalTables?: true
+    studentRegistrationOpensAt?: true
+    studentRegistrationClosesAt?: true
+    studentRegistrationMode?: true
+    employerRegistrationOpensAt?: true
+    employerRegistrationClosesAt?: true
+    employerRegistrationMode?: true
+    slotWindowStartMinutes?: true
+    slotWindowEndMinutes?: true
+    slotIntervalMinutes?: true
   }
 
   export type EventMaxAggregateInputType = {
@@ -11168,6 +11332,15 @@ export namespace Prisma {
     startsAt?: true
     endsAt?: true
     totalTables?: true
+    studentRegistrationOpensAt?: true
+    studentRegistrationClosesAt?: true
+    studentRegistrationMode?: true
+    employerRegistrationOpensAt?: true
+    employerRegistrationClosesAt?: true
+    employerRegistrationMode?: true
+    slotWindowStartMinutes?: true
+    slotWindowEndMinutes?: true
+    slotIntervalMinutes?: true
   }
 
   export type EventCountAggregateInputType = {
@@ -11176,6 +11349,15 @@ export namespace Prisma {
     startsAt?: true
     endsAt?: true
     totalTables?: true
+    studentRegistrationOpensAt?: true
+    studentRegistrationClosesAt?: true
+    studentRegistrationMode?: true
+    employerRegistrationOpensAt?: true
+    employerRegistrationClosesAt?: true
+    employerRegistrationMode?: true
+    slotWindowStartMinutes?: true
+    slotWindowEndMinutes?: true
+    slotIntervalMinutes?: true
     _all?: true
   }
 
@@ -11271,6 +11453,15 @@ export namespace Prisma {
     startsAt: Date | null
     endsAt: Date | null
     totalTables: number
+    studentRegistrationOpensAt: Date | null
+    studentRegistrationClosesAt: Date | null
+    studentRegistrationMode: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt: Date | null
+    employerRegistrationClosesAt: Date | null
+    employerRegistrationMode: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes: number
+    slotWindowEndMinutes: number
+    slotIntervalMinutes: number
     _count: EventCountAggregateOutputType | null
     _avg: EventAvgAggregateOutputType | null
     _sum: EventSumAggregateOutputType | null
@@ -11298,6 +11489,15 @@ export namespace Prisma {
     startsAt?: boolean
     endsAt?: boolean
     totalTables?: boolean
+    studentRegistrationOpensAt?: boolean
+    studentRegistrationClosesAt?: boolean
+    studentRegistrationMode?: boolean
+    employerRegistrationOpensAt?: boolean
+    employerRegistrationClosesAt?: boolean
+    employerRegistrationMode?: boolean
+    slotWindowStartMinutes?: boolean
+    slotWindowEndMinutes?: boolean
+    slotIntervalMinutes?: boolean
     timeSlots?: boolean | Event$timeSlotsArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     holds?: boolean | Event$holdsArgs<ExtArgs>
@@ -11311,6 +11511,15 @@ export namespace Prisma {
     startsAt?: boolean
     endsAt?: boolean
     totalTables?: boolean
+    studentRegistrationOpensAt?: boolean
+    studentRegistrationClosesAt?: boolean
+    studentRegistrationMode?: boolean
+    employerRegistrationOpensAt?: boolean
+    employerRegistrationClosesAt?: boolean
+    employerRegistrationMode?: boolean
+    slotWindowStartMinutes?: boolean
+    slotWindowEndMinutes?: boolean
+    slotIntervalMinutes?: boolean
   }, ExtArgs["result"]["event"]>
 
   export type EventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11319,6 +11528,15 @@ export namespace Prisma {
     startsAt?: boolean
     endsAt?: boolean
     totalTables?: boolean
+    studentRegistrationOpensAt?: boolean
+    studentRegistrationClosesAt?: boolean
+    studentRegistrationMode?: boolean
+    employerRegistrationOpensAt?: boolean
+    employerRegistrationClosesAt?: boolean
+    employerRegistrationMode?: boolean
+    slotWindowStartMinutes?: boolean
+    slotWindowEndMinutes?: boolean
+    slotIntervalMinutes?: boolean
   }, ExtArgs["result"]["event"]>
 
   export type EventSelectScalar = {
@@ -11327,9 +11545,18 @@ export namespace Prisma {
     startsAt?: boolean
     endsAt?: boolean
     totalTables?: boolean
+    studentRegistrationOpensAt?: boolean
+    studentRegistrationClosesAt?: boolean
+    studentRegistrationMode?: boolean
+    employerRegistrationOpensAt?: boolean
+    employerRegistrationClosesAt?: boolean
+    employerRegistrationMode?: boolean
+    slotWindowStartMinutes?: boolean
+    slotWindowEndMinutes?: boolean
+    slotIntervalMinutes?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "startsAt" | "endsAt" | "totalTables", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "startsAt" | "endsAt" | "totalTables" | "studentRegistrationOpensAt" | "studentRegistrationClosesAt" | "studentRegistrationMode" | "employerRegistrationOpensAt" | "employerRegistrationClosesAt" | "employerRegistrationMode" | "slotWindowStartMinutes" | "slotWindowEndMinutes" | "slotIntervalMinutes", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     timeSlots?: boolean | Event$timeSlotsArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
@@ -11343,7 +11570,7 @@ export namespace Prisma {
   export type $EventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Event"
     objects: {
-      timeSlots: Prisma.$TimeSlotPayload<ExtArgs>[]
+      timeSlots: Prisma.$CompanyTimeSlotPayload<ExtArgs>[]
       registrations: Prisma.$StudentRegistrationPayload<ExtArgs>[]
       holds: Prisma.$SponsorshipHoldPayload<ExtArgs>[]
       sponsorships: Prisma.$SponsorshipPayload<ExtArgs>[]
@@ -11354,6 +11581,18 @@ export namespace Prisma {
       startsAt: Date | null
       endsAt: Date | null
       totalTables: number
+      studentRegistrationOpensAt: Date | null
+      studentRegistrationClosesAt: Date | null
+      studentRegistrationMode: $Enums.StudentRegistrationMode
+      employerRegistrationOpensAt: Date | null
+      employerRegistrationClosesAt: Date | null
+      employerRegistrationMode: $Enums.StudentRegistrationMode
+      /**
+       * Minutes from UTC midnight on the event day (e.g. 790 = 1:10 PM)
+       */
+      slotWindowStartMinutes: number
+      slotWindowEndMinutes: number
+      slotIntervalMinutes: number
     }, ExtArgs["result"]["event"]>
     composites: {}
   }
@@ -11748,7 +11987,7 @@ export namespace Prisma {
    */
   export interface Prisma__EventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    timeSlots<T extends Event$timeSlotsArgs<ExtArgs> = {}>(args?: Subset<T, Event$timeSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    timeSlots<T extends Event$timeSlotsArgs<ExtArgs> = {}>(args?: Subset<T, Event$timeSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     registrations<T extends Event$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, Event$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     holds<T extends Event$holdsArgs<ExtArgs> = {}>(args?: Subset<T, Event$holdsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipHoldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sponsorships<T extends Event$sponsorshipsArgs<ExtArgs> = {}>(args?: Subset<T, Event$sponsorshipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SponsorshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11786,6 +12025,15 @@ export namespace Prisma {
     readonly startsAt: FieldRef<"Event", 'DateTime'>
     readonly endsAt: FieldRef<"Event", 'DateTime'>
     readonly totalTables: FieldRef<"Event", 'Int'>
+    readonly studentRegistrationOpensAt: FieldRef<"Event", 'DateTime'>
+    readonly studentRegistrationClosesAt: FieldRef<"Event", 'DateTime'>
+    readonly studentRegistrationMode: FieldRef<"Event", 'StudentRegistrationMode'>
+    readonly employerRegistrationOpensAt: FieldRef<"Event", 'DateTime'>
+    readonly employerRegistrationClosesAt: FieldRef<"Event", 'DateTime'>
+    readonly employerRegistrationMode: FieldRef<"Event", 'StudentRegistrationMode'>
+    readonly slotWindowStartMinutes: FieldRef<"Event", 'Int'>
+    readonly slotWindowEndMinutes: FieldRef<"Event", 'Int'>
+    readonly slotIntervalMinutes: FieldRef<"Event", 'Int'>
   }
     
 
@@ -12178,23 +12426,23 @@ export namespace Prisma {
    */
   export type Event$timeSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
-    where?: TimeSlotWhereInput
-    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
-    cursor?: TimeSlotWhereUniqueInput
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
+    where?: CompanyTimeSlotWhereInput
+    orderBy?: CompanyTimeSlotOrderByWithRelationInput | CompanyTimeSlotOrderByWithRelationInput[]
+    cursor?: CompanyTimeSlotWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+    distinct?: CompanyTimeSlotScalarFieldEnum | CompanyTimeSlotScalarFieldEnum[]
   }
 
   /**
@@ -12289,355 +12537,399 @@ export namespace Prisma {
 
 
   /**
-   * Model TimeSlot
+   * Model CompanyTimeSlot
    */
 
-  export type AggregateTimeSlot = {
-    _count: TimeSlotCountAggregateOutputType | null
-    _min: TimeSlotMinAggregateOutputType | null
-    _max: TimeSlotMaxAggregateOutputType | null
+  export type AggregateCompanyTimeSlot = {
+    _count: CompanyTimeSlotCountAggregateOutputType | null
+    _min: CompanyTimeSlotMinAggregateOutputType | null
+    _max: CompanyTimeSlotMaxAggregateOutputType | null
   }
 
-  export type TimeSlotMinAggregateOutputType = {
+  export type CompanyTimeSlotMinAggregateOutputType = {
     id: string | null
     eventId: string | null
+    companyId: string | null
     label: string | null
     startsAt: Date | null
     endsAt: Date | null
+    slotKind: $Enums.CompanySlotKind | null
+    adminBlockReason: string | null
   }
 
-  export type TimeSlotMaxAggregateOutputType = {
+  export type CompanyTimeSlotMaxAggregateOutputType = {
     id: string | null
     eventId: string | null
+    companyId: string | null
     label: string | null
     startsAt: Date | null
     endsAt: Date | null
+    slotKind: $Enums.CompanySlotKind | null
+    adminBlockReason: string | null
   }
 
-  export type TimeSlotCountAggregateOutputType = {
+  export type CompanyTimeSlotCountAggregateOutputType = {
     id: number
     eventId: number
+    companyId: number
     label: number
     startsAt: number
     endsAt: number
+    slotKind: number
+    adminBlockReason: number
     _all: number
   }
 
 
-  export type TimeSlotMinAggregateInputType = {
+  export type CompanyTimeSlotMinAggregateInputType = {
     id?: true
     eventId?: true
+    companyId?: true
     label?: true
     startsAt?: true
     endsAt?: true
+    slotKind?: true
+    adminBlockReason?: true
   }
 
-  export type TimeSlotMaxAggregateInputType = {
+  export type CompanyTimeSlotMaxAggregateInputType = {
     id?: true
     eventId?: true
+    companyId?: true
     label?: true
     startsAt?: true
     endsAt?: true
+    slotKind?: true
+    adminBlockReason?: true
   }
 
-  export type TimeSlotCountAggregateInputType = {
+  export type CompanyTimeSlotCountAggregateInputType = {
     id?: true
     eventId?: true
+    companyId?: true
     label?: true
     startsAt?: true
     endsAt?: true
+    slotKind?: true
+    adminBlockReason?: true
     _all?: true
   }
 
-  export type TimeSlotAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which TimeSlot to aggregate.
+     * Filter which CompanyTimeSlot to aggregate.
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TimeSlots to fetch.
+     * Determine the order of CompanyTimeSlots to fetch.
      */
-    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    orderBy?: CompanyTimeSlotOrderByWithRelationInput | CompanyTimeSlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: TimeSlotWhereUniqueInput
+    cursor?: CompanyTimeSlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TimeSlots from the position of the cursor.
+     * Take `±n` CompanyTimeSlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TimeSlots.
+     * Skip the first `n` CompanyTimeSlots.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned TimeSlots
+     * Count returned CompanyTimeSlots
     **/
-    _count?: true | TimeSlotCountAggregateInputType
+    _count?: true | CompanyTimeSlotCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: TimeSlotMinAggregateInputType
+    _min?: CompanyTimeSlotMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: TimeSlotMaxAggregateInputType
+    _max?: CompanyTimeSlotMaxAggregateInputType
   }
 
-  export type GetTimeSlotAggregateType<T extends TimeSlotAggregateArgs> = {
-        [P in keyof T & keyof AggregateTimeSlot]: P extends '_count' | 'count'
+  export type GetCompanyTimeSlotAggregateType<T extends CompanyTimeSlotAggregateArgs> = {
+        [P in keyof T & keyof AggregateCompanyTimeSlot]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateTimeSlot[P]>
-      : GetScalarType<T[P], AggregateTimeSlot[P]>
+        : GetScalarType<T[P], AggregateCompanyTimeSlot[P]>
+      : GetScalarType<T[P], AggregateCompanyTimeSlot[P]>
   }
 
 
 
 
-  export type TimeSlotGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TimeSlotWhereInput
-    orderBy?: TimeSlotOrderByWithAggregationInput | TimeSlotOrderByWithAggregationInput[]
-    by: TimeSlotScalarFieldEnum[] | TimeSlotScalarFieldEnum
-    having?: TimeSlotScalarWhereWithAggregatesInput
+  export type CompanyTimeSlotGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyTimeSlotWhereInput
+    orderBy?: CompanyTimeSlotOrderByWithAggregationInput | CompanyTimeSlotOrderByWithAggregationInput[]
+    by: CompanyTimeSlotScalarFieldEnum[] | CompanyTimeSlotScalarFieldEnum
+    having?: CompanyTimeSlotScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: TimeSlotCountAggregateInputType | true
-    _min?: TimeSlotMinAggregateInputType
-    _max?: TimeSlotMaxAggregateInputType
+    _count?: CompanyTimeSlotCountAggregateInputType | true
+    _min?: CompanyTimeSlotMinAggregateInputType
+    _max?: CompanyTimeSlotMaxAggregateInputType
   }
 
-  export type TimeSlotGroupByOutputType = {
+  export type CompanyTimeSlotGroupByOutputType = {
     id: string
     eventId: string
+    companyId: string
     label: string
     startsAt: Date
     endsAt: Date
-    _count: TimeSlotCountAggregateOutputType | null
-    _min: TimeSlotMinAggregateOutputType | null
-    _max: TimeSlotMaxAggregateOutputType | null
+    slotKind: $Enums.CompanySlotKind
+    adminBlockReason: string | null
+    _count: CompanyTimeSlotCountAggregateOutputType | null
+    _min: CompanyTimeSlotMinAggregateOutputType | null
+    _max: CompanyTimeSlotMaxAggregateOutputType | null
   }
 
-  type GetTimeSlotGroupByPayload<T extends TimeSlotGroupByArgs> = Prisma.PrismaPromise<
+  type GetCompanyTimeSlotGroupByPayload<T extends CompanyTimeSlotGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<TimeSlotGroupByOutputType, T['by']> &
+      PickEnumerable<CompanyTimeSlotGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof TimeSlotGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof CompanyTimeSlotGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], TimeSlotGroupByOutputType[P]>
-            : GetScalarType<T[P], TimeSlotGroupByOutputType[P]>
+              : GetScalarType<T[P], CompanyTimeSlotGroupByOutputType[P]>
+            : GetScalarType<T[P], CompanyTimeSlotGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type TimeSlotSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CompanyTimeSlotSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     eventId?: boolean
+    companyId?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
+    slotKind?: boolean
+    adminBlockReason?: boolean
     event?: boolean | EventDefaultArgs<ExtArgs>
-    registrations?: boolean | TimeSlot$registrationsArgs<ExtArgs>
-    _count?: boolean | TimeSlotCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["timeSlot"]>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    booking?: boolean | CompanyTimeSlot$bookingArgs<ExtArgs>
+  }, ExtArgs["result"]["companyTimeSlot"]>
 
-  export type TimeSlotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CompanyTimeSlotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     eventId?: boolean
+    companyId?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
+    slotKind?: boolean
+    adminBlockReason?: boolean
     event?: boolean | EventDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["timeSlot"]>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyTimeSlot"]>
 
-  export type TimeSlotSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CompanyTimeSlotSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     eventId?: boolean
+    companyId?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
+    slotKind?: boolean
+    adminBlockReason?: boolean
     event?: boolean | EventDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["timeSlot"]>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyTimeSlot"]>
 
-  export type TimeSlotSelectScalar = {
+  export type CompanyTimeSlotSelectScalar = {
     id?: boolean
     eventId?: boolean
+    companyId?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
+    slotKind?: boolean
+    adminBlockReason?: boolean
   }
 
-  export type TimeSlotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "label" | "startsAt" | "endsAt", ExtArgs["result"]["timeSlot"]>
-  export type TimeSlotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "companyId" | "label" | "startsAt" | "endsAt" | "slotKind" | "adminBlockReason", ExtArgs["result"]["companyTimeSlot"]>
+  export type CompanyTimeSlotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
-    registrations?: boolean | TimeSlot$registrationsArgs<ExtArgs>
-    _count?: boolean | TimeSlotCountOutputTypeDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    booking?: boolean | CompanyTimeSlot$bookingArgs<ExtArgs>
   }
-  export type TimeSlotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
-  export type TimeSlotIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
 
-  export type $TimeSlotPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "TimeSlot"
+  export type $CompanyTimeSlotPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CompanyTimeSlot"
     objects: {
       event: Prisma.$EventPayload<ExtArgs>
-      registrations: Prisma.$StudentRegistrationPayload<ExtArgs>[]
+      company: Prisma.$CompanyPayload<ExtArgs>
+      booking: Prisma.$StudentSlotBookingPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       eventId: string
+      companyId: string
       label: string
       startsAt: Date
       endsAt: Date
-    }, ExtArgs["result"]["timeSlot"]>
+      slotKind: $Enums.CompanySlotKind
+      /**
+       * Shown to admins only when slot is blocked/break
+       */
+      adminBlockReason: string | null
+    }, ExtArgs["result"]["companyTimeSlot"]>
     composites: {}
   }
 
-  type TimeSlotGetPayload<S extends boolean | null | undefined | TimeSlotDefaultArgs> = $Result.GetResult<Prisma.$TimeSlotPayload, S>
+  type CompanyTimeSlotGetPayload<S extends boolean | null | undefined | CompanyTimeSlotDefaultArgs> = $Result.GetResult<Prisma.$CompanyTimeSlotPayload, S>
 
-  type TimeSlotCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<TimeSlotFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: TimeSlotCountAggregateInputType | true
+  type CompanyTimeSlotCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CompanyTimeSlotFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CompanyTimeSlotCountAggregateInputType | true
     }
 
-  export interface TimeSlotDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TimeSlot'], meta: { name: 'TimeSlot' } }
+  export interface CompanyTimeSlotDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CompanyTimeSlot'], meta: { name: 'CompanyTimeSlot' } }
     /**
-     * Find zero or one TimeSlot that matches the filter.
-     * @param {TimeSlotFindUniqueArgs} args - Arguments to find a TimeSlot
+     * Find zero or one CompanyTimeSlot that matches the filter.
+     * @param {CompanyTimeSlotFindUniqueArgs} args - Arguments to find a CompanyTimeSlot
      * @example
-     * // Get one TimeSlot
-     * const timeSlot = await prisma.timeSlot.findUnique({
+     * // Get one CompanyTimeSlot
+     * const companyTimeSlot = await prisma.companyTimeSlot.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends TimeSlotFindUniqueArgs>(args: SelectSubset<T, TimeSlotFindUniqueArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends CompanyTimeSlotFindUniqueArgs>(args: SelectSubset<T, CompanyTimeSlotFindUniqueArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one TimeSlot that matches the filter or throw an error with `error.code='P2025'`
+     * Find one CompanyTimeSlot that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {TimeSlotFindUniqueOrThrowArgs} args - Arguments to find a TimeSlot
+     * @param {CompanyTimeSlotFindUniqueOrThrowArgs} args - Arguments to find a CompanyTimeSlot
      * @example
-     * // Get one TimeSlot
-     * const timeSlot = await prisma.timeSlot.findUniqueOrThrow({
+     * // Get one CompanyTimeSlot
+     * const companyTimeSlot = await prisma.companyTimeSlot.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends TimeSlotFindUniqueOrThrowArgs>(args: SelectSubset<T, TimeSlotFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends CompanyTimeSlotFindUniqueOrThrowArgs>(args: SelectSubset<T, CompanyTimeSlotFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first TimeSlot that matches the filter.
+     * Find the first CompanyTimeSlot that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotFindFirstArgs} args - Arguments to find a TimeSlot
+     * @param {CompanyTimeSlotFindFirstArgs} args - Arguments to find a CompanyTimeSlot
      * @example
-     * // Get one TimeSlot
-     * const timeSlot = await prisma.timeSlot.findFirst({
+     * // Get one CompanyTimeSlot
+     * const companyTimeSlot = await prisma.companyTimeSlot.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends TimeSlotFindFirstArgs>(args?: SelectSubset<T, TimeSlotFindFirstArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends CompanyTimeSlotFindFirstArgs>(args?: SelectSubset<T, CompanyTimeSlotFindFirstArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first TimeSlot that matches the filter or
+     * Find the first CompanyTimeSlot that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotFindFirstOrThrowArgs} args - Arguments to find a TimeSlot
+     * @param {CompanyTimeSlotFindFirstOrThrowArgs} args - Arguments to find a CompanyTimeSlot
      * @example
-     * // Get one TimeSlot
-     * const timeSlot = await prisma.timeSlot.findFirstOrThrow({
+     * // Get one CompanyTimeSlot
+     * const companyTimeSlot = await prisma.companyTimeSlot.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends TimeSlotFindFirstOrThrowArgs>(args?: SelectSubset<T, TimeSlotFindFirstOrThrowArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends CompanyTimeSlotFindFirstOrThrowArgs>(args?: SelectSubset<T, CompanyTimeSlotFindFirstOrThrowArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more TimeSlots that matches the filter.
+     * Find zero or more CompanyTimeSlots that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {CompanyTimeSlotFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all TimeSlots
-     * const timeSlots = await prisma.timeSlot.findMany()
+     * // Get all CompanyTimeSlots
+     * const companyTimeSlots = await prisma.companyTimeSlot.findMany()
      * 
-     * // Get first 10 TimeSlots
-     * const timeSlots = await prisma.timeSlot.findMany({ take: 10 })
+     * // Get first 10 CompanyTimeSlots
+     * const companyTimeSlots = await prisma.companyTimeSlot.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const timeSlotWithIdOnly = await prisma.timeSlot.findMany({ select: { id: true } })
+     * const companyTimeSlotWithIdOnly = await prisma.companyTimeSlot.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends TimeSlotFindManyArgs>(args?: SelectSubset<T, TimeSlotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends CompanyTimeSlotFindManyArgs>(args?: SelectSubset<T, CompanyTimeSlotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a TimeSlot.
-     * @param {TimeSlotCreateArgs} args - Arguments to create a TimeSlot.
+     * Create a CompanyTimeSlot.
+     * @param {CompanyTimeSlotCreateArgs} args - Arguments to create a CompanyTimeSlot.
      * @example
-     * // Create one TimeSlot
-     * const TimeSlot = await prisma.timeSlot.create({
+     * // Create one CompanyTimeSlot
+     * const CompanyTimeSlot = await prisma.companyTimeSlot.create({
      *   data: {
-     *     // ... data to create a TimeSlot
+     *     // ... data to create a CompanyTimeSlot
      *   }
      * })
      * 
      */
-    create<T extends TimeSlotCreateArgs>(args: SelectSubset<T, TimeSlotCreateArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends CompanyTimeSlotCreateArgs>(args: SelectSubset<T, CompanyTimeSlotCreateArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many TimeSlots.
-     * @param {TimeSlotCreateManyArgs} args - Arguments to create many TimeSlots.
+     * Create many CompanyTimeSlots.
+     * @param {CompanyTimeSlotCreateManyArgs} args - Arguments to create many CompanyTimeSlots.
      * @example
-     * // Create many TimeSlots
-     * const timeSlot = await prisma.timeSlot.createMany({
+     * // Create many CompanyTimeSlots
+     * const companyTimeSlot = await prisma.companyTimeSlot.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends TimeSlotCreateManyArgs>(args?: SelectSubset<T, TimeSlotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends CompanyTimeSlotCreateManyArgs>(args?: SelectSubset<T, CompanyTimeSlotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many TimeSlots and returns the data saved in the database.
-     * @param {TimeSlotCreateManyAndReturnArgs} args - Arguments to create many TimeSlots.
+     * Create many CompanyTimeSlots and returns the data saved in the database.
+     * @param {CompanyTimeSlotCreateManyAndReturnArgs} args - Arguments to create many CompanyTimeSlots.
      * @example
-     * // Create many TimeSlots
-     * const timeSlot = await prisma.timeSlot.createManyAndReturn({
+     * // Create many CompanyTimeSlots
+     * const companyTimeSlot = await prisma.companyTimeSlot.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many TimeSlots and only return the `id`
-     * const timeSlotWithIdOnly = await prisma.timeSlot.createManyAndReturn({
+     * // Create many CompanyTimeSlots and only return the `id`
+     * const companyTimeSlotWithIdOnly = await prisma.companyTimeSlot.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -12647,28 +12939,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends TimeSlotCreateManyAndReturnArgs>(args?: SelectSubset<T, TimeSlotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends CompanyTimeSlotCreateManyAndReturnArgs>(args?: SelectSubset<T, CompanyTimeSlotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a TimeSlot.
-     * @param {TimeSlotDeleteArgs} args - Arguments to delete one TimeSlot.
+     * Delete a CompanyTimeSlot.
+     * @param {CompanyTimeSlotDeleteArgs} args - Arguments to delete one CompanyTimeSlot.
      * @example
-     * // Delete one TimeSlot
-     * const TimeSlot = await prisma.timeSlot.delete({
+     * // Delete one CompanyTimeSlot
+     * const CompanyTimeSlot = await prisma.companyTimeSlot.delete({
      *   where: {
-     *     // ... filter to delete one TimeSlot
+     *     // ... filter to delete one CompanyTimeSlot
      *   }
      * })
      * 
      */
-    delete<T extends TimeSlotDeleteArgs>(args: SelectSubset<T, TimeSlotDeleteArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends CompanyTimeSlotDeleteArgs>(args: SelectSubset<T, CompanyTimeSlotDeleteArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one TimeSlot.
-     * @param {TimeSlotUpdateArgs} args - Arguments to update one TimeSlot.
+     * Update one CompanyTimeSlot.
+     * @param {CompanyTimeSlotUpdateArgs} args - Arguments to update one CompanyTimeSlot.
      * @example
-     * // Update one TimeSlot
-     * const timeSlot = await prisma.timeSlot.update({
+     * // Update one CompanyTimeSlot
+     * const companyTimeSlot = await prisma.companyTimeSlot.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -12678,30 +12970,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends TimeSlotUpdateArgs>(args: SelectSubset<T, TimeSlotUpdateArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends CompanyTimeSlotUpdateArgs>(args: SelectSubset<T, CompanyTimeSlotUpdateArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more TimeSlots.
-     * @param {TimeSlotDeleteManyArgs} args - Arguments to filter TimeSlots to delete.
+     * Delete zero or more CompanyTimeSlots.
+     * @param {CompanyTimeSlotDeleteManyArgs} args - Arguments to filter CompanyTimeSlots to delete.
      * @example
-     * // Delete a few TimeSlots
-     * const { count } = await prisma.timeSlot.deleteMany({
+     * // Delete a few CompanyTimeSlots
+     * const { count } = await prisma.companyTimeSlot.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends TimeSlotDeleteManyArgs>(args?: SelectSubset<T, TimeSlotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends CompanyTimeSlotDeleteManyArgs>(args?: SelectSubset<T, CompanyTimeSlotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more TimeSlots.
+     * Update zero or more CompanyTimeSlots.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {CompanyTimeSlotUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many TimeSlots
-     * const timeSlot = await prisma.timeSlot.updateMany({
+     * // Update many CompanyTimeSlots
+     * const companyTimeSlot = await prisma.companyTimeSlot.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -12711,14 +13003,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends TimeSlotUpdateManyArgs>(args: SelectSubset<T, TimeSlotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends CompanyTimeSlotUpdateManyArgs>(args: SelectSubset<T, CompanyTimeSlotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more TimeSlots and returns the data updated in the database.
-     * @param {TimeSlotUpdateManyAndReturnArgs} args - Arguments to update many TimeSlots.
+     * Update zero or more CompanyTimeSlots and returns the data updated in the database.
+     * @param {CompanyTimeSlotUpdateManyAndReturnArgs} args - Arguments to update many CompanyTimeSlots.
      * @example
-     * // Update many TimeSlots
-     * const timeSlot = await prisma.timeSlot.updateManyAndReturn({
+     * // Update many CompanyTimeSlots
+     * const companyTimeSlot = await prisma.companyTimeSlot.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -12727,8 +13019,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more TimeSlots and only return the `id`
-     * const timeSlotWithIdOnly = await prisma.timeSlot.updateManyAndReturn({
+     * // Update zero or more CompanyTimeSlots and only return the `id`
+     * const companyTimeSlotWithIdOnly = await prisma.companyTimeSlot.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -12741,56 +13033,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends TimeSlotUpdateManyAndReturnArgs>(args: SelectSubset<T, TimeSlotUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends CompanyTimeSlotUpdateManyAndReturnArgs>(args: SelectSubset<T, CompanyTimeSlotUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one TimeSlot.
-     * @param {TimeSlotUpsertArgs} args - Arguments to update or create a TimeSlot.
+     * Create or update one CompanyTimeSlot.
+     * @param {CompanyTimeSlotUpsertArgs} args - Arguments to update or create a CompanyTimeSlot.
      * @example
-     * // Update or create a TimeSlot
-     * const timeSlot = await prisma.timeSlot.upsert({
+     * // Update or create a CompanyTimeSlot
+     * const companyTimeSlot = await prisma.companyTimeSlot.upsert({
      *   create: {
-     *     // ... data to create a TimeSlot
+     *     // ... data to create a CompanyTimeSlot
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the TimeSlot we want to update
+     *     // ... the filter for the CompanyTimeSlot we want to update
      *   }
      * })
      */
-    upsert<T extends TimeSlotUpsertArgs>(args: SelectSubset<T, TimeSlotUpsertArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends CompanyTimeSlotUpsertArgs>(args: SelectSubset<T, CompanyTimeSlotUpsertArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of TimeSlots.
+     * Count the number of CompanyTimeSlots.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotCountArgs} args - Arguments to filter TimeSlots to count.
+     * @param {CompanyTimeSlotCountArgs} args - Arguments to filter CompanyTimeSlots to count.
      * @example
-     * // Count the number of TimeSlots
-     * const count = await prisma.timeSlot.count({
+     * // Count the number of CompanyTimeSlots
+     * const count = await prisma.companyTimeSlot.count({
      *   where: {
-     *     // ... the filter for the TimeSlots we want to count
+     *     // ... the filter for the CompanyTimeSlots we want to count
      *   }
      * })
     **/
-    count<T extends TimeSlotCountArgs>(
-      args?: Subset<T, TimeSlotCountArgs>,
+    count<T extends CompanyTimeSlotCountArgs>(
+      args?: Subset<T, CompanyTimeSlotCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], TimeSlotCountAggregateOutputType>
+          : GetScalarType<T['select'], CompanyTimeSlotCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a TimeSlot.
+     * Allows you to perform aggregations operations on a CompanyTimeSlot.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {CompanyTimeSlotAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -12810,13 +13102,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends TimeSlotAggregateArgs>(args: Subset<T, TimeSlotAggregateArgs>): Prisma.PrismaPromise<GetTimeSlotAggregateType<T>>
+    aggregate<T extends CompanyTimeSlotAggregateArgs>(args: Subset<T, CompanyTimeSlotAggregateArgs>): Prisma.PrismaPromise<GetCompanyTimeSlotAggregateType<T>>
 
     /**
-     * Group by TimeSlot.
+     * Group by CompanyTimeSlot.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TimeSlotGroupByArgs} args - Group by arguments.
+     * @param {CompanyTimeSlotGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -12831,14 +13123,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends TimeSlotGroupByArgs,
+      T extends CompanyTimeSlotGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: TimeSlotGroupByArgs['orderBy'] }
-        : { orderBy?: TimeSlotGroupByArgs['orderBy'] },
+        ? { orderBy: CompanyTimeSlotGroupByArgs['orderBy'] }
+        : { orderBy?: CompanyTimeSlotGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -12887,23 +13179,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, TimeSlotGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTimeSlotGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, CompanyTimeSlotGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCompanyTimeSlotGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the TimeSlot model
+   * Fields of the CompanyTimeSlot model
    */
-  readonly fields: TimeSlotFieldRefs;
+  readonly fields: CompanyTimeSlotFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for TimeSlot.
+   * The delegate class that acts as a "Promise-like" for CompanyTimeSlot.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__TimeSlotClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__CompanyTimeSlotClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    registrations<T extends TimeSlot$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, TimeSlot$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    booking<T extends CompanyTimeSlot$bookingArgs<ExtArgs> = {}>(args?: Subset<T, CompanyTimeSlot$bookingArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12930,449 +13223,447 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the TimeSlot model
+   * Fields of the CompanyTimeSlot model
    */
-  interface TimeSlotFieldRefs {
-    readonly id: FieldRef<"TimeSlot", 'String'>
-    readonly eventId: FieldRef<"TimeSlot", 'String'>
-    readonly label: FieldRef<"TimeSlot", 'String'>
-    readonly startsAt: FieldRef<"TimeSlot", 'DateTime'>
-    readonly endsAt: FieldRef<"TimeSlot", 'DateTime'>
+  interface CompanyTimeSlotFieldRefs {
+    readonly id: FieldRef<"CompanyTimeSlot", 'String'>
+    readonly eventId: FieldRef<"CompanyTimeSlot", 'String'>
+    readonly companyId: FieldRef<"CompanyTimeSlot", 'String'>
+    readonly label: FieldRef<"CompanyTimeSlot", 'String'>
+    readonly startsAt: FieldRef<"CompanyTimeSlot", 'DateTime'>
+    readonly endsAt: FieldRef<"CompanyTimeSlot", 'DateTime'>
+    readonly slotKind: FieldRef<"CompanyTimeSlot", 'CompanySlotKind'>
+    readonly adminBlockReason: FieldRef<"CompanyTimeSlot", 'String'>
   }
     
 
   // Custom InputTypes
   /**
-   * TimeSlot findUnique
+   * CompanyTimeSlot findUnique
    */
-  export type TimeSlotFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * Filter, which TimeSlot to fetch.
+     * Filter, which CompanyTimeSlot to fetch.
      */
-    where: TimeSlotWhereUniqueInput
+    where: CompanyTimeSlotWhereUniqueInput
   }
 
   /**
-   * TimeSlot findUniqueOrThrow
+   * CompanyTimeSlot findUniqueOrThrow
    */
-  export type TimeSlotFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * Filter, which TimeSlot to fetch.
+     * Filter, which CompanyTimeSlot to fetch.
      */
-    where: TimeSlotWhereUniqueInput
+    where: CompanyTimeSlotWhereUniqueInput
   }
 
   /**
-   * TimeSlot findFirst
+   * CompanyTimeSlot findFirst
    */
-  export type TimeSlotFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * Filter, which TimeSlot to fetch.
+     * Filter, which CompanyTimeSlot to fetch.
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TimeSlots to fetch.
+     * Determine the order of CompanyTimeSlots to fetch.
      */
-    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    orderBy?: CompanyTimeSlotOrderByWithRelationInput | CompanyTimeSlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for TimeSlots.
+     * Sets the position for searching for CompanyTimeSlots.
      */
-    cursor?: TimeSlotWhereUniqueInput
+    cursor?: CompanyTimeSlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TimeSlots from the position of the cursor.
+     * Take `±n` CompanyTimeSlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TimeSlots.
+     * Skip the first `n` CompanyTimeSlots.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of TimeSlots.
+     * Filter by unique combinations of CompanyTimeSlots.
      */
-    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+    distinct?: CompanyTimeSlotScalarFieldEnum | CompanyTimeSlotScalarFieldEnum[]
   }
 
   /**
-   * TimeSlot findFirstOrThrow
+   * CompanyTimeSlot findFirstOrThrow
    */
-  export type TimeSlotFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * Filter, which TimeSlot to fetch.
+     * Filter, which CompanyTimeSlot to fetch.
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TimeSlots to fetch.
+     * Determine the order of CompanyTimeSlots to fetch.
      */
-    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    orderBy?: CompanyTimeSlotOrderByWithRelationInput | CompanyTimeSlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for TimeSlots.
+     * Sets the position for searching for CompanyTimeSlots.
      */
-    cursor?: TimeSlotWhereUniqueInput
+    cursor?: CompanyTimeSlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TimeSlots from the position of the cursor.
+     * Take `±n` CompanyTimeSlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TimeSlots.
+     * Skip the first `n` CompanyTimeSlots.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of TimeSlots.
+     * Filter by unique combinations of CompanyTimeSlots.
      */
-    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+    distinct?: CompanyTimeSlotScalarFieldEnum | CompanyTimeSlotScalarFieldEnum[]
   }
 
   /**
-   * TimeSlot findMany
+   * CompanyTimeSlot findMany
    */
-  export type TimeSlotFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * Filter, which TimeSlots to fetch.
+     * Filter, which CompanyTimeSlots to fetch.
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TimeSlots to fetch.
+     * Determine the order of CompanyTimeSlots to fetch.
      */
-    orderBy?: TimeSlotOrderByWithRelationInput | TimeSlotOrderByWithRelationInput[]
+    orderBy?: CompanyTimeSlotOrderByWithRelationInput | CompanyTimeSlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing TimeSlots.
+     * Sets the position for listing CompanyTimeSlots.
      */
-    cursor?: TimeSlotWhereUniqueInput
+    cursor?: CompanyTimeSlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TimeSlots from the position of the cursor.
+     * Take `±n` CompanyTimeSlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TimeSlots.
+     * Skip the first `n` CompanyTimeSlots.
      */
     skip?: number
-    distinct?: TimeSlotScalarFieldEnum | TimeSlotScalarFieldEnum[]
+    distinct?: CompanyTimeSlotScalarFieldEnum | CompanyTimeSlotScalarFieldEnum[]
   }
 
   /**
-   * TimeSlot create
+   * CompanyTimeSlot create
    */
-  export type TimeSlotCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * The data needed to create a TimeSlot.
+     * The data needed to create a CompanyTimeSlot.
      */
-    data: XOR<TimeSlotCreateInput, TimeSlotUncheckedCreateInput>
+    data: XOR<CompanyTimeSlotCreateInput, CompanyTimeSlotUncheckedCreateInput>
   }
 
   /**
-   * TimeSlot createMany
+   * CompanyTimeSlot createMany
    */
-  export type TimeSlotCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many TimeSlots.
+     * The data used to create many CompanyTimeSlots.
      */
-    data: TimeSlotCreateManyInput | TimeSlotCreateManyInput[]
+    data: CompanyTimeSlotCreateManyInput | CompanyTimeSlotCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * TimeSlot createManyAndReturn
+   * CompanyTimeSlot createManyAndReturn
    */
-  export type TimeSlotCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelectCreateManyAndReturn<ExtArgs> | null
+    select?: CompanyTimeSlotSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
-     * The data used to create many TimeSlots.
+     * The data used to create many CompanyTimeSlots.
      */
-    data: TimeSlotCreateManyInput | TimeSlotCreateManyInput[]
+    data: CompanyTimeSlotCreateManyInput | CompanyTimeSlotCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: CompanyTimeSlotIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * TimeSlot update
+   * CompanyTimeSlot update
    */
-  export type TimeSlotUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * The data needed to update a TimeSlot.
+     * The data needed to update a CompanyTimeSlot.
      */
-    data: XOR<TimeSlotUpdateInput, TimeSlotUncheckedUpdateInput>
+    data: XOR<CompanyTimeSlotUpdateInput, CompanyTimeSlotUncheckedUpdateInput>
     /**
-     * Choose, which TimeSlot to update.
+     * Choose, which CompanyTimeSlot to update.
      */
-    where: TimeSlotWhereUniqueInput
+    where: CompanyTimeSlotWhereUniqueInput
   }
 
   /**
-   * TimeSlot updateMany
+   * CompanyTimeSlot updateMany
    */
-  export type TimeSlotUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update TimeSlots.
+     * The data used to update CompanyTimeSlots.
      */
-    data: XOR<TimeSlotUpdateManyMutationInput, TimeSlotUncheckedUpdateManyInput>
+    data: XOR<CompanyTimeSlotUpdateManyMutationInput, CompanyTimeSlotUncheckedUpdateManyInput>
     /**
-     * Filter which TimeSlots to update
+     * Filter which CompanyTimeSlots to update
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
-     * Limit how many TimeSlots to update.
+     * Limit how many CompanyTimeSlots to update.
      */
     limit?: number
   }
 
   /**
-   * TimeSlot updateManyAndReturn
+   * CompanyTimeSlot updateManyAndReturn
    */
-  export type TimeSlotUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: CompanyTimeSlotSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
-     * The data used to update TimeSlots.
+     * The data used to update CompanyTimeSlots.
      */
-    data: XOR<TimeSlotUpdateManyMutationInput, TimeSlotUncheckedUpdateManyInput>
+    data: XOR<CompanyTimeSlotUpdateManyMutationInput, CompanyTimeSlotUncheckedUpdateManyInput>
     /**
-     * Filter which TimeSlots to update
+     * Filter which CompanyTimeSlots to update
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
-     * Limit how many TimeSlots to update.
+     * Limit how many CompanyTimeSlots to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: CompanyTimeSlotIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * TimeSlot upsert
+   * CompanyTimeSlot upsert
    */
-  export type TimeSlotUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * The filter to search for the TimeSlot to update in case it exists.
+     * The filter to search for the CompanyTimeSlot to update in case it exists.
      */
-    where: TimeSlotWhereUniqueInput
+    where: CompanyTimeSlotWhereUniqueInput
     /**
-     * In case the TimeSlot found by the `where` argument doesn't exist, create a new TimeSlot with this data.
+     * In case the CompanyTimeSlot found by the `where` argument doesn't exist, create a new CompanyTimeSlot with this data.
      */
-    create: XOR<TimeSlotCreateInput, TimeSlotUncheckedCreateInput>
+    create: XOR<CompanyTimeSlotCreateInput, CompanyTimeSlotUncheckedCreateInput>
     /**
-     * In case the TimeSlot was found with the provided `where` argument, update it with this data.
+     * In case the CompanyTimeSlot was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<TimeSlotUpdateInput, TimeSlotUncheckedUpdateInput>
+    update: XOR<CompanyTimeSlotUpdateInput, CompanyTimeSlotUncheckedUpdateInput>
   }
 
   /**
-   * TimeSlot delete
+   * CompanyTimeSlot delete
    */
-  export type TimeSlotDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
     /**
-     * Filter which TimeSlot to delete.
+     * Filter which CompanyTimeSlot to delete.
      */
-    where: TimeSlotWhereUniqueInput
+    where: CompanyTimeSlotWhereUniqueInput
   }
 
   /**
-   * TimeSlot deleteMany
+   * CompanyTimeSlot deleteMany
    */
-  export type TimeSlotDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which TimeSlots to delete
+     * Filter which CompanyTimeSlots to delete
      */
-    where?: TimeSlotWhereInput
+    where?: CompanyTimeSlotWhereInput
     /**
-     * Limit how many TimeSlots to delete.
+     * Limit how many CompanyTimeSlots to delete.
      */
     limit?: number
   }
 
   /**
-   * TimeSlot.registrations
+   * CompanyTimeSlot.booking
    */
-  export type TimeSlot$registrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlot$bookingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the StudentRegistration
+     * Select specific fields to fetch from the StudentSlotBooking
      */
-    select?: StudentRegistrationSelect<ExtArgs> | null
+    select?: StudentSlotBookingSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the StudentRegistration
+     * Omit specific fields from the StudentSlotBooking
      */
-    omit?: StudentRegistrationOmit<ExtArgs> | null
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: StudentRegistrationInclude<ExtArgs> | null
-    where?: StudentRegistrationWhereInput
-    orderBy?: StudentRegistrationOrderByWithRelationInput | StudentRegistrationOrderByWithRelationInput[]
-    cursor?: StudentRegistrationWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: StudentRegistrationScalarFieldEnum | StudentRegistrationScalarFieldEnum[]
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    where?: StudentSlotBookingWhereInput
   }
 
   /**
-   * TimeSlot without action
+   * CompanyTimeSlot without action
    */
-  export type TimeSlotDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompanyTimeSlotDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TimeSlot
+     * Select specific fields to fetch from the CompanyTimeSlot
      */
-    select?: TimeSlotSelect<ExtArgs> | null
+    select?: CompanyTimeSlotSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the TimeSlot
+     * Omit specific fields from the CompanyTimeSlot
      */
-    omit?: TimeSlotOmit<ExtArgs> | null
+    omit?: CompanyTimeSlotOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TimeSlotInclude<ExtArgs> | null
+    include?: CompanyTimeSlotInclude<ExtArgs> | null
   }
 
 
@@ -13390,11 +13681,8 @@ export namespace Prisma {
     id: string | null
     eventId: string | null
     studentId: string | null
-    timeSlotId: string | null
-    preferredCompanyId: string | null
     resumeObjectKey: string | null
     resumeFileName: string | null
-    consentAt: Date | null
     createdAt: Date | null
   }
 
@@ -13402,11 +13690,8 @@ export namespace Prisma {
     id: string | null
     eventId: string | null
     studentId: string | null
-    timeSlotId: string | null
-    preferredCompanyId: string | null
     resumeObjectKey: string | null
     resumeFileName: string | null
-    consentAt: Date | null
     createdAt: Date | null
   }
 
@@ -13414,11 +13699,8 @@ export namespace Prisma {
     id: number
     eventId: number
     studentId: number
-    timeSlotId: number
-    preferredCompanyId: number
     resumeObjectKey: number
     resumeFileName: number
-    consentAt: number
     createdAt: number
     _all: number
   }
@@ -13428,11 +13710,8 @@ export namespace Prisma {
     id?: true
     eventId?: true
     studentId?: true
-    timeSlotId?: true
-    preferredCompanyId?: true
     resumeObjectKey?: true
     resumeFileName?: true
-    consentAt?: true
     createdAt?: true
   }
 
@@ -13440,11 +13719,8 @@ export namespace Prisma {
     id?: true
     eventId?: true
     studentId?: true
-    timeSlotId?: true
-    preferredCompanyId?: true
     resumeObjectKey?: true
     resumeFileName?: true
-    consentAt?: true
     createdAt?: true
   }
 
@@ -13452,11 +13728,8 @@ export namespace Prisma {
     id?: true
     eventId?: true
     studentId?: true
-    timeSlotId?: true
-    preferredCompanyId?: true
     resumeObjectKey?: true
     resumeFileName?: true
-    consentAt?: true
     createdAt?: true
     _all?: true
   }
@@ -13537,11 +13810,8 @@ export namespace Prisma {
     id: string
     eventId: string
     studentId: string
-    timeSlotId: string
-    preferredCompanyId: string | null
     resumeObjectKey: string | null
     resumeFileName: string | null
-    consentAt: Date | null
     createdAt: Date
     _count: StudentRegistrationCountAggregateOutputType | null
     _min: StudentRegistrationMinAggregateOutputType | null
@@ -13566,80 +13836,60 @@ export namespace Prisma {
     id?: boolean
     eventId?: boolean
     studentId?: boolean
-    timeSlotId?: boolean
-    preferredCompanyId?: boolean
     resumeObjectKey?: boolean
     resumeFileName?: boolean
-    consentAt?: boolean
     createdAt?: boolean
     event?: boolean | EventDefaultArgs<ExtArgs>
     student?: boolean | StudentProfileDefaultArgs<ExtArgs>
-    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
-    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+    bookings?: boolean | StudentRegistration$bookingsArgs<ExtArgs>
+    _count?: boolean | StudentRegistrationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["studentRegistration"]>
 
   export type StudentRegistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     eventId?: boolean
     studentId?: boolean
-    timeSlotId?: boolean
-    preferredCompanyId?: boolean
     resumeObjectKey?: boolean
     resumeFileName?: boolean
-    consentAt?: boolean
     createdAt?: boolean
     event?: boolean | EventDefaultArgs<ExtArgs>
     student?: boolean | StudentProfileDefaultArgs<ExtArgs>
-    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
-    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
   }, ExtArgs["result"]["studentRegistration"]>
 
   export type StudentRegistrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     eventId?: boolean
     studentId?: boolean
-    timeSlotId?: boolean
-    preferredCompanyId?: boolean
     resumeObjectKey?: boolean
     resumeFileName?: boolean
-    consentAt?: boolean
     createdAt?: boolean
     event?: boolean | EventDefaultArgs<ExtArgs>
     student?: boolean | StudentProfileDefaultArgs<ExtArgs>
-    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
-    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
   }, ExtArgs["result"]["studentRegistration"]>
 
   export type StudentRegistrationSelectScalar = {
     id?: boolean
     eventId?: boolean
     studentId?: boolean
-    timeSlotId?: boolean
-    preferredCompanyId?: boolean
     resumeObjectKey?: boolean
     resumeFileName?: boolean
-    consentAt?: boolean
     createdAt?: boolean
   }
 
-  export type StudentRegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "studentId" | "timeSlotId" | "preferredCompanyId" | "resumeObjectKey" | "resumeFileName" | "consentAt" | "createdAt", ExtArgs["result"]["studentRegistration"]>
+  export type StudentRegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "studentId" | "resumeObjectKey" | "resumeFileName" | "createdAt", ExtArgs["result"]["studentRegistration"]>
   export type StudentRegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
     student?: boolean | StudentProfileDefaultArgs<ExtArgs>
-    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
-    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
+    bookings?: boolean | StudentRegistration$bookingsArgs<ExtArgs>
+    _count?: boolean | StudentRegistrationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type StudentRegistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
     student?: boolean | StudentProfileDefaultArgs<ExtArgs>
-    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
-    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
   }
   export type StudentRegistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
     student?: boolean | StudentProfileDefaultArgs<ExtArgs>
-    timeSlot?: boolean | TimeSlotDefaultArgs<ExtArgs>
-    preferredCompany?: boolean | StudentRegistration$preferredCompanyArgs<ExtArgs>
   }
 
   export type $StudentRegistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13647,18 +13897,14 @@ export namespace Prisma {
     objects: {
       event: Prisma.$EventPayload<ExtArgs>
       student: Prisma.$StudentProfilePayload<ExtArgs>
-      timeSlot: Prisma.$TimeSlotPayload<ExtArgs>
-      preferredCompany: Prisma.$CompanyPayload<ExtArgs> | null
+      bookings: Prisma.$StudentSlotBookingPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       eventId: string
       studentId: string
-      timeSlotId: string
-      preferredCompanyId: string | null
       resumeObjectKey: string | null
       resumeFileName: string | null
-      consentAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["studentRegistration"]>
     composites: {}
@@ -14056,8 +14302,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     student<T extends StudentProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StudentProfileDefaultArgs<ExtArgs>>): Prisma__StudentProfileClient<$Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    timeSlot<T extends TimeSlotDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TimeSlotDefaultArgs<ExtArgs>>): Prisma__TimeSlotClient<$Result.GetResult<Prisma.$TimeSlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    preferredCompany<T extends StudentRegistration$preferredCompanyArgs<ExtArgs> = {}>(args?: Subset<T, StudentRegistration$preferredCompanyArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    bookings<T extends StudentRegistration$bookingsArgs<ExtArgs> = {}>(args?: Subset<T, StudentRegistration$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14090,11 +14335,8 @@ export namespace Prisma {
     readonly id: FieldRef<"StudentRegistration", 'String'>
     readonly eventId: FieldRef<"StudentRegistration", 'String'>
     readonly studentId: FieldRef<"StudentRegistration", 'String'>
-    readonly timeSlotId: FieldRef<"StudentRegistration", 'String'>
-    readonly preferredCompanyId: FieldRef<"StudentRegistration", 'String'>
     readonly resumeObjectKey: FieldRef<"StudentRegistration", 'String'>
     readonly resumeFileName: FieldRef<"StudentRegistration", 'String'>
-    readonly consentAt: FieldRef<"StudentRegistration", 'DateTime'>
     readonly createdAt: FieldRef<"StudentRegistration", 'DateTime'>
   }
     
@@ -14492,22 +14734,27 @@ export namespace Prisma {
   }
 
   /**
-   * StudentRegistration.preferredCompany
+   * StudentRegistration.bookings
    */
-  export type StudentRegistration$preferredCompanyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type StudentRegistration$bookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Company
+     * Select specific fields to fetch from the StudentSlotBooking
      */
-    select?: CompanySelect<ExtArgs> | null
+    select?: StudentSlotBookingSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Company
+     * Omit specific fields from the StudentSlotBooking
      */
-    omit?: CompanyOmit<ExtArgs> | null
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CompanyInclude<ExtArgs> | null
-    where?: CompanyWhereInput
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    where?: StudentSlotBookingWhereInput
+    orderBy?: StudentSlotBookingOrderByWithRelationInput | StudentSlotBookingOrderByWithRelationInput[]
+    cursor?: StudentSlotBookingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentSlotBookingScalarFieldEnum | StudentSlotBookingScalarFieldEnum[]
   }
 
   /**
@@ -14526,6 +14773,1059 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: StudentRegistrationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StudentSlotBooking
+   */
+
+  export type AggregateStudentSlotBooking = {
+    _count: StudentSlotBookingCountAggregateOutputType | null
+    _min: StudentSlotBookingMinAggregateOutputType | null
+    _max: StudentSlotBookingMaxAggregateOutputType | null
+  }
+
+  export type StudentSlotBookingMinAggregateOutputType = {
+    id: string | null
+    registrationId: string | null
+    slotId: string | null
+    createdAt: Date | null
+  }
+
+  export type StudentSlotBookingMaxAggregateOutputType = {
+    id: string | null
+    registrationId: string | null
+    slotId: string | null
+    createdAt: Date | null
+  }
+
+  export type StudentSlotBookingCountAggregateOutputType = {
+    id: number
+    registrationId: number
+    slotId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type StudentSlotBookingMinAggregateInputType = {
+    id?: true
+    registrationId?: true
+    slotId?: true
+    createdAt?: true
+  }
+
+  export type StudentSlotBookingMaxAggregateInputType = {
+    id?: true
+    registrationId?: true
+    slotId?: true
+    createdAt?: true
+  }
+
+  export type StudentSlotBookingCountAggregateInputType = {
+    id?: true
+    registrationId?: true
+    slotId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type StudentSlotBookingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentSlotBooking to aggregate.
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentSlotBookings to fetch.
+     */
+    orderBy?: StudentSlotBookingOrderByWithRelationInput | StudentSlotBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StudentSlotBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentSlotBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentSlotBookings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StudentSlotBookings
+    **/
+    _count?: true | StudentSlotBookingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StudentSlotBookingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StudentSlotBookingMaxAggregateInputType
+  }
+
+  export type GetStudentSlotBookingAggregateType<T extends StudentSlotBookingAggregateArgs> = {
+        [P in keyof T & keyof AggregateStudentSlotBooking]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStudentSlotBooking[P]>
+      : GetScalarType<T[P], AggregateStudentSlotBooking[P]>
+  }
+
+
+
+
+  export type StudentSlotBookingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentSlotBookingWhereInput
+    orderBy?: StudentSlotBookingOrderByWithAggregationInput | StudentSlotBookingOrderByWithAggregationInput[]
+    by: StudentSlotBookingScalarFieldEnum[] | StudentSlotBookingScalarFieldEnum
+    having?: StudentSlotBookingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StudentSlotBookingCountAggregateInputType | true
+    _min?: StudentSlotBookingMinAggregateInputType
+    _max?: StudentSlotBookingMaxAggregateInputType
+  }
+
+  export type StudentSlotBookingGroupByOutputType = {
+    id: string
+    registrationId: string
+    slotId: string
+    createdAt: Date
+    _count: StudentSlotBookingCountAggregateOutputType | null
+    _min: StudentSlotBookingMinAggregateOutputType | null
+    _max: StudentSlotBookingMaxAggregateOutputType | null
+  }
+
+  type GetStudentSlotBookingGroupByPayload<T extends StudentSlotBookingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StudentSlotBookingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StudentSlotBookingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StudentSlotBookingGroupByOutputType[P]>
+            : GetScalarType<T[P], StudentSlotBookingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StudentSlotBookingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    registrationId?: boolean
+    slotId?: boolean
+    createdAt?: boolean
+    registration?: boolean | StudentRegistrationDefaultArgs<ExtArgs>
+    slot?: boolean | CompanyTimeSlotDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentSlotBooking"]>
+
+  export type StudentSlotBookingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    registrationId?: boolean
+    slotId?: boolean
+    createdAt?: boolean
+    registration?: boolean | StudentRegistrationDefaultArgs<ExtArgs>
+    slot?: boolean | CompanyTimeSlotDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentSlotBooking"]>
+
+  export type StudentSlotBookingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    registrationId?: boolean
+    slotId?: boolean
+    createdAt?: boolean
+    registration?: boolean | StudentRegistrationDefaultArgs<ExtArgs>
+    slot?: boolean | CompanyTimeSlotDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentSlotBooking"]>
+
+  export type StudentSlotBookingSelectScalar = {
+    id?: boolean
+    registrationId?: boolean
+    slotId?: boolean
+    createdAt?: boolean
+  }
+
+  export type StudentSlotBookingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationId" | "slotId" | "createdAt", ExtArgs["result"]["studentSlotBooking"]>
+  export type StudentSlotBookingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    registration?: boolean | StudentRegistrationDefaultArgs<ExtArgs>
+    slot?: boolean | CompanyTimeSlotDefaultArgs<ExtArgs>
+  }
+  export type StudentSlotBookingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    registration?: boolean | StudentRegistrationDefaultArgs<ExtArgs>
+    slot?: boolean | CompanyTimeSlotDefaultArgs<ExtArgs>
+  }
+  export type StudentSlotBookingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    registration?: boolean | StudentRegistrationDefaultArgs<ExtArgs>
+    slot?: boolean | CompanyTimeSlotDefaultArgs<ExtArgs>
+  }
+
+  export type $StudentSlotBookingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StudentSlotBooking"
+    objects: {
+      registration: Prisma.$StudentRegistrationPayload<ExtArgs>
+      slot: Prisma.$CompanyTimeSlotPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      registrationId: string
+      slotId: string
+      createdAt: Date
+    }, ExtArgs["result"]["studentSlotBooking"]>
+    composites: {}
+  }
+
+  type StudentSlotBookingGetPayload<S extends boolean | null | undefined | StudentSlotBookingDefaultArgs> = $Result.GetResult<Prisma.$StudentSlotBookingPayload, S>
+
+  type StudentSlotBookingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StudentSlotBookingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StudentSlotBookingCountAggregateInputType | true
+    }
+
+  export interface StudentSlotBookingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StudentSlotBooking'], meta: { name: 'StudentSlotBooking' } }
+    /**
+     * Find zero or one StudentSlotBooking that matches the filter.
+     * @param {StudentSlotBookingFindUniqueArgs} args - Arguments to find a StudentSlotBooking
+     * @example
+     * // Get one StudentSlotBooking
+     * const studentSlotBooking = await prisma.studentSlotBooking.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StudentSlotBookingFindUniqueArgs>(args: SelectSubset<T, StudentSlotBookingFindUniqueArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StudentSlotBooking that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StudentSlotBookingFindUniqueOrThrowArgs} args - Arguments to find a StudentSlotBooking
+     * @example
+     * // Get one StudentSlotBooking
+     * const studentSlotBooking = await prisma.studentSlotBooking.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StudentSlotBookingFindUniqueOrThrowArgs>(args: SelectSubset<T, StudentSlotBookingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentSlotBooking that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingFindFirstArgs} args - Arguments to find a StudentSlotBooking
+     * @example
+     * // Get one StudentSlotBooking
+     * const studentSlotBooking = await prisma.studentSlotBooking.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StudentSlotBookingFindFirstArgs>(args?: SelectSubset<T, StudentSlotBookingFindFirstArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentSlotBooking that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingFindFirstOrThrowArgs} args - Arguments to find a StudentSlotBooking
+     * @example
+     * // Get one StudentSlotBooking
+     * const studentSlotBooking = await prisma.studentSlotBooking.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StudentSlotBookingFindFirstOrThrowArgs>(args?: SelectSubset<T, StudentSlotBookingFindFirstOrThrowArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StudentSlotBookings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StudentSlotBookings
+     * const studentSlotBookings = await prisma.studentSlotBooking.findMany()
+     * 
+     * // Get first 10 StudentSlotBookings
+     * const studentSlotBookings = await prisma.studentSlotBooking.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const studentSlotBookingWithIdOnly = await prisma.studentSlotBooking.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StudentSlotBookingFindManyArgs>(args?: SelectSubset<T, StudentSlotBookingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StudentSlotBooking.
+     * @param {StudentSlotBookingCreateArgs} args - Arguments to create a StudentSlotBooking.
+     * @example
+     * // Create one StudentSlotBooking
+     * const StudentSlotBooking = await prisma.studentSlotBooking.create({
+     *   data: {
+     *     // ... data to create a StudentSlotBooking
+     *   }
+     * })
+     * 
+     */
+    create<T extends StudentSlotBookingCreateArgs>(args: SelectSubset<T, StudentSlotBookingCreateArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StudentSlotBookings.
+     * @param {StudentSlotBookingCreateManyArgs} args - Arguments to create many StudentSlotBookings.
+     * @example
+     * // Create many StudentSlotBookings
+     * const studentSlotBooking = await prisma.studentSlotBooking.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StudentSlotBookingCreateManyArgs>(args?: SelectSubset<T, StudentSlotBookingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StudentSlotBookings and returns the data saved in the database.
+     * @param {StudentSlotBookingCreateManyAndReturnArgs} args - Arguments to create many StudentSlotBookings.
+     * @example
+     * // Create many StudentSlotBookings
+     * const studentSlotBooking = await prisma.studentSlotBooking.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StudentSlotBookings and only return the `id`
+     * const studentSlotBookingWithIdOnly = await prisma.studentSlotBooking.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StudentSlotBookingCreateManyAndReturnArgs>(args?: SelectSubset<T, StudentSlotBookingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StudentSlotBooking.
+     * @param {StudentSlotBookingDeleteArgs} args - Arguments to delete one StudentSlotBooking.
+     * @example
+     * // Delete one StudentSlotBooking
+     * const StudentSlotBooking = await prisma.studentSlotBooking.delete({
+     *   where: {
+     *     // ... filter to delete one StudentSlotBooking
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StudentSlotBookingDeleteArgs>(args: SelectSubset<T, StudentSlotBookingDeleteArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StudentSlotBooking.
+     * @param {StudentSlotBookingUpdateArgs} args - Arguments to update one StudentSlotBooking.
+     * @example
+     * // Update one StudentSlotBooking
+     * const studentSlotBooking = await prisma.studentSlotBooking.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StudentSlotBookingUpdateArgs>(args: SelectSubset<T, StudentSlotBookingUpdateArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StudentSlotBookings.
+     * @param {StudentSlotBookingDeleteManyArgs} args - Arguments to filter StudentSlotBookings to delete.
+     * @example
+     * // Delete a few StudentSlotBookings
+     * const { count } = await prisma.studentSlotBooking.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StudentSlotBookingDeleteManyArgs>(args?: SelectSubset<T, StudentSlotBookingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentSlotBookings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StudentSlotBookings
+     * const studentSlotBooking = await prisma.studentSlotBooking.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StudentSlotBookingUpdateManyArgs>(args: SelectSubset<T, StudentSlotBookingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentSlotBookings and returns the data updated in the database.
+     * @param {StudentSlotBookingUpdateManyAndReturnArgs} args - Arguments to update many StudentSlotBookings.
+     * @example
+     * // Update many StudentSlotBookings
+     * const studentSlotBooking = await prisma.studentSlotBooking.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StudentSlotBookings and only return the `id`
+     * const studentSlotBookingWithIdOnly = await prisma.studentSlotBooking.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StudentSlotBookingUpdateManyAndReturnArgs>(args: SelectSubset<T, StudentSlotBookingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StudentSlotBooking.
+     * @param {StudentSlotBookingUpsertArgs} args - Arguments to update or create a StudentSlotBooking.
+     * @example
+     * // Update or create a StudentSlotBooking
+     * const studentSlotBooking = await prisma.studentSlotBooking.upsert({
+     *   create: {
+     *     // ... data to create a StudentSlotBooking
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StudentSlotBooking we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StudentSlotBookingUpsertArgs>(args: SelectSubset<T, StudentSlotBookingUpsertArgs<ExtArgs>>): Prisma__StudentSlotBookingClient<$Result.GetResult<Prisma.$StudentSlotBookingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StudentSlotBookings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingCountArgs} args - Arguments to filter StudentSlotBookings to count.
+     * @example
+     * // Count the number of StudentSlotBookings
+     * const count = await prisma.studentSlotBooking.count({
+     *   where: {
+     *     // ... the filter for the StudentSlotBookings we want to count
+     *   }
+     * })
+    **/
+    count<T extends StudentSlotBookingCountArgs>(
+      args?: Subset<T, StudentSlotBookingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StudentSlotBookingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StudentSlotBooking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StudentSlotBookingAggregateArgs>(args: Subset<T, StudentSlotBookingAggregateArgs>): Prisma.PrismaPromise<GetStudentSlotBookingAggregateType<T>>
+
+    /**
+     * Group by StudentSlotBooking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentSlotBookingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StudentSlotBookingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StudentSlotBookingGroupByArgs['orderBy'] }
+        : { orderBy?: StudentSlotBookingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StudentSlotBookingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentSlotBookingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StudentSlotBooking model
+   */
+  readonly fields: StudentSlotBookingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StudentSlotBooking.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StudentSlotBookingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    registration<T extends StudentRegistrationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StudentRegistrationDefaultArgs<ExtArgs>>): Prisma__StudentRegistrationClient<$Result.GetResult<Prisma.$StudentRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    slot<T extends CompanyTimeSlotDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyTimeSlotDefaultArgs<ExtArgs>>): Prisma__CompanyTimeSlotClient<$Result.GetResult<Prisma.$CompanyTimeSlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StudentSlotBooking model
+   */
+  interface StudentSlotBookingFieldRefs {
+    readonly id: FieldRef<"StudentSlotBooking", 'String'>
+    readonly registrationId: FieldRef<"StudentSlotBooking", 'String'>
+    readonly slotId: FieldRef<"StudentSlotBooking", 'String'>
+    readonly createdAt: FieldRef<"StudentSlotBooking", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StudentSlotBooking findUnique
+   */
+  export type StudentSlotBookingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentSlotBooking to fetch.
+     */
+    where: StudentSlotBookingWhereUniqueInput
+  }
+
+  /**
+   * StudentSlotBooking findUniqueOrThrow
+   */
+  export type StudentSlotBookingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentSlotBooking to fetch.
+     */
+    where: StudentSlotBookingWhereUniqueInput
+  }
+
+  /**
+   * StudentSlotBooking findFirst
+   */
+  export type StudentSlotBookingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentSlotBooking to fetch.
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentSlotBookings to fetch.
+     */
+    orderBy?: StudentSlotBookingOrderByWithRelationInput | StudentSlotBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentSlotBookings.
+     */
+    cursor?: StudentSlotBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentSlotBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentSlotBookings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentSlotBookings.
+     */
+    distinct?: StudentSlotBookingScalarFieldEnum | StudentSlotBookingScalarFieldEnum[]
+  }
+
+  /**
+   * StudentSlotBooking findFirstOrThrow
+   */
+  export type StudentSlotBookingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentSlotBooking to fetch.
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentSlotBookings to fetch.
+     */
+    orderBy?: StudentSlotBookingOrderByWithRelationInput | StudentSlotBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentSlotBookings.
+     */
+    cursor?: StudentSlotBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentSlotBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentSlotBookings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentSlotBookings.
+     */
+    distinct?: StudentSlotBookingScalarFieldEnum | StudentSlotBookingScalarFieldEnum[]
+  }
+
+  /**
+   * StudentSlotBooking findMany
+   */
+  export type StudentSlotBookingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentSlotBookings to fetch.
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentSlotBookings to fetch.
+     */
+    orderBy?: StudentSlotBookingOrderByWithRelationInput | StudentSlotBookingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StudentSlotBookings.
+     */
+    cursor?: StudentSlotBookingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentSlotBookings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentSlotBookings.
+     */
+    skip?: number
+    distinct?: StudentSlotBookingScalarFieldEnum | StudentSlotBookingScalarFieldEnum[]
+  }
+
+  /**
+   * StudentSlotBooking create
+   */
+  export type StudentSlotBookingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StudentSlotBooking.
+     */
+    data: XOR<StudentSlotBookingCreateInput, StudentSlotBookingUncheckedCreateInput>
+  }
+
+  /**
+   * StudentSlotBooking createMany
+   */
+  export type StudentSlotBookingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StudentSlotBookings.
+     */
+    data: StudentSlotBookingCreateManyInput | StudentSlotBookingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StudentSlotBooking createManyAndReturn
+   */
+  export type StudentSlotBookingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * The data used to create many StudentSlotBookings.
+     */
+    data: StudentSlotBookingCreateManyInput | StudentSlotBookingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentSlotBooking update
+   */
+  export type StudentSlotBookingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StudentSlotBooking.
+     */
+    data: XOR<StudentSlotBookingUpdateInput, StudentSlotBookingUncheckedUpdateInput>
+    /**
+     * Choose, which StudentSlotBooking to update.
+     */
+    where: StudentSlotBookingWhereUniqueInput
+  }
+
+  /**
+   * StudentSlotBooking updateMany
+   */
+  export type StudentSlotBookingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StudentSlotBookings.
+     */
+    data: XOR<StudentSlotBookingUpdateManyMutationInput, StudentSlotBookingUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentSlotBookings to update
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * Limit how many StudentSlotBookings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentSlotBooking updateManyAndReturn
+   */
+  export type StudentSlotBookingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * The data used to update StudentSlotBookings.
+     */
+    data: XOR<StudentSlotBookingUpdateManyMutationInput, StudentSlotBookingUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentSlotBookings to update
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * Limit how many StudentSlotBookings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentSlotBooking upsert
+   */
+  export type StudentSlotBookingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StudentSlotBooking to update in case it exists.
+     */
+    where: StudentSlotBookingWhereUniqueInput
+    /**
+     * In case the StudentSlotBooking found by the `where` argument doesn't exist, create a new StudentSlotBooking with this data.
+     */
+    create: XOR<StudentSlotBookingCreateInput, StudentSlotBookingUncheckedCreateInput>
+    /**
+     * In case the StudentSlotBooking was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StudentSlotBookingUpdateInput, StudentSlotBookingUncheckedUpdateInput>
+  }
+
+  /**
+   * StudentSlotBooking delete
+   */
+  export type StudentSlotBookingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
+    /**
+     * Filter which StudentSlotBooking to delete.
+     */
+    where: StudentSlotBookingWhereUniqueInput
+  }
+
+  /**
+   * StudentSlotBooking deleteMany
+   */
+  export type StudentSlotBookingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentSlotBookings to delete
+     */
+    where?: StudentSlotBookingWhereInput
+    /**
+     * Limit how many StudentSlotBookings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentSlotBooking without action
+   */
+  export type StudentSlotBookingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentSlotBooking
+     */
+    select?: StudentSlotBookingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentSlotBooking
+     */
+    omit?: StudentSlotBookingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentSlotBookingInclude<ExtArgs> | null
   }
 
 
@@ -16898,36 +18198,55 @@ export namespace Prisma {
     name: 'name',
     startsAt: 'startsAt',
     endsAt: 'endsAt',
-    totalTables: 'totalTables'
+    totalTables: 'totalTables',
+    studentRegistrationOpensAt: 'studentRegistrationOpensAt',
+    studentRegistrationClosesAt: 'studentRegistrationClosesAt',
+    studentRegistrationMode: 'studentRegistrationMode',
+    employerRegistrationOpensAt: 'employerRegistrationOpensAt',
+    employerRegistrationClosesAt: 'employerRegistrationClosesAt',
+    employerRegistrationMode: 'employerRegistrationMode',
+    slotWindowStartMinutes: 'slotWindowStartMinutes',
+    slotWindowEndMinutes: 'slotWindowEndMinutes',
+    slotIntervalMinutes: 'slotIntervalMinutes'
   };
 
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
-  export const TimeSlotScalarFieldEnum: {
+  export const CompanyTimeSlotScalarFieldEnum: {
     id: 'id',
     eventId: 'eventId',
+    companyId: 'companyId',
     label: 'label',
     startsAt: 'startsAt',
-    endsAt: 'endsAt'
+    endsAt: 'endsAt',
+    slotKind: 'slotKind',
+    adminBlockReason: 'adminBlockReason'
   };
 
-  export type TimeSlotScalarFieldEnum = (typeof TimeSlotScalarFieldEnum)[keyof typeof TimeSlotScalarFieldEnum]
+  export type CompanyTimeSlotScalarFieldEnum = (typeof CompanyTimeSlotScalarFieldEnum)[keyof typeof CompanyTimeSlotScalarFieldEnum]
 
 
   export const StudentRegistrationScalarFieldEnum: {
     id: 'id',
     eventId: 'eventId',
     studentId: 'studentId',
-    timeSlotId: 'timeSlotId',
-    preferredCompanyId: 'preferredCompanyId',
     resumeObjectKey: 'resumeObjectKey',
     resumeFileName: 'resumeFileName',
-    consentAt: 'consentAt',
     createdAt: 'createdAt'
   };
 
   export type StudentRegistrationScalarFieldEnum = (typeof StudentRegistrationScalarFieldEnum)[keyof typeof StudentRegistrationScalarFieldEnum]
+
+
+  export const StudentSlotBookingScalarFieldEnum: {
+    id: 'id',
+    registrationId: 'registrationId',
+    slotId: 'slotId',
+    createdAt: 'createdAt'
+  };
+
+  export type StudentSlotBookingScalarFieldEnum = (typeof StudentSlotBookingScalarFieldEnum)[keyof typeof StudentSlotBookingScalarFieldEnum]
 
 
   export const SponsorshipHoldScalarFieldEnum: {
@@ -17038,6 +18357,34 @@ export namespace Prisma {
    * Reference to a field of type 'Role[]'
    */
   export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StudentRegistrationMode'
+   */
+  export type EnumStudentRegistrationModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentRegistrationMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'StudentRegistrationMode[]'
+   */
+  export type ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentRegistrationMode[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CompanySlotKind'
+   */
+  export type EnumCompanySlotKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CompanySlotKind'>
+    
+
+
+  /**
+   * Reference to a field of type 'CompanySlotKind[]'
+   */
+  export type ListEnumCompanySlotKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CompanySlotKind[]'>
     
 
 
@@ -17558,7 +18905,7 @@ export namespace Prisma {
     website?: StringNullableFilter<"Company"> | string | null
     emailDomain?: StringNullableFilter<"Company"> | string | null
     employers?: EmployerProfileListRelationFilter
-    preferredBy?: StudentRegistrationListRelationFilter
+    timeSlots?: CompanyTimeSlotListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
     sponsorships?: SponsorshipListRelationFilter
   }
@@ -17569,7 +18916,7 @@ export namespace Prisma {
     website?: SortOrderInput | SortOrder
     emailDomain?: SortOrderInput | SortOrder
     employers?: EmployerProfileOrderByRelationAggregateInput
-    preferredBy?: StudentRegistrationOrderByRelationAggregateInput
+    timeSlots?: CompanyTimeSlotOrderByRelationAggregateInput
     holds?: SponsorshipHoldOrderByRelationAggregateInput
     sponsorships?: SponsorshipOrderByRelationAggregateInput
   }
@@ -17583,7 +18930,7 @@ export namespace Prisma {
     name?: StringFilter<"Company"> | string
     website?: StringNullableFilter<"Company"> | string | null
     employers?: EmployerProfileListRelationFilter
-    preferredBy?: StudentRegistrationListRelationFilter
+    timeSlots?: CompanyTimeSlotListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
     sponsorships?: SponsorshipListRelationFilter
   }, "id" | "emailDomain">
@@ -17617,7 +18964,16 @@ export namespace Prisma {
     startsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     endsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     totalTables?: IntFilter<"Event"> | number
-    timeSlots?: TimeSlotListRelationFilter
+    studentRegistrationOpensAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    studentRegistrationClosesAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFilter<"Event"> | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    employerRegistrationClosesAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFilter<"Event"> | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFilter<"Event"> | number
+    slotWindowEndMinutes?: IntFilter<"Event"> | number
+    slotIntervalMinutes?: IntFilter<"Event"> | number
+    timeSlots?: CompanyTimeSlotListRelationFilter
     registrations?: StudentRegistrationListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
     sponsorships?: SponsorshipListRelationFilter
@@ -17629,7 +18985,16 @@ export namespace Prisma {
     startsAt?: SortOrderInput | SortOrder
     endsAt?: SortOrderInput | SortOrder
     totalTables?: SortOrder
-    timeSlots?: TimeSlotOrderByRelationAggregateInput
+    studentRegistrationOpensAt?: SortOrderInput | SortOrder
+    studentRegistrationClosesAt?: SortOrderInput | SortOrder
+    studentRegistrationMode?: SortOrder
+    employerRegistrationOpensAt?: SortOrderInput | SortOrder
+    employerRegistrationClosesAt?: SortOrderInput | SortOrder
+    employerRegistrationMode?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
+    timeSlots?: CompanyTimeSlotOrderByRelationAggregateInput
     registrations?: StudentRegistrationOrderByRelationAggregateInput
     holds?: SponsorshipHoldOrderByRelationAggregateInput
     sponsorships?: SponsorshipOrderByRelationAggregateInput
@@ -17644,7 +19009,16 @@ export namespace Prisma {
     startsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     endsAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     totalTables?: IntFilter<"Event"> | number
-    timeSlots?: TimeSlotListRelationFilter
+    studentRegistrationOpensAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    studentRegistrationClosesAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFilter<"Event"> | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    employerRegistrationClosesAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFilter<"Event"> | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFilter<"Event"> | number
+    slotWindowEndMinutes?: IntFilter<"Event"> | number
+    slotIntervalMinutes?: IntFilter<"Event"> | number
+    timeSlots?: CompanyTimeSlotListRelationFilter
     registrations?: StudentRegistrationListRelationFilter
     holds?: SponsorshipHoldListRelationFilter
     sponsorships?: SponsorshipListRelationFilter
@@ -17656,6 +19030,15 @@ export namespace Prisma {
     startsAt?: SortOrderInput | SortOrder
     endsAt?: SortOrderInput | SortOrder
     totalTables?: SortOrder
+    studentRegistrationOpensAt?: SortOrderInput | SortOrder
+    studentRegistrationClosesAt?: SortOrderInput | SortOrder
+    studentRegistrationMode?: SortOrder
+    employerRegistrationOpensAt?: SortOrderInput | SortOrder
+    employerRegistrationClosesAt?: SortOrderInput | SortOrder
+    employerRegistrationMode?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
     _count?: EventCountOrderByAggregateInput
     _avg?: EventAvgOrderByAggregateInput
     _max?: EventMaxOrderByAggregateInput
@@ -17672,65 +19055,92 @@ export namespace Prisma {
     startsAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
     endsAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
     totalTables?: IntWithAggregatesFilter<"Event"> | number
+    studentRegistrationOpensAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    studentRegistrationClosesAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeWithAggregatesFilter<"Event"> | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    employerRegistrationClosesAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeWithAggregatesFilter<"Event"> | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntWithAggregatesFilter<"Event"> | number
+    slotWindowEndMinutes?: IntWithAggregatesFilter<"Event"> | number
+    slotIntervalMinutes?: IntWithAggregatesFilter<"Event"> | number
   }
 
-  export type TimeSlotWhereInput = {
-    AND?: TimeSlotWhereInput | TimeSlotWhereInput[]
-    OR?: TimeSlotWhereInput[]
-    NOT?: TimeSlotWhereInput | TimeSlotWhereInput[]
-    id?: StringFilter<"TimeSlot"> | string
-    eventId?: StringFilter<"TimeSlot"> | string
-    label?: StringFilter<"TimeSlot"> | string
-    startsAt?: DateTimeFilter<"TimeSlot"> | Date | string
-    endsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+  export type CompanyTimeSlotWhereInput = {
+    AND?: CompanyTimeSlotWhereInput | CompanyTimeSlotWhereInput[]
+    OR?: CompanyTimeSlotWhereInput[]
+    NOT?: CompanyTimeSlotWhereInput | CompanyTimeSlotWhereInput[]
+    id?: StringFilter<"CompanyTimeSlot"> | string
+    eventId?: StringFilter<"CompanyTimeSlot"> | string
+    companyId?: StringFilter<"CompanyTimeSlot"> | string
+    label?: StringFilter<"CompanyTimeSlot"> | string
+    startsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
+    endsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
+    slotKind?: EnumCompanySlotKindFilter<"CompanyTimeSlot"> | $Enums.CompanySlotKind
+    adminBlockReason?: StringNullableFilter<"CompanyTimeSlot"> | string | null
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
-    registrations?: StudentRegistrationListRelationFilter
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    booking?: XOR<StudentSlotBookingNullableScalarRelationFilter, StudentSlotBookingWhereInput> | null
   }
 
-  export type TimeSlotOrderByWithRelationInput = {
+  export type CompanyTimeSlotOrderByWithRelationInput = {
     id?: SortOrder
     eventId?: SortOrder
+    companyId?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
+    slotKind?: SortOrder
+    adminBlockReason?: SortOrderInput | SortOrder
     event?: EventOrderByWithRelationInput
-    registrations?: StudentRegistrationOrderByRelationAggregateInput
+    company?: CompanyOrderByWithRelationInput
+    booking?: StudentSlotBookingOrderByWithRelationInput
   }
 
-  export type TimeSlotWhereUniqueInput = Prisma.AtLeast<{
+  export type CompanyTimeSlotWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    eventId_startsAt?: TimeSlotEventIdStartsAtCompoundUniqueInput
-    AND?: TimeSlotWhereInput | TimeSlotWhereInput[]
-    OR?: TimeSlotWhereInput[]
-    NOT?: TimeSlotWhereInput | TimeSlotWhereInput[]
-    eventId?: StringFilter<"TimeSlot"> | string
-    label?: StringFilter<"TimeSlot"> | string
-    startsAt?: DateTimeFilter<"TimeSlot"> | Date | string
-    endsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+    eventId_companyId_startsAt?: CompanyTimeSlotEventIdCompanyIdStartsAtCompoundUniqueInput
+    AND?: CompanyTimeSlotWhereInput | CompanyTimeSlotWhereInput[]
+    OR?: CompanyTimeSlotWhereInput[]
+    NOT?: CompanyTimeSlotWhereInput | CompanyTimeSlotWhereInput[]
+    eventId?: StringFilter<"CompanyTimeSlot"> | string
+    companyId?: StringFilter<"CompanyTimeSlot"> | string
+    label?: StringFilter<"CompanyTimeSlot"> | string
+    startsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
+    endsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
+    slotKind?: EnumCompanySlotKindFilter<"CompanyTimeSlot"> | $Enums.CompanySlotKind
+    adminBlockReason?: StringNullableFilter<"CompanyTimeSlot"> | string | null
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
-    registrations?: StudentRegistrationListRelationFilter
-  }, "id" | "eventId_startsAt">
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    booking?: XOR<StudentSlotBookingNullableScalarRelationFilter, StudentSlotBookingWhereInput> | null
+  }, "id" | "eventId_companyId_startsAt">
 
-  export type TimeSlotOrderByWithAggregationInput = {
+  export type CompanyTimeSlotOrderByWithAggregationInput = {
     id?: SortOrder
     eventId?: SortOrder
+    companyId?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
-    _count?: TimeSlotCountOrderByAggregateInput
-    _max?: TimeSlotMaxOrderByAggregateInput
-    _min?: TimeSlotMinOrderByAggregateInput
+    slotKind?: SortOrder
+    adminBlockReason?: SortOrderInput | SortOrder
+    _count?: CompanyTimeSlotCountOrderByAggregateInput
+    _max?: CompanyTimeSlotMaxOrderByAggregateInput
+    _min?: CompanyTimeSlotMinOrderByAggregateInput
   }
 
-  export type TimeSlotScalarWhereWithAggregatesInput = {
-    AND?: TimeSlotScalarWhereWithAggregatesInput | TimeSlotScalarWhereWithAggregatesInput[]
-    OR?: TimeSlotScalarWhereWithAggregatesInput[]
-    NOT?: TimeSlotScalarWhereWithAggregatesInput | TimeSlotScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"TimeSlot"> | string
-    eventId?: StringWithAggregatesFilter<"TimeSlot"> | string
-    label?: StringWithAggregatesFilter<"TimeSlot"> | string
-    startsAt?: DateTimeWithAggregatesFilter<"TimeSlot"> | Date | string
-    endsAt?: DateTimeWithAggregatesFilter<"TimeSlot"> | Date | string
+  export type CompanyTimeSlotScalarWhereWithAggregatesInput = {
+    AND?: CompanyTimeSlotScalarWhereWithAggregatesInput | CompanyTimeSlotScalarWhereWithAggregatesInput[]
+    OR?: CompanyTimeSlotScalarWhereWithAggregatesInput[]
+    NOT?: CompanyTimeSlotScalarWhereWithAggregatesInput | CompanyTimeSlotScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
+    eventId?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
+    companyId?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
+    label?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
+    startsAt?: DateTimeWithAggregatesFilter<"CompanyTimeSlot"> | Date | string
+    endsAt?: DateTimeWithAggregatesFilter<"CompanyTimeSlot"> | Date | string
+    slotKind?: EnumCompanySlotKindWithAggregatesFilter<"CompanyTimeSlot"> | $Enums.CompanySlotKind
+    adminBlockReason?: StringNullableWithAggregatesFilter<"CompanyTimeSlot"> | string | null
   }
 
   export type StudentRegistrationWhereInput = {
@@ -17740,32 +19150,24 @@ export namespace Prisma {
     id?: StringFilter<"StudentRegistration"> | string
     eventId?: StringFilter<"StudentRegistration"> | string
     studentId?: StringFilter<"StudentRegistration"> | string
-    timeSlotId?: StringFilter<"StudentRegistration"> | string
-    preferredCompanyId?: StringNullableFilter<"StudentRegistration"> | string | null
     resumeObjectKey?: StringNullableFilter<"StudentRegistration"> | string | null
     resumeFileName?: StringNullableFilter<"StudentRegistration"> | string | null
-    consentAt?: DateTimeNullableFilter<"StudentRegistration"> | Date | string | null
     createdAt?: DateTimeFilter<"StudentRegistration"> | Date | string
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
     student?: XOR<StudentProfileScalarRelationFilter, StudentProfileWhereInput>
-    timeSlot?: XOR<TimeSlotScalarRelationFilter, TimeSlotWhereInput>
-    preferredCompany?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
+    bookings?: StudentSlotBookingListRelationFilter
   }
 
   export type StudentRegistrationOrderByWithRelationInput = {
     id?: SortOrder
     eventId?: SortOrder
     studentId?: SortOrder
-    timeSlotId?: SortOrder
-    preferredCompanyId?: SortOrderInput | SortOrder
     resumeObjectKey?: SortOrderInput | SortOrder
     resumeFileName?: SortOrderInput | SortOrder
-    consentAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     event?: EventOrderByWithRelationInput
     student?: StudentProfileOrderByWithRelationInput
-    timeSlot?: TimeSlotOrderByWithRelationInput
-    preferredCompany?: CompanyOrderByWithRelationInput
+    bookings?: StudentSlotBookingOrderByRelationAggregateInput
   }
 
   export type StudentRegistrationWhereUniqueInput = Prisma.AtLeast<{
@@ -17776,27 +19178,20 @@ export namespace Prisma {
     NOT?: StudentRegistrationWhereInput | StudentRegistrationWhereInput[]
     eventId?: StringFilter<"StudentRegistration"> | string
     studentId?: StringFilter<"StudentRegistration"> | string
-    timeSlotId?: StringFilter<"StudentRegistration"> | string
-    preferredCompanyId?: StringNullableFilter<"StudentRegistration"> | string | null
     resumeObjectKey?: StringNullableFilter<"StudentRegistration"> | string | null
     resumeFileName?: StringNullableFilter<"StudentRegistration"> | string | null
-    consentAt?: DateTimeNullableFilter<"StudentRegistration"> | Date | string | null
     createdAt?: DateTimeFilter<"StudentRegistration"> | Date | string
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
     student?: XOR<StudentProfileScalarRelationFilter, StudentProfileWhereInput>
-    timeSlot?: XOR<TimeSlotScalarRelationFilter, TimeSlotWhereInput>
-    preferredCompany?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
+    bookings?: StudentSlotBookingListRelationFilter
   }, "id" | "eventId_studentId">
 
   export type StudentRegistrationOrderByWithAggregationInput = {
     id?: SortOrder
     eventId?: SortOrder
     studentId?: SortOrder
-    timeSlotId?: SortOrder
-    preferredCompanyId?: SortOrderInput | SortOrder
     resumeObjectKey?: SortOrderInput | SortOrder
     resumeFileName?: SortOrderInput | SortOrder
-    consentAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: StudentRegistrationCountOrderByAggregateInput
     _max?: StudentRegistrationMaxOrderByAggregateInput
@@ -17810,12 +19205,62 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"StudentRegistration"> | string
     eventId?: StringWithAggregatesFilter<"StudentRegistration"> | string
     studentId?: StringWithAggregatesFilter<"StudentRegistration"> | string
-    timeSlotId?: StringWithAggregatesFilter<"StudentRegistration"> | string
-    preferredCompanyId?: StringNullableWithAggregatesFilter<"StudentRegistration"> | string | null
     resumeObjectKey?: StringNullableWithAggregatesFilter<"StudentRegistration"> | string | null
     resumeFileName?: StringNullableWithAggregatesFilter<"StudentRegistration"> | string | null
-    consentAt?: DateTimeNullableWithAggregatesFilter<"StudentRegistration"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"StudentRegistration"> | Date | string
+  }
+
+  export type StudentSlotBookingWhereInput = {
+    AND?: StudentSlotBookingWhereInput | StudentSlotBookingWhereInput[]
+    OR?: StudentSlotBookingWhereInput[]
+    NOT?: StudentSlotBookingWhereInput | StudentSlotBookingWhereInput[]
+    id?: StringFilter<"StudentSlotBooking"> | string
+    registrationId?: StringFilter<"StudentSlotBooking"> | string
+    slotId?: StringFilter<"StudentSlotBooking"> | string
+    createdAt?: DateTimeFilter<"StudentSlotBooking"> | Date | string
+    registration?: XOR<StudentRegistrationScalarRelationFilter, StudentRegistrationWhereInput>
+    slot?: XOR<CompanyTimeSlotScalarRelationFilter, CompanyTimeSlotWhereInput>
+  }
+
+  export type StudentSlotBookingOrderByWithRelationInput = {
+    id?: SortOrder
+    registrationId?: SortOrder
+    slotId?: SortOrder
+    createdAt?: SortOrder
+    registration?: StudentRegistrationOrderByWithRelationInput
+    slot?: CompanyTimeSlotOrderByWithRelationInput
+  }
+
+  export type StudentSlotBookingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    slotId?: string
+    AND?: StudentSlotBookingWhereInput | StudentSlotBookingWhereInput[]
+    OR?: StudentSlotBookingWhereInput[]
+    NOT?: StudentSlotBookingWhereInput | StudentSlotBookingWhereInput[]
+    registrationId?: StringFilter<"StudentSlotBooking"> | string
+    createdAt?: DateTimeFilter<"StudentSlotBooking"> | Date | string
+    registration?: XOR<StudentRegistrationScalarRelationFilter, StudentRegistrationWhereInput>
+    slot?: XOR<CompanyTimeSlotScalarRelationFilter, CompanyTimeSlotWhereInput>
+  }, "id" | "slotId">
+
+  export type StudentSlotBookingOrderByWithAggregationInput = {
+    id?: SortOrder
+    registrationId?: SortOrder
+    slotId?: SortOrder
+    createdAt?: SortOrder
+    _count?: StudentSlotBookingCountOrderByAggregateInput
+    _max?: StudentSlotBookingMaxOrderByAggregateInput
+    _min?: StudentSlotBookingMinOrderByAggregateInput
+  }
+
+  export type StudentSlotBookingScalarWhereWithAggregatesInput = {
+    AND?: StudentSlotBookingScalarWhereWithAggregatesInput | StudentSlotBookingScalarWhereWithAggregatesInput[]
+    OR?: StudentSlotBookingScalarWhereWithAggregatesInput[]
+    NOT?: StudentSlotBookingScalarWhereWithAggregatesInput | StudentSlotBookingScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StudentSlotBooking"> | string
+    registrationId?: StringWithAggregatesFilter<"StudentSlotBooking"> | string
+    slotId?: StringWithAggregatesFilter<"StudentSlotBooking"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"StudentSlotBooking"> | Date | string
   }
 
   export type SponsorshipHoldWhereInput = {
@@ -18449,7 +19894,7 @@ export namespace Prisma {
     website?: string | null
     emailDomain?: string | null
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
-    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
   }
@@ -18460,7 +19905,7 @@ export namespace Prisma {
     website?: string | null
     emailDomain?: string | null
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
-    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
   }
@@ -18471,7 +19916,7 @@ export namespace Prisma {
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
-    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
   }
@@ -18482,7 +19927,7 @@ export namespace Prisma {
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
-    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
   }
@@ -18514,7 +19959,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
@@ -18526,7 +19980,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
@@ -18538,7 +20001,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
@@ -18550,7 +20022,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
@@ -18562,6 +20043,15 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
   }
 
   export type EventUpdateManyMutationInput = {
@@ -18570,6 +20060,15 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventUncheckedUpdateManyInput = {
@@ -18578,124 +20077,142 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
   }
 
-  export type TimeSlotCreateInput = {
+  export type CompanyTimeSlotCreateInput = {
     id?: string
     label: string
     startsAt: Date | string
     endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
     event: EventCreateNestedOneWithoutTimeSlotsInput
-    registrations?: StudentRegistrationCreateNestedManyWithoutTimeSlotInput
+    company: CompanyCreateNestedOneWithoutTimeSlotsInput
+    booking?: StudentSlotBookingCreateNestedOneWithoutSlotInput
   }
 
-  export type TimeSlotUncheckedCreateInput = {
+  export type CompanyTimeSlotUncheckedCreateInput = {
     id?: string
     eventId: string
+    companyId: string
     label: string
     startsAt: Date | string
     endsAt: Date | string
-    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutTimeSlotInput
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+    booking?: StudentSlotBookingUncheckedCreateNestedOneWithoutSlotInput
   }
 
-  export type TimeSlotUpdateInput = {
+  export type CompanyTimeSlotUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     event?: EventUpdateOneRequiredWithoutTimeSlotsNestedInput
-    registrations?: StudentRegistrationUpdateManyWithoutTimeSlotNestedInput
+    company?: CompanyUpdateOneRequiredWithoutTimeSlotsNestedInput
+    booking?: StudentSlotBookingUpdateOneWithoutSlotNestedInput
   }
 
-  export type TimeSlotUncheckedUpdateInput = {
+  export type CompanyTimeSlotUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    registrations?: StudentRegistrationUncheckedUpdateManyWithoutTimeSlotNestedInput
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    booking?: StudentSlotBookingUncheckedUpdateOneWithoutSlotNestedInput
   }
 
-  export type TimeSlotCreateManyInput = {
+  export type CompanyTimeSlotCreateManyInput = {
     id?: string
     eventId: string
+    companyId: string
     label: string
     startsAt: Date | string
     endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
   }
 
-  export type TimeSlotUpdateManyMutationInput = {
+  export type CompanyTimeSlotUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type TimeSlotUncheckedUpdateManyInput = {
+  export type CompanyTimeSlotUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StudentRegistrationCreateInput = {
     id?: string
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
     event: EventCreateNestedOneWithoutRegistrationsInput
     student: StudentProfileCreateNestedOneWithoutRegistrationsInput
-    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
-    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+    bookings?: StudentSlotBookingCreateNestedManyWithoutRegistrationInput
   }
 
   export type StudentRegistrationUncheckedCreateInput = {
     id?: string
     eventId: string
     studentId: string
-    timeSlotId: string
-    preferredCompanyId?: string | null
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
+    bookings?: StudentSlotBookingUncheckedCreateNestedManyWithoutRegistrationInput
   }
 
   export type StudentRegistrationUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
-    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
-    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+    bookings?: StudentSlotBookingUpdateManyWithoutRegistrationNestedInput
   }
 
   export type StudentRegistrationUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
     studentId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookings?: StudentSlotBookingUncheckedUpdateManyWithoutRegistrationNestedInput
   }
 
   export type StudentRegistrationCreateManyInput = {
     id?: string
     eventId: string
     studentId: string
-    timeSlotId: string
-    preferredCompanyId?: string | null
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -18703,7 +20220,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -18711,11 +20227,55 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
     studentId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentSlotBookingCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    registration: StudentRegistrationCreateNestedOneWithoutBookingsInput
+    slot: CompanyTimeSlotCreateNestedOneWithoutBookingInput
+  }
+
+  export type StudentSlotBookingUncheckedCreateInput = {
+    id?: string
+    registrationId: string
+    slotId: string
+    createdAt?: Date | string
+  }
+
+  export type StudentSlotBookingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registration?: StudentRegistrationUpdateOneRequiredWithoutBookingsNestedInput
+    slot?: CompanyTimeSlotUpdateOneRequiredWithoutBookingNestedInput
+  }
+
+  export type StudentSlotBookingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationId?: StringFieldUpdateOperationsInput | string
+    slotId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentSlotBookingCreateManyInput = {
+    id?: string
+    registrationId: string
+    slotId: string
+    createdAt?: Date | string
+  }
+
+  export type StudentSlotBookingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentSlotBookingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationId?: StringFieldUpdateOperationsInput | string
+    slotId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -19354,6 +20914,12 @@ export namespace Prisma {
     none?: EmployerProfileWhereInput
   }
 
+  export type CompanyTimeSlotListRelationFilter = {
+    every?: CompanyTimeSlotWhereInput
+    some?: CompanyTimeSlotWhereInput
+    none?: CompanyTimeSlotWhereInput
+  }
+
   export type SponsorshipHoldListRelationFilter = {
     every?: SponsorshipHoldWhereInput
     some?: SponsorshipHoldWhereInput
@@ -19367,6 +20933,10 @@ export namespace Prisma {
   }
 
   export type EmployerProfileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CompanyTimeSlotOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -19399,14 +20969,11 @@ export namespace Prisma {
     emailDomain?: SortOrder
   }
 
-  export type TimeSlotListRelationFilter = {
-    every?: TimeSlotWhereInput
-    some?: TimeSlotWhereInput
-    none?: TimeSlotWhereInput
-  }
-
-  export type TimeSlotOrderByRelationAggregateInput = {
-    _count?: SortOrder
+  export type EnumStudentRegistrationModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudentRegistrationMode | EnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStudentRegistrationModeFilter<$PrismaModel> | $Enums.StudentRegistrationMode
   }
 
   export type EventCountOrderByAggregateInput = {
@@ -19415,10 +20982,22 @@ export namespace Prisma {
     startsAt?: SortOrder
     endsAt?: SortOrder
     totalTables?: SortOrder
+    studentRegistrationOpensAt?: SortOrder
+    studentRegistrationClosesAt?: SortOrder
+    studentRegistrationMode?: SortOrder
+    employerRegistrationOpensAt?: SortOrder
+    employerRegistrationClosesAt?: SortOrder
+    employerRegistrationMode?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
   }
 
   export type EventAvgOrderByAggregateInput = {
     totalTables?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
   }
 
   export type EventMaxOrderByAggregateInput = {
@@ -19427,6 +21006,15 @@ export namespace Prisma {
     startsAt?: SortOrder
     endsAt?: SortOrder
     totalTables?: SortOrder
+    studentRegistrationOpensAt?: SortOrder
+    studentRegistrationClosesAt?: SortOrder
+    studentRegistrationMode?: SortOrder
+    employerRegistrationOpensAt?: SortOrder
+    employerRegistrationClosesAt?: SortOrder
+    employerRegistrationMode?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
   }
 
   export type EventMinOrderByAggregateInput = {
@@ -19435,10 +21023,39 @@ export namespace Prisma {
     startsAt?: SortOrder
     endsAt?: SortOrder
     totalTables?: SortOrder
+    studentRegistrationOpensAt?: SortOrder
+    studentRegistrationClosesAt?: SortOrder
+    studentRegistrationMode?: SortOrder
+    employerRegistrationOpensAt?: SortOrder
+    employerRegistrationClosesAt?: SortOrder
+    employerRegistrationMode?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
   }
 
   export type EventSumOrderByAggregateInput = {
     totalTables?: SortOrder
+    slotWindowStartMinutes?: SortOrder
+    slotWindowEndMinutes?: SortOrder
+    slotIntervalMinutes?: SortOrder
+  }
+
+  export type EnumStudentRegistrationModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudentRegistrationMode | EnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStudentRegistrationModeWithAggregatesFilter<$PrismaModel> | $Enums.StudentRegistrationMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStudentRegistrationModeFilter<$PrismaModel>
+    _max?: NestedEnumStudentRegistrationModeFilter<$PrismaModel>
+  }
+
+  export type EnumCompanySlotKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.CompanySlotKind | EnumCompanySlotKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCompanySlotKindFilter<$PrismaModel> | $Enums.CompanySlotKind
   }
 
   export type EventScalarRelationFilter = {
@@ -19446,33 +21063,58 @@ export namespace Prisma {
     isNot?: EventWhereInput
   }
 
-  export type TimeSlotEventIdStartsAtCompoundUniqueInput = {
+  export type StudentSlotBookingNullableScalarRelationFilter = {
+    is?: StudentSlotBookingWhereInput | null
+    isNot?: StudentSlotBookingWhereInput | null
+  }
+
+  export type CompanyTimeSlotEventIdCompanyIdStartsAtCompoundUniqueInput = {
     eventId: string
+    companyId: string
     startsAt: Date | string
   }
 
-  export type TimeSlotCountOrderByAggregateInput = {
+  export type CompanyTimeSlotCountOrderByAggregateInput = {
     id?: SortOrder
     eventId?: SortOrder
+    companyId?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
+    slotKind?: SortOrder
+    adminBlockReason?: SortOrder
   }
 
-  export type TimeSlotMaxOrderByAggregateInput = {
+  export type CompanyTimeSlotMaxOrderByAggregateInput = {
     id?: SortOrder
     eventId?: SortOrder
+    companyId?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
+    slotKind?: SortOrder
+    adminBlockReason?: SortOrder
   }
 
-  export type TimeSlotMinOrderByAggregateInput = {
+  export type CompanyTimeSlotMinOrderByAggregateInput = {
     id?: SortOrder
     eventId?: SortOrder
+    companyId?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
+    slotKind?: SortOrder
+    adminBlockReason?: SortOrder
+  }
+
+  export type EnumCompanySlotKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CompanySlotKind | EnumCompanySlotKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCompanySlotKindWithAggregatesFilter<$PrismaModel> | $Enums.CompanySlotKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCompanySlotKindFilter<$PrismaModel>
+    _max?: NestedEnumCompanySlotKindFilter<$PrismaModel>
   }
 
   export type StudentProfileScalarRelationFilter = {
@@ -19480,14 +21122,14 @@ export namespace Prisma {
     isNot?: StudentProfileWhereInput
   }
 
-  export type TimeSlotScalarRelationFilter = {
-    is?: TimeSlotWhereInput
-    isNot?: TimeSlotWhereInput
+  export type StudentSlotBookingListRelationFilter = {
+    every?: StudentSlotBookingWhereInput
+    some?: StudentSlotBookingWhereInput
+    none?: StudentSlotBookingWhereInput
   }
 
-  export type CompanyNullableScalarRelationFilter = {
-    is?: CompanyWhereInput | null
-    isNot?: CompanyWhereInput | null
+  export type StudentSlotBookingOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type StudentRegistrationEventIdStudentIdCompoundUniqueInput = {
@@ -19499,11 +21141,8 @@ export namespace Prisma {
     id?: SortOrder
     eventId?: SortOrder
     studentId?: SortOrder
-    timeSlotId?: SortOrder
-    preferredCompanyId?: SortOrder
     resumeObjectKey?: SortOrder
     resumeFileName?: SortOrder
-    consentAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -19511,11 +21150,8 @@ export namespace Prisma {
     id?: SortOrder
     eventId?: SortOrder
     studentId?: SortOrder
-    timeSlotId?: SortOrder
-    preferredCompanyId?: SortOrder
     resumeObjectKey?: SortOrder
     resumeFileName?: SortOrder
-    consentAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -19523,11 +21159,39 @@ export namespace Prisma {
     id?: SortOrder
     eventId?: SortOrder
     studentId?: SortOrder
-    timeSlotId?: SortOrder
-    preferredCompanyId?: SortOrder
     resumeObjectKey?: SortOrder
     resumeFileName?: SortOrder
-    consentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentRegistrationScalarRelationFilter = {
+    is?: StudentRegistrationWhereInput
+    isNot?: StudentRegistrationWhereInput
+  }
+
+  export type CompanyTimeSlotScalarRelationFilter = {
+    is?: CompanyTimeSlotWhereInput
+    isNot?: CompanyTimeSlotWhereInput
+  }
+
+  export type StudentSlotBookingCountOrderByAggregateInput = {
+    id?: SortOrder
+    registrationId?: SortOrder
+    slotId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentSlotBookingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    registrationId?: SortOrder
+    slotId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentSlotBookingMinOrderByAggregateInput = {
+    id?: SortOrder
+    registrationId?: SortOrder
+    slotId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -20023,11 +21687,11 @@ export namespace Prisma {
     connect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
   }
 
-  export type StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput = {
-    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
-    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  export type CompanyTimeSlotCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutCompanyInput, CompanyTimeSlotUncheckedCreateWithoutCompanyInput> | CompanyTimeSlotCreateWithoutCompanyInput[] | CompanyTimeSlotUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutCompanyInput | CompanyTimeSlotCreateOrConnectWithoutCompanyInput[]
+    createMany?: CompanyTimeSlotCreateManyCompanyInputEnvelope
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
   }
 
   export type SponsorshipHoldCreateNestedManyWithoutCompanyInput = {
@@ -20051,11 +21715,11 @@ export namespace Prisma {
     connect?: EmployerProfileWhereUniqueInput | EmployerProfileWhereUniqueInput[]
   }
 
-  export type StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput = {
-    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
-    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  export type CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutCompanyInput, CompanyTimeSlotUncheckedCreateWithoutCompanyInput> | CompanyTimeSlotCreateWithoutCompanyInput[] | CompanyTimeSlotUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutCompanyInput | CompanyTimeSlotCreateOrConnectWithoutCompanyInput[]
+    createMany?: CompanyTimeSlotCreateManyCompanyInputEnvelope
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
   }
 
   export type SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput = {
@@ -20086,18 +21750,18 @@ export namespace Prisma {
     deleteMany?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
   }
 
-  export type StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput = {
-    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
-    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput[]
-    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
-    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    update?: StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput[]
-    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput | StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput[]
-    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  export type CompanyTimeSlotUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutCompanyInput, CompanyTimeSlotUncheckedCreateWithoutCompanyInput> | CompanyTimeSlotCreateWithoutCompanyInput[] | CompanyTimeSlotUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutCompanyInput | CompanyTimeSlotCreateOrConnectWithoutCompanyInput[]
+    upsert?: CompanyTimeSlotUpsertWithWhereUniqueWithoutCompanyInput | CompanyTimeSlotUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: CompanyTimeSlotCreateManyCompanyInputEnvelope
+    set?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    disconnect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    delete?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    update?: CompanyTimeSlotUpdateWithWhereUniqueWithoutCompanyInput | CompanyTimeSlotUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: CompanyTimeSlotUpdateManyWithWhereWithoutCompanyInput | CompanyTimeSlotUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: CompanyTimeSlotScalarWhereInput | CompanyTimeSlotScalarWhereInput[]
   }
 
   export type SponsorshipHoldUpdateManyWithoutCompanyNestedInput = {
@@ -20142,18 +21806,18 @@ export namespace Prisma {
     deleteMany?: EmployerProfileScalarWhereInput | EmployerProfileScalarWhereInput[]
   }
 
-  export type StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput = {
-    create?: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput> | StudentRegistrationCreateWithoutPreferredCompanyInput[] | StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput | StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput[]
-    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput[]
-    createMany?: StudentRegistrationCreateManyPreferredCompanyInputEnvelope
-    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    update?: StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput | StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput[]
-    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput | StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput[]
-    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  export type CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutCompanyInput, CompanyTimeSlotUncheckedCreateWithoutCompanyInput> | CompanyTimeSlotCreateWithoutCompanyInput[] | CompanyTimeSlotUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutCompanyInput | CompanyTimeSlotCreateOrConnectWithoutCompanyInput[]
+    upsert?: CompanyTimeSlotUpsertWithWhereUniqueWithoutCompanyInput | CompanyTimeSlotUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: CompanyTimeSlotCreateManyCompanyInputEnvelope
+    set?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    disconnect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    delete?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    update?: CompanyTimeSlotUpdateWithWhereUniqueWithoutCompanyInput | CompanyTimeSlotUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: CompanyTimeSlotUpdateManyWithWhereWithoutCompanyInput | CompanyTimeSlotUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: CompanyTimeSlotScalarWhereInput | CompanyTimeSlotScalarWhereInput[]
   }
 
   export type SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput = {
@@ -20184,11 +21848,11 @@ export namespace Prisma {
     deleteMany?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
   }
 
-  export type TimeSlotCreateNestedManyWithoutEventInput = {
-    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
-    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
-    createMany?: TimeSlotCreateManyEventInputEnvelope
-    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+  export type CompanyTimeSlotCreateNestedManyWithoutEventInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutEventInput, CompanyTimeSlotUncheckedCreateWithoutEventInput> | CompanyTimeSlotCreateWithoutEventInput[] | CompanyTimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutEventInput | CompanyTimeSlotCreateOrConnectWithoutEventInput[]
+    createMany?: CompanyTimeSlotCreateManyEventInputEnvelope
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
   }
 
   export type StudentRegistrationCreateNestedManyWithoutEventInput = {
@@ -20212,11 +21876,11 @@ export namespace Prisma {
     connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
   }
 
-  export type TimeSlotUncheckedCreateNestedManyWithoutEventInput = {
-    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
-    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
-    createMany?: TimeSlotCreateManyEventInputEnvelope
-    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
+  export type CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutEventInput, CompanyTimeSlotUncheckedCreateWithoutEventInput> | CompanyTimeSlotCreateWithoutEventInput[] | CompanyTimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutEventInput | CompanyTimeSlotCreateOrConnectWithoutEventInput[]
+    createMany?: CompanyTimeSlotCreateManyEventInputEnvelope
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
   }
 
   export type StudentRegistrationUncheckedCreateNestedManyWithoutEventInput = {
@@ -20240,18 +21904,22 @@ export namespace Prisma {
     connect?: SponsorshipWhereUniqueInput | SponsorshipWhereUniqueInput[]
   }
 
-  export type TimeSlotUpdateManyWithoutEventNestedInput = {
-    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
-    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
-    upsert?: TimeSlotUpsertWithWhereUniqueWithoutEventInput | TimeSlotUpsertWithWhereUniqueWithoutEventInput[]
-    createMany?: TimeSlotCreateManyEventInputEnvelope
-    set?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    disconnect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    delete?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    update?: TimeSlotUpdateWithWhereUniqueWithoutEventInput | TimeSlotUpdateWithWhereUniqueWithoutEventInput[]
-    updateMany?: TimeSlotUpdateManyWithWhereWithoutEventInput | TimeSlotUpdateManyWithWhereWithoutEventInput[]
-    deleteMany?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
+  export type EnumStudentRegistrationModeFieldUpdateOperationsInput = {
+    set?: $Enums.StudentRegistrationMode
+  }
+
+  export type CompanyTimeSlotUpdateManyWithoutEventNestedInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutEventInput, CompanyTimeSlotUncheckedCreateWithoutEventInput> | CompanyTimeSlotCreateWithoutEventInput[] | CompanyTimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutEventInput | CompanyTimeSlotCreateOrConnectWithoutEventInput[]
+    upsert?: CompanyTimeSlotUpsertWithWhereUniqueWithoutEventInput | CompanyTimeSlotUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: CompanyTimeSlotCreateManyEventInputEnvelope
+    set?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    disconnect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    delete?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    update?: CompanyTimeSlotUpdateWithWhereUniqueWithoutEventInput | CompanyTimeSlotUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: CompanyTimeSlotUpdateManyWithWhereWithoutEventInput | CompanyTimeSlotUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: CompanyTimeSlotScalarWhereInput | CompanyTimeSlotScalarWhereInput[]
   }
 
   export type StudentRegistrationUpdateManyWithoutEventNestedInput = {
@@ -20296,18 +21964,18 @@ export namespace Prisma {
     deleteMany?: SponsorshipScalarWhereInput | SponsorshipScalarWhereInput[]
   }
 
-  export type TimeSlotUncheckedUpdateManyWithoutEventNestedInput = {
-    create?: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput> | TimeSlotCreateWithoutEventInput[] | TimeSlotUncheckedCreateWithoutEventInput[]
-    connectOrCreate?: TimeSlotCreateOrConnectWithoutEventInput | TimeSlotCreateOrConnectWithoutEventInput[]
-    upsert?: TimeSlotUpsertWithWhereUniqueWithoutEventInput | TimeSlotUpsertWithWhereUniqueWithoutEventInput[]
-    createMany?: TimeSlotCreateManyEventInputEnvelope
-    set?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    disconnect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    delete?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    connect?: TimeSlotWhereUniqueInput | TimeSlotWhereUniqueInput[]
-    update?: TimeSlotUpdateWithWhereUniqueWithoutEventInput | TimeSlotUpdateWithWhereUniqueWithoutEventInput[]
-    updateMany?: TimeSlotUpdateManyWithWhereWithoutEventInput | TimeSlotUpdateManyWithWhereWithoutEventInput[]
-    deleteMany?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
+  export type CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutEventInput, CompanyTimeSlotUncheckedCreateWithoutEventInput> | CompanyTimeSlotCreateWithoutEventInput[] | CompanyTimeSlotUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutEventInput | CompanyTimeSlotCreateOrConnectWithoutEventInput[]
+    upsert?: CompanyTimeSlotUpsertWithWhereUniqueWithoutEventInput | CompanyTimeSlotUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: CompanyTimeSlotCreateManyEventInputEnvelope
+    set?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    disconnect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    delete?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    connect?: CompanyTimeSlotWhereUniqueInput | CompanyTimeSlotWhereUniqueInput[]
+    update?: CompanyTimeSlotUpdateWithWhereUniqueWithoutEventInput | CompanyTimeSlotUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: CompanyTimeSlotUpdateManyWithWhereWithoutEventInput | CompanyTimeSlotUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: CompanyTimeSlotScalarWhereInput | CompanyTimeSlotScalarWhereInput[]
   }
 
   export type StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput = {
@@ -20358,18 +22026,26 @@ export namespace Prisma {
     connect?: EventWhereUniqueInput
   }
 
-  export type StudentRegistrationCreateNestedManyWithoutTimeSlotInput = {
-    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
-    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  export type CompanyCreateNestedOneWithoutTimeSlotsInput = {
+    create?: XOR<CompanyCreateWithoutTimeSlotsInput, CompanyUncheckedCreateWithoutTimeSlotsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutTimeSlotsInput
+    connect?: CompanyWhereUniqueInput
   }
 
-  export type StudentRegistrationUncheckedCreateNestedManyWithoutTimeSlotInput = {
-    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
-    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
+  export type StudentSlotBookingCreateNestedOneWithoutSlotInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutSlotInput, StudentSlotBookingUncheckedCreateWithoutSlotInput>
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutSlotInput
+    connect?: StudentSlotBookingWhereUniqueInput
+  }
+
+  export type StudentSlotBookingUncheckedCreateNestedOneWithoutSlotInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutSlotInput, StudentSlotBookingUncheckedCreateWithoutSlotInput>
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutSlotInput
+    connect?: StudentSlotBookingWhereUniqueInput
+  }
+
+  export type EnumCompanySlotKindFieldUpdateOperationsInput = {
+    set?: $Enums.CompanySlotKind
   }
 
   export type EventUpdateOneRequiredWithoutTimeSlotsNestedInput = {
@@ -20380,32 +22056,32 @@ export namespace Prisma {
     update?: XOR<XOR<EventUpdateToOneWithWhereWithoutTimeSlotsInput, EventUpdateWithoutTimeSlotsInput>, EventUncheckedUpdateWithoutTimeSlotsInput>
   }
 
-  export type StudentRegistrationUpdateManyWithoutTimeSlotNestedInput = {
-    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
-    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput[]
-    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
-    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    update?: StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput[]
-    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput | StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput[]
-    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  export type CompanyUpdateOneRequiredWithoutTimeSlotsNestedInput = {
+    create?: XOR<CompanyCreateWithoutTimeSlotsInput, CompanyUncheckedCreateWithoutTimeSlotsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutTimeSlotsInput
+    upsert?: CompanyUpsertWithoutTimeSlotsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutTimeSlotsInput, CompanyUpdateWithoutTimeSlotsInput>, CompanyUncheckedUpdateWithoutTimeSlotsInput>
   }
 
-  export type StudentRegistrationUncheckedUpdateManyWithoutTimeSlotNestedInput = {
-    create?: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput> | StudentRegistrationCreateWithoutTimeSlotInput[] | StudentRegistrationUncheckedCreateWithoutTimeSlotInput[]
-    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutTimeSlotInput | StudentRegistrationCreateOrConnectWithoutTimeSlotInput[]
-    upsert?: StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput[]
-    createMany?: StudentRegistrationCreateManyTimeSlotInputEnvelope
-    set?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    disconnect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    delete?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    connect?: StudentRegistrationWhereUniqueInput | StudentRegistrationWhereUniqueInput[]
-    update?: StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput | StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput[]
-    updateMany?: StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput | StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput[]
-    deleteMany?: StudentRegistrationScalarWhereInput | StudentRegistrationScalarWhereInput[]
+  export type StudentSlotBookingUpdateOneWithoutSlotNestedInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutSlotInput, StudentSlotBookingUncheckedCreateWithoutSlotInput>
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutSlotInput
+    upsert?: StudentSlotBookingUpsertWithoutSlotInput
+    disconnect?: StudentSlotBookingWhereInput | boolean
+    delete?: StudentSlotBookingWhereInput | boolean
+    connect?: StudentSlotBookingWhereUniqueInput
+    update?: XOR<XOR<StudentSlotBookingUpdateToOneWithWhereWithoutSlotInput, StudentSlotBookingUpdateWithoutSlotInput>, StudentSlotBookingUncheckedUpdateWithoutSlotInput>
+  }
+
+  export type StudentSlotBookingUncheckedUpdateOneWithoutSlotNestedInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutSlotInput, StudentSlotBookingUncheckedCreateWithoutSlotInput>
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutSlotInput
+    upsert?: StudentSlotBookingUpsertWithoutSlotInput
+    disconnect?: StudentSlotBookingWhereInput | boolean
+    delete?: StudentSlotBookingWhereInput | boolean
+    connect?: StudentSlotBookingWhereUniqueInput
+    update?: XOR<XOR<StudentSlotBookingUpdateToOneWithWhereWithoutSlotInput, StudentSlotBookingUpdateWithoutSlotInput>, StudentSlotBookingUncheckedUpdateWithoutSlotInput>
   }
 
   export type EventCreateNestedOneWithoutRegistrationsInput = {
@@ -20420,16 +22096,18 @@ export namespace Prisma {
     connect?: StudentProfileWhereUniqueInput
   }
 
-  export type TimeSlotCreateNestedOneWithoutRegistrationsInput = {
-    create?: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
-    connectOrCreate?: TimeSlotCreateOrConnectWithoutRegistrationsInput
-    connect?: TimeSlotWhereUniqueInput
+  export type StudentSlotBookingCreateNestedManyWithoutRegistrationInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutRegistrationInput, StudentSlotBookingUncheckedCreateWithoutRegistrationInput> | StudentSlotBookingCreateWithoutRegistrationInput[] | StudentSlotBookingUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutRegistrationInput | StudentSlotBookingCreateOrConnectWithoutRegistrationInput[]
+    createMany?: StudentSlotBookingCreateManyRegistrationInputEnvelope
+    connect?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
   }
 
-  export type CompanyCreateNestedOneWithoutPreferredByInput = {
-    create?: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
-    connectOrCreate?: CompanyCreateOrConnectWithoutPreferredByInput
-    connect?: CompanyWhereUniqueInput
+  export type StudentSlotBookingUncheckedCreateNestedManyWithoutRegistrationInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutRegistrationInput, StudentSlotBookingUncheckedCreateWithoutRegistrationInput> | StudentSlotBookingCreateWithoutRegistrationInput[] | StudentSlotBookingUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutRegistrationInput | StudentSlotBookingCreateOrConnectWithoutRegistrationInput[]
+    createMany?: StudentSlotBookingCreateManyRegistrationInputEnvelope
+    connect?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
   }
 
   export type EventUpdateOneRequiredWithoutRegistrationsNestedInput = {
@@ -20448,22 +22126,60 @@ export namespace Prisma {
     update?: XOR<XOR<StudentProfileUpdateToOneWithWhereWithoutRegistrationsInput, StudentProfileUpdateWithoutRegistrationsInput>, StudentProfileUncheckedUpdateWithoutRegistrationsInput>
   }
 
-  export type TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput = {
-    create?: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
-    connectOrCreate?: TimeSlotCreateOrConnectWithoutRegistrationsInput
-    upsert?: TimeSlotUpsertWithoutRegistrationsInput
-    connect?: TimeSlotWhereUniqueInput
-    update?: XOR<XOR<TimeSlotUpdateToOneWithWhereWithoutRegistrationsInput, TimeSlotUpdateWithoutRegistrationsInput>, TimeSlotUncheckedUpdateWithoutRegistrationsInput>
+  export type StudentSlotBookingUpdateManyWithoutRegistrationNestedInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutRegistrationInput, StudentSlotBookingUncheckedCreateWithoutRegistrationInput> | StudentSlotBookingCreateWithoutRegistrationInput[] | StudentSlotBookingUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutRegistrationInput | StudentSlotBookingCreateOrConnectWithoutRegistrationInput[]
+    upsert?: StudentSlotBookingUpsertWithWhereUniqueWithoutRegistrationInput | StudentSlotBookingUpsertWithWhereUniqueWithoutRegistrationInput[]
+    createMany?: StudentSlotBookingCreateManyRegistrationInputEnvelope
+    set?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    disconnect?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    delete?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    connect?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    update?: StudentSlotBookingUpdateWithWhereUniqueWithoutRegistrationInput | StudentSlotBookingUpdateWithWhereUniqueWithoutRegistrationInput[]
+    updateMany?: StudentSlotBookingUpdateManyWithWhereWithoutRegistrationInput | StudentSlotBookingUpdateManyWithWhereWithoutRegistrationInput[]
+    deleteMany?: StudentSlotBookingScalarWhereInput | StudentSlotBookingScalarWhereInput[]
   }
 
-  export type CompanyUpdateOneWithoutPreferredByNestedInput = {
-    create?: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
-    connectOrCreate?: CompanyCreateOrConnectWithoutPreferredByInput
-    upsert?: CompanyUpsertWithoutPreferredByInput
-    disconnect?: CompanyWhereInput | boolean
-    delete?: CompanyWhereInput | boolean
-    connect?: CompanyWhereUniqueInput
-    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutPreferredByInput, CompanyUpdateWithoutPreferredByInput>, CompanyUncheckedUpdateWithoutPreferredByInput>
+  export type StudentSlotBookingUncheckedUpdateManyWithoutRegistrationNestedInput = {
+    create?: XOR<StudentSlotBookingCreateWithoutRegistrationInput, StudentSlotBookingUncheckedCreateWithoutRegistrationInput> | StudentSlotBookingCreateWithoutRegistrationInput[] | StudentSlotBookingUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: StudentSlotBookingCreateOrConnectWithoutRegistrationInput | StudentSlotBookingCreateOrConnectWithoutRegistrationInput[]
+    upsert?: StudentSlotBookingUpsertWithWhereUniqueWithoutRegistrationInput | StudentSlotBookingUpsertWithWhereUniqueWithoutRegistrationInput[]
+    createMany?: StudentSlotBookingCreateManyRegistrationInputEnvelope
+    set?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    disconnect?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    delete?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    connect?: StudentSlotBookingWhereUniqueInput | StudentSlotBookingWhereUniqueInput[]
+    update?: StudentSlotBookingUpdateWithWhereUniqueWithoutRegistrationInput | StudentSlotBookingUpdateWithWhereUniqueWithoutRegistrationInput[]
+    updateMany?: StudentSlotBookingUpdateManyWithWhereWithoutRegistrationInput | StudentSlotBookingUpdateManyWithWhereWithoutRegistrationInput[]
+    deleteMany?: StudentSlotBookingScalarWhereInput | StudentSlotBookingScalarWhereInput[]
+  }
+
+  export type StudentRegistrationCreateNestedOneWithoutBookingsInput = {
+    create?: XOR<StudentRegistrationCreateWithoutBookingsInput, StudentRegistrationUncheckedCreateWithoutBookingsInput>
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutBookingsInput
+    connect?: StudentRegistrationWhereUniqueInput
+  }
+
+  export type CompanyTimeSlotCreateNestedOneWithoutBookingInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutBookingInput, CompanyTimeSlotUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutBookingInput
+    connect?: CompanyTimeSlotWhereUniqueInput
+  }
+
+  export type StudentRegistrationUpdateOneRequiredWithoutBookingsNestedInput = {
+    create?: XOR<StudentRegistrationCreateWithoutBookingsInput, StudentRegistrationUncheckedCreateWithoutBookingsInput>
+    connectOrCreate?: StudentRegistrationCreateOrConnectWithoutBookingsInput
+    upsert?: StudentRegistrationUpsertWithoutBookingsInput
+    connect?: StudentRegistrationWhereUniqueInput
+    update?: XOR<XOR<StudentRegistrationUpdateToOneWithWhereWithoutBookingsInput, StudentRegistrationUpdateWithoutBookingsInput>, StudentRegistrationUncheckedUpdateWithoutBookingsInput>
+  }
+
+  export type CompanyTimeSlotUpdateOneRequiredWithoutBookingNestedInput = {
+    create?: XOR<CompanyTimeSlotCreateWithoutBookingInput, CompanyTimeSlotUncheckedCreateWithoutBookingInput>
+    connectOrCreate?: CompanyTimeSlotCreateOrConnectWithoutBookingInput
+    upsert?: CompanyTimeSlotUpsertWithoutBookingInput
+    connect?: CompanyTimeSlotWhereUniqueInput
+    update?: XOR<XOR<CompanyTimeSlotUpdateToOneWithWhereWithoutBookingInput, CompanyTimeSlotUpdateWithoutBookingInput>, CompanyTimeSlotUncheckedUpdateWithoutBookingInput>
   }
 
   export type EventCreateNestedOneWithoutHoldsInput = {
@@ -20733,6 +22449,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRoleFilter<$PrismaModel>
     _max?: NestedEnumRoleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStudentRegistrationModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudentRegistrationMode | EnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStudentRegistrationModeFilter<$PrismaModel> | $Enums.StudentRegistrationMode
+  }
+
+  export type NestedEnumStudentRegistrationModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudentRegistrationMode | EnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StudentRegistrationMode[] | ListEnumStudentRegistrationModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStudentRegistrationModeWithAggregatesFilter<$PrismaModel> | $Enums.StudentRegistrationMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStudentRegistrationModeFilter<$PrismaModel>
+    _max?: NestedEnumStudentRegistrationModeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCompanySlotKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.CompanySlotKind | EnumCompanySlotKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCompanySlotKindFilter<$PrismaModel> | $Enums.CompanySlotKind
+  }
+
+  export type NestedEnumCompanySlotKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CompanySlotKind | EnumCompanySlotKindFieldRefInput<$PrismaModel>
+    in?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CompanySlotKind[] | ListEnumCompanySlotKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumCompanySlotKindWithAggregatesFilter<$PrismaModel> | $Enums.CompanySlotKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCompanySlotKindFilter<$PrismaModel>
+    _max?: NestedEnumCompanySlotKindFilter<$PrismaModel>
   }
 
   export type NestedEnumSponsorshipTierFilter<$PrismaModel = never> = {
@@ -21303,22 +23053,18 @@ export namespace Prisma {
     id?: string
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
     event: EventCreateNestedOneWithoutRegistrationsInput
-    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
-    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+    bookings?: StudentSlotBookingCreateNestedManyWithoutRegistrationInput
   }
 
   export type StudentRegistrationUncheckedCreateWithoutStudentInput = {
     id?: string
     eventId: string
-    timeSlotId: string
-    preferredCompanyId?: string | null
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
+    bookings?: StudentSlotBookingUncheckedCreateNestedManyWithoutRegistrationInput
   }
 
   export type StudentRegistrationCreateOrConnectWithoutStudentInput = {
@@ -21393,11 +23139,8 @@ export namespace Prisma {
     id?: StringFilter<"StudentRegistration"> | string
     eventId?: StringFilter<"StudentRegistration"> | string
     studentId?: StringFilter<"StudentRegistration"> | string
-    timeSlotId?: StringFilter<"StudentRegistration"> | string
-    preferredCompanyId?: StringNullableFilter<"StudentRegistration"> | string | null
     resumeObjectKey?: StringNullableFilter<"StudentRegistration"> | string | null
     resumeFileName?: StringNullableFilter<"StudentRegistration"> | string | null
-    consentAt?: DateTimeNullableFilter<"StudentRegistration"> | Date | string | null
     createdAt?: DateTimeFilter<"StudentRegistration"> | Date | string
   }
 
@@ -21439,7 +23182,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
-    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
   }
@@ -21449,7 +23192,7 @@ export namespace Prisma {
     name: string
     website?: string | null
     emailDomain?: string | null
-    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
   }
@@ -21514,7 +23257,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
-    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
   }
@@ -21524,7 +23267,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
-    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
   }
@@ -21561,35 +23304,35 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type StudentRegistrationCreateWithoutPreferredCompanyInput = {
+  export type CompanyTimeSlotCreateWithoutCompanyInput = {
     id?: string
-    resumeObjectKey?: string | null
-    resumeFileName?: string | null
-    consentAt?: Date | string | null
-    createdAt?: Date | string
-    event: EventCreateNestedOneWithoutRegistrationsInput
-    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
-    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+    event: EventCreateNestedOneWithoutTimeSlotsInput
+    booking?: StudentSlotBookingCreateNestedOneWithoutSlotInput
   }
 
-  export type StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput = {
+  export type CompanyTimeSlotUncheckedCreateWithoutCompanyInput = {
     id?: string
     eventId: string
-    studentId: string
-    timeSlotId: string
-    resumeObjectKey?: string | null
-    resumeFileName?: string | null
-    consentAt?: Date | string | null
-    createdAt?: Date | string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+    booking?: StudentSlotBookingUncheckedCreateNestedOneWithoutSlotInput
   }
 
-  export type StudentRegistrationCreateOrConnectWithoutPreferredCompanyInput = {
-    where: StudentRegistrationWhereUniqueInput
-    create: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput>
+  export type CompanyTimeSlotCreateOrConnectWithoutCompanyInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    create: XOR<CompanyTimeSlotCreateWithoutCompanyInput, CompanyTimeSlotUncheckedCreateWithoutCompanyInput>
   }
 
-  export type StudentRegistrationCreateManyPreferredCompanyInputEnvelope = {
-    data: StudentRegistrationCreateManyPreferredCompanyInput | StudentRegistrationCreateManyPreferredCompanyInput[]
+  export type CompanyTimeSlotCreateManyCompanyInputEnvelope = {
+    data: CompanyTimeSlotCreateManyCompanyInput | CompanyTimeSlotCreateManyCompanyInput[]
     skipDuplicates?: boolean
   }
 
@@ -21680,20 +23423,34 @@ export namespace Prisma {
     seekingFor?: StringNullableListFilter<"EmployerProfile">
   }
 
-  export type StudentRegistrationUpsertWithWhereUniqueWithoutPreferredCompanyInput = {
-    where: StudentRegistrationWhereUniqueInput
-    update: XOR<StudentRegistrationUpdateWithoutPreferredCompanyInput, StudentRegistrationUncheckedUpdateWithoutPreferredCompanyInput>
-    create: XOR<StudentRegistrationCreateWithoutPreferredCompanyInput, StudentRegistrationUncheckedCreateWithoutPreferredCompanyInput>
+  export type CompanyTimeSlotUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    update: XOR<CompanyTimeSlotUpdateWithoutCompanyInput, CompanyTimeSlotUncheckedUpdateWithoutCompanyInput>
+    create: XOR<CompanyTimeSlotCreateWithoutCompanyInput, CompanyTimeSlotUncheckedCreateWithoutCompanyInput>
   }
 
-  export type StudentRegistrationUpdateWithWhereUniqueWithoutPreferredCompanyInput = {
-    where: StudentRegistrationWhereUniqueInput
-    data: XOR<StudentRegistrationUpdateWithoutPreferredCompanyInput, StudentRegistrationUncheckedUpdateWithoutPreferredCompanyInput>
+  export type CompanyTimeSlotUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    data: XOR<CompanyTimeSlotUpdateWithoutCompanyInput, CompanyTimeSlotUncheckedUpdateWithoutCompanyInput>
   }
 
-  export type StudentRegistrationUpdateManyWithWhereWithoutPreferredCompanyInput = {
-    where: StudentRegistrationScalarWhereInput
-    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyInput>
+  export type CompanyTimeSlotUpdateManyWithWhereWithoutCompanyInput = {
+    where: CompanyTimeSlotScalarWhereInput
+    data: XOR<CompanyTimeSlotUpdateManyMutationInput, CompanyTimeSlotUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type CompanyTimeSlotScalarWhereInput = {
+    AND?: CompanyTimeSlotScalarWhereInput | CompanyTimeSlotScalarWhereInput[]
+    OR?: CompanyTimeSlotScalarWhereInput[]
+    NOT?: CompanyTimeSlotScalarWhereInput | CompanyTimeSlotScalarWhereInput[]
+    id?: StringFilter<"CompanyTimeSlot"> | string
+    eventId?: StringFilter<"CompanyTimeSlot"> | string
+    companyId?: StringFilter<"CompanyTimeSlot"> | string
+    label?: StringFilter<"CompanyTimeSlot"> | string
+    startsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
+    endsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
+    slotKind?: EnumCompanySlotKindFilter<"CompanyTimeSlot"> | $Enums.CompanySlotKind
+    adminBlockReason?: StringNullableFilter<"CompanyTimeSlot"> | string | null
   }
 
   export type SponsorshipHoldUpsertWithWhereUniqueWithoutCompanyInput = {
@@ -21754,29 +23511,35 @@ export namespace Prisma {
     paidAt?: DateTimeNullableFilter<"Sponsorship"> | Date | string | null
   }
 
-  export type TimeSlotCreateWithoutEventInput = {
+  export type CompanyTimeSlotCreateWithoutEventInput = {
     id?: string
     label: string
     startsAt: Date | string
     endsAt: Date | string
-    registrations?: StudentRegistrationCreateNestedManyWithoutTimeSlotInput
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+    company: CompanyCreateNestedOneWithoutTimeSlotsInput
+    booking?: StudentSlotBookingCreateNestedOneWithoutSlotInput
   }
 
-  export type TimeSlotUncheckedCreateWithoutEventInput = {
+  export type CompanyTimeSlotUncheckedCreateWithoutEventInput = {
     id?: string
+    companyId: string
     label: string
     startsAt: Date | string
     endsAt: Date | string
-    registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutTimeSlotInput
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+    booking?: StudentSlotBookingUncheckedCreateNestedOneWithoutSlotInput
   }
 
-  export type TimeSlotCreateOrConnectWithoutEventInput = {
-    where: TimeSlotWhereUniqueInput
-    create: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput>
+  export type CompanyTimeSlotCreateOrConnectWithoutEventInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    create: XOR<CompanyTimeSlotCreateWithoutEventInput, CompanyTimeSlotUncheckedCreateWithoutEventInput>
   }
 
-  export type TimeSlotCreateManyEventInputEnvelope = {
-    data: TimeSlotCreateManyEventInput | TimeSlotCreateManyEventInput[]
+  export type CompanyTimeSlotCreateManyEventInputEnvelope = {
+    data: CompanyTimeSlotCreateManyEventInput | CompanyTimeSlotCreateManyEventInput[]
     skipDuplicates?: boolean
   }
 
@@ -21784,22 +23547,18 @@ export namespace Prisma {
     id?: string
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
     student: StudentProfileCreateNestedOneWithoutRegistrationsInput
-    timeSlot: TimeSlotCreateNestedOneWithoutRegistrationsInput
-    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+    bookings?: StudentSlotBookingCreateNestedManyWithoutRegistrationInput
   }
 
   export type StudentRegistrationUncheckedCreateWithoutEventInput = {
     id?: string
     studentId: string
-    timeSlotId: string
-    preferredCompanyId?: string | null
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
+    bookings?: StudentSlotBookingUncheckedCreateNestedManyWithoutRegistrationInput
   }
 
   export type StudentRegistrationCreateOrConnectWithoutEventInput = {
@@ -21868,31 +23627,20 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type TimeSlotUpsertWithWhereUniqueWithoutEventInput = {
-    where: TimeSlotWhereUniqueInput
-    update: XOR<TimeSlotUpdateWithoutEventInput, TimeSlotUncheckedUpdateWithoutEventInput>
-    create: XOR<TimeSlotCreateWithoutEventInput, TimeSlotUncheckedCreateWithoutEventInput>
+  export type CompanyTimeSlotUpsertWithWhereUniqueWithoutEventInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    update: XOR<CompanyTimeSlotUpdateWithoutEventInput, CompanyTimeSlotUncheckedUpdateWithoutEventInput>
+    create: XOR<CompanyTimeSlotCreateWithoutEventInput, CompanyTimeSlotUncheckedCreateWithoutEventInput>
   }
 
-  export type TimeSlotUpdateWithWhereUniqueWithoutEventInput = {
-    where: TimeSlotWhereUniqueInput
-    data: XOR<TimeSlotUpdateWithoutEventInput, TimeSlotUncheckedUpdateWithoutEventInput>
+  export type CompanyTimeSlotUpdateWithWhereUniqueWithoutEventInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    data: XOR<CompanyTimeSlotUpdateWithoutEventInput, CompanyTimeSlotUncheckedUpdateWithoutEventInput>
   }
 
-  export type TimeSlotUpdateManyWithWhereWithoutEventInput = {
-    where: TimeSlotScalarWhereInput
-    data: XOR<TimeSlotUpdateManyMutationInput, TimeSlotUncheckedUpdateManyWithoutEventInput>
-  }
-
-  export type TimeSlotScalarWhereInput = {
-    AND?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
-    OR?: TimeSlotScalarWhereInput[]
-    NOT?: TimeSlotScalarWhereInput | TimeSlotScalarWhereInput[]
-    id?: StringFilter<"TimeSlot"> | string
-    eventId?: StringFilter<"TimeSlot"> | string
-    label?: StringFilter<"TimeSlot"> | string
-    startsAt?: DateTimeFilter<"TimeSlot"> | Date | string
-    endsAt?: DateTimeFilter<"TimeSlot"> | Date | string
+  export type CompanyTimeSlotUpdateManyWithWhereWithoutEventInput = {
+    where: CompanyTimeSlotScalarWhereInput
+    data: XOR<CompanyTimeSlotUpdateManyMutationInput, CompanyTimeSlotUncheckedUpdateManyWithoutEventInput>
   }
 
   export type StudentRegistrationUpsertWithWhereUniqueWithoutEventInput = {
@@ -21949,6 +23697,15 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
@@ -21960,6 +23717,15 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
@@ -21970,36 +23736,46 @@ export namespace Prisma {
     create: XOR<EventCreateWithoutTimeSlotsInput, EventUncheckedCreateWithoutTimeSlotsInput>
   }
 
-  export type StudentRegistrationCreateWithoutTimeSlotInput = {
+  export type CompanyCreateWithoutTimeSlotsInput = {
     id?: string
-    resumeObjectKey?: string | null
-    resumeFileName?: string | null
-    consentAt?: Date | string | null
-    createdAt?: Date | string
-    event: EventCreateNestedOneWithoutRegistrationsInput
-    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
-    preferredCompany?: CompanyCreateNestedOneWithoutPreferredByInput
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
+    holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
   }
 
-  export type StudentRegistrationUncheckedCreateWithoutTimeSlotInput = {
+  export type CompanyUncheckedCreateWithoutTimeSlotsInput = {
     id?: string
-    eventId: string
-    studentId: string
-    preferredCompanyId?: string | null
-    resumeObjectKey?: string | null
-    resumeFileName?: string | null
-    consentAt?: Date | string | null
+    name: string
+    website?: string | null
+    emailDomain?: string | null
+    employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
+    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
+    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutTimeSlotsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutTimeSlotsInput, CompanyUncheckedCreateWithoutTimeSlotsInput>
+  }
+
+  export type StudentSlotBookingCreateWithoutSlotInput = {
+    id?: string
+    createdAt?: Date | string
+    registration: StudentRegistrationCreateNestedOneWithoutBookingsInput
+  }
+
+  export type StudentSlotBookingUncheckedCreateWithoutSlotInput = {
+    id?: string
+    registrationId: string
     createdAt?: Date | string
   }
 
-  export type StudentRegistrationCreateOrConnectWithoutTimeSlotInput = {
-    where: StudentRegistrationWhereUniqueInput
-    create: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput>
-  }
-
-  export type StudentRegistrationCreateManyTimeSlotInputEnvelope = {
-    data: StudentRegistrationCreateManyTimeSlotInput | StudentRegistrationCreateManyTimeSlotInput[]
-    skipDuplicates?: boolean
+  export type StudentSlotBookingCreateOrConnectWithoutSlotInput = {
+    where: StudentSlotBookingWhereUniqueInput
+    create: XOR<StudentSlotBookingCreateWithoutSlotInput, StudentSlotBookingUncheckedCreateWithoutSlotInput>
   }
 
   export type EventUpsertWithoutTimeSlotsInput = {
@@ -22019,6 +23795,15 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
@@ -22030,25 +23815,72 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
   }
 
-  export type StudentRegistrationUpsertWithWhereUniqueWithoutTimeSlotInput = {
-    where: StudentRegistrationWhereUniqueInput
-    update: XOR<StudentRegistrationUpdateWithoutTimeSlotInput, StudentRegistrationUncheckedUpdateWithoutTimeSlotInput>
-    create: XOR<StudentRegistrationCreateWithoutTimeSlotInput, StudentRegistrationUncheckedCreateWithoutTimeSlotInput>
+  export type CompanyUpsertWithoutTimeSlotsInput = {
+    update: XOR<CompanyUpdateWithoutTimeSlotsInput, CompanyUncheckedUpdateWithoutTimeSlotsInput>
+    create: XOR<CompanyCreateWithoutTimeSlotsInput, CompanyUncheckedCreateWithoutTimeSlotsInput>
+    where?: CompanyWhereInput
   }
 
-  export type StudentRegistrationUpdateWithWhereUniqueWithoutTimeSlotInput = {
-    where: StudentRegistrationWhereUniqueInput
-    data: XOR<StudentRegistrationUpdateWithoutTimeSlotInput, StudentRegistrationUncheckedUpdateWithoutTimeSlotInput>
+  export type CompanyUpdateToOneWithWhereWithoutTimeSlotsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutTimeSlotsInput, CompanyUncheckedUpdateWithoutTimeSlotsInput>
   }
 
-  export type StudentRegistrationUpdateManyWithWhereWithoutTimeSlotInput = {
-    where: StudentRegistrationScalarWhereInput
-    data: XOR<StudentRegistrationUpdateManyMutationInput, StudentRegistrationUncheckedUpdateManyWithoutTimeSlotInput>
+  export type CompanyUpdateWithoutTimeSlotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
+    holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutTimeSlotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
+    employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
+    holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
+    sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type StudentSlotBookingUpsertWithoutSlotInput = {
+    update: XOR<StudentSlotBookingUpdateWithoutSlotInput, StudentSlotBookingUncheckedUpdateWithoutSlotInput>
+    create: XOR<StudentSlotBookingCreateWithoutSlotInput, StudentSlotBookingUncheckedCreateWithoutSlotInput>
+    where?: StudentSlotBookingWhereInput
+  }
+
+  export type StudentSlotBookingUpdateToOneWithWhereWithoutSlotInput = {
+    where?: StudentSlotBookingWhereInput
+    data: XOR<StudentSlotBookingUpdateWithoutSlotInput, StudentSlotBookingUncheckedUpdateWithoutSlotInput>
+  }
+
+  export type StudentSlotBookingUpdateWithoutSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registration?: StudentRegistrationUpdateOneRequiredWithoutBookingsNestedInput
+  }
+
+  export type StudentSlotBookingUncheckedUpdateWithoutSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EventCreateWithoutRegistrationsInput = {
@@ -22057,7 +23889,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
   }
@@ -22068,7 +23909,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
   }
@@ -22099,50 +23949,26 @@ export namespace Prisma {
     create: XOR<StudentProfileCreateWithoutRegistrationsInput, StudentProfileUncheckedCreateWithoutRegistrationsInput>
   }
 
-  export type TimeSlotCreateWithoutRegistrationsInput = {
+  export type StudentSlotBookingCreateWithoutRegistrationInput = {
     id?: string
-    label: string
-    startsAt: Date | string
-    endsAt: Date | string
-    event: EventCreateNestedOneWithoutTimeSlotsInput
+    createdAt?: Date | string
+    slot: CompanyTimeSlotCreateNestedOneWithoutBookingInput
   }
 
-  export type TimeSlotUncheckedCreateWithoutRegistrationsInput = {
+  export type StudentSlotBookingUncheckedCreateWithoutRegistrationInput = {
     id?: string
-    eventId: string
-    label: string
-    startsAt: Date | string
-    endsAt: Date | string
+    slotId: string
+    createdAt?: Date | string
   }
 
-  export type TimeSlotCreateOrConnectWithoutRegistrationsInput = {
-    where: TimeSlotWhereUniqueInput
-    create: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
+  export type StudentSlotBookingCreateOrConnectWithoutRegistrationInput = {
+    where: StudentSlotBookingWhereUniqueInput
+    create: XOR<StudentSlotBookingCreateWithoutRegistrationInput, StudentSlotBookingUncheckedCreateWithoutRegistrationInput>
   }
 
-  export type CompanyCreateWithoutPreferredByInput = {
-    id?: string
-    name: string
-    website?: string | null
-    emailDomain?: string | null
-    employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
-    holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
-    sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
-  }
-
-  export type CompanyUncheckedCreateWithoutPreferredByInput = {
-    id?: string
-    name: string
-    website?: string | null
-    emailDomain?: string | null
-    employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
-    holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
-    sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
-  }
-
-  export type CompanyCreateOrConnectWithoutPreferredByInput = {
-    where: CompanyWhereUniqueInput
-    create: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
+  export type StudentSlotBookingCreateManyRegistrationInputEnvelope = {
+    data: StudentSlotBookingCreateManyRegistrationInput | StudentSlotBookingCreateManyRegistrationInput[]
+    skipDuplicates?: boolean
   }
 
   export type EventUpsertWithoutRegistrationsInput = {
@@ -22162,7 +23988,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
   }
@@ -22173,7 +24008,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
   }
@@ -22205,62 +24049,142 @@ export namespace Prisma {
     major?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type TimeSlotUpsertWithoutRegistrationsInput = {
-    update: XOR<TimeSlotUpdateWithoutRegistrationsInput, TimeSlotUncheckedUpdateWithoutRegistrationsInput>
-    create: XOR<TimeSlotCreateWithoutRegistrationsInput, TimeSlotUncheckedCreateWithoutRegistrationsInput>
-    where?: TimeSlotWhereInput
+  export type StudentSlotBookingUpsertWithWhereUniqueWithoutRegistrationInput = {
+    where: StudentSlotBookingWhereUniqueInput
+    update: XOR<StudentSlotBookingUpdateWithoutRegistrationInput, StudentSlotBookingUncheckedUpdateWithoutRegistrationInput>
+    create: XOR<StudentSlotBookingCreateWithoutRegistrationInput, StudentSlotBookingUncheckedCreateWithoutRegistrationInput>
   }
 
-  export type TimeSlotUpdateToOneWithWhereWithoutRegistrationsInput = {
-    where?: TimeSlotWhereInput
-    data: XOR<TimeSlotUpdateWithoutRegistrationsInput, TimeSlotUncheckedUpdateWithoutRegistrationsInput>
+  export type StudentSlotBookingUpdateWithWhereUniqueWithoutRegistrationInput = {
+    where: StudentSlotBookingWhereUniqueInput
+    data: XOR<StudentSlotBookingUpdateWithoutRegistrationInput, StudentSlotBookingUncheckedUpdateWithoutRegistrationInput>
   }
 
-  export type TimeSlotUpdateWithoutRegistrationsInput = {
+  export type StudentSlotBookingUpdateManyWithWhereWithoutRegistrationInput = {
+    where: StudentSlotBookingScalarWhereInput
+    data: XOR<StudentSlotBookingUpdateManyMutationInput, StudentSlotBookingUncheckedUpdateManyWithoutRegistrationInput>
+  }
+
+  export type StudentSlotBookingScalarWhereInput = {
+    AND?: StudentSlotBookingScalarWhereInput | StudentSlotBookingScalarWhereInput[]
+    OR?: StudentSlotBookingScalarWhereInput[]
+    NOT?: StudentSlotBookingScalarWhereInput | StudentSlotBookingScalarWhereInput[]
+    id?: StringFilter<"StudentSlotBooking"> | string
+    registrationId?: StringFilter<"StudentSlotBooking"> | string
+    slotId?: StringFilter<"StudentSlotBooking"> | string
+    createdAt?: DateTimeFilter<"StudentSlotBooking"> | Date | string
+  }
+
+  export type StudentRegistrationCreateWithoutBookingsInput = {
+    id?: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    student: StudentProfileCreateNestedOneWithoutRegistrationsInput
+  }
+
+  export type StudentRegistrationUncheckedCreateWithoutBookingsInput = {
+    id?: string
+    eventId: string
+    studentId: string
+    resumeObjectKey?: string | null
+    resumeFileName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type StudentRegistrationCreateOrConnectWithoutBookingsInput = {
+    where: StudentRegistrationWhereUniqueInput
+    create: XOR<StudentRegistrationCreateWithoutBookingsInput, StudentRegistrationUncheckedCreateWithoutBookingsInput>
+  }
+
+  export type CompanyTimeSlotCreateWithoutBookingInput = {
+    id?: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+    event: EventCreateNestedOneWithoutTimeSlotsInput
+    company: CompanyCreateNestedOneWithoutTimeSlotsInput
+  }
+
+  export type CompanyTimeSlotUncheckedCreateWithoutBookingInput = {
+    id?: string
+    eventId: string
+    companyId: string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
+  }
+
+  export type CompanyTimeSlotCreateOrConnectWithoutBookingInput = {
+    where: CompanyTimeSlotWhereUniqueInput
+    create: XOR<CompanyTimeSlotCreateWithoutBookingInput, CompanyTimeSlotUncheckedCreateWithoutBookingInput>
+  }
+
+  export type StudentRegistrationUpsertWithoutBookingsInput = {
+    update: XOR<StudentRegistrationUpdateWithoutBookingsInput, StudentRegistrationUncheckedUpdateWithoutBookingsInput>
+    create: XOR<StudentRegistrationCreateWithoutBookingsInput, StudentRegistrationUncheckedCreateWithoutBookingsInput>
+    where?: StudentRegistrationWhereInput
+  }
+
+  export type StudentRegistrationUpdateToOneWithWhereWithoutBookingsInput = {
+    where?: StudentRegistrationWhereInput
+    data: XOR<StudentRegistrationUpdateWithoutBookingsInput, StudentRegistrationUncheckedUpdateWithoutBookingsInput>
+  }
+
+  export type StudentRegistrationUpdateWithoutBookingsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    label?: StringFieldUpdateOperationsInput | string
-    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    event?: EventUpdateOneRequiredWithoutTimeSlotsNestedInput
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
   }
 
-  export type TimeSlotUncheckedUpdateWithoutRegistrationsInput = {
+  export type StudentRegistrationUncheckedUpdateWithoutBookingsInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
+    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyTimeSlotUpsertWithoutBookingInput = {
+    update: XOR<CompanyTimeSlotUpdateWithoutBookingInput, CompanyTimeSlotUncheckedUpdateWithoutBookingInput>
+    create: XOR<CompanyTimeSlotCreateWithoutBookingInput, CompanyTimeSlotUncheckedCreateWithoutBookingInput>
+    where?: CompanyTimeSlotWhereInput
+  }
+
+  export type CompanyTimeSlotUpdateToOneWithWhereWithoutBookingInput = {
+    where?: CompanyTimeSlotWhereInput
+    data: XOR<CompanyTimeSlotUpdateWithoutBookingInput, CompanyTimeSlotUncheckedUpdateWithoutBookingInput>
+  }
+
+  export type CompanyTimeSlotUpdateWithoutBookingInput = {
+    id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    event?: EventUpdateOneRequiredWithoutTimeSlotsNestedInput
+    company?: CompanyUpdateOneRequiredWithoutTimeSlotsNestedInput
   }
 
-  export type CompanyUpsertWithoutPreferredByInput = {
-    update: XOR<CompanyUpdateWithoutPreferredByInput, CompanyUncheckedUpdateWithoutPreferredByInput>
-    create: XOR<CompanyCreateWithoutPreferredByInput, CompanyUncheckedCreateWithoutPreferredByInput>
-    where?: CompanyWhereInput
-  }
-
-  export type CompanyUpdateToOneWithWhereWithoutPreferredByInput = {
-    where?: CompanyWhereInput
-    data: XOR<CompanyUpdateWithoutPreferredByInput, CompanyUncheckedUpdateWithoutPreferredByInput>
-  }
-
-  export type CompanyUpdateWithoutPreferredByInput = {
+  export type CompanyTimeSlotUncheckedUpdateWithoutBookingInput = {
     id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    website?: NullableStringFieldUpdateOperationsInput | string | null
-    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
-    employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
-    holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
-    sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
-  }
-
-  export type CompanyUncheckedUpdateWithoutPreferredByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    website?: NullableStringFieldUpdateOperationsInput | string | null
-    emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
-    employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
-    holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
-    sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
+    eventId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type EventCreateWithoutHoldsInput = {
@@ -22269,7 +24193,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipCreateNestedManyWithoutEventInput
   }
@@ -22280,7 +24213,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutEventInput
   }
@@ -22296,7 +24238,7 @@ export namespace Prisma {
     website?: string | null
     emailDomain?: string | null
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
-    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipCreateNestedManyWithoutCompanyInput
   }
 
@@ -22306,7 +24248,7 @@ export namespace Prisma {
     website?: string | null
     emailDomain?: string | null
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
-    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     sponsorships?: SponsorshipUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -22332,7 +24274,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutEventNestedInput
   }
@@ -22343,7 +24294,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutEventNestedInput
   }
@@ -22365,7 +24325,7 @@ export namespace Prisma {
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
-    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUpdateManyWithoutCompanyNestedInput
   }
 
@@ -22375,7 +24335,7 @@ export namespace Prisma {
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
-    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     sponsorships?: SponsorshipUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -22385,7 +24345,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldCreateNestedManyWithoutEventInput
   }
@@ -22396,7 +24365,16 @@ export namespace Prisma {
     startsAt?: Date | string | null
     endsAt?: Date | string | null
     totalTables: number
-    timeSlots?: TimeSlotUncheckedCreateNestedManyWithoutEventInput
+    studentRegistrationOpensAt?: Date | string | null
+    studentRegistrationClosesAt?: Date | string | null
+    studentRegistrationMode?: $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: Date | string | null
+    employerRegistrationClosesAt?: Date | string | null
+    employerRegistrationMode?: $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: number
+    slotWindowEndMinutes?: number
+    slotIntervalMinutes?: number
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutEventInput
     registrations?: StudentRegistrationUncheckedCreateNestedManyWithoutEventInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutEventInput
   }
@@ -22412,7 +24390,7 @@ export namespace Prisma {
     website?: string | null
     emailDomain?: string | null
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
-    preferredBy?: StudentRegistrationCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldCreateNestedManyWithoutCompanyInput
   }
 
@@ -22422,7 +24400,7 @@ export namespace Prisma {
     website?: string | null
     emailDomain?: string | null
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
-    preferredBy?: StudentRegistrationUncheckedCreateNestedManyWithoutPreferredCompanyInput
+    timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
     holds?: SponsorshipHoldUncheckedCreateNestedManyWithoutCompanyInput
   }
 
@@ -22448,7 +24426,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutEventNestedInput
   }
@@ -22459,7 +24446,16 @@ export namespace Prisma {
     startsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     totalTables?: IntFieldUpdateOperationsInput | number
-    timeSlots?: TimeSlotUncheckedUpdateManyWithoutEventNestedInput
+    studentRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    studentRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    employerRegistrationOpensAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationClosesAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerRegistrationMode?: EnumStudentRegistrationModeFieldUpdateOperationsInput | $Enums.StudentRegistrationMode
+    slotWindowStartMinutes?: IntFieldUpdateOperationsInput | number
+    slotWindowEndMinutes?: IntFieldUpdateOperationsInput | number
+    slotIntervalMinutes?: IntFieldUpdateOperationsInput | number
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutEventNestedInput
     registrations?: StudentRegistrationUncheckedUpdateManyWithoutEventNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutEventNestedInput
   }
@@ -22481,7 +24477,7 @@ export namespace Prisma {
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
-    preferredBy?: StudentRegistrationUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUpdateManyWithoutCompanyNestedInput
   }
 
@@ -22491,7 +24487,7 @@ export namespace Prisma {
     website?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
-    preferredBy?: StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyNestedInput
+    timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
     holds?: SponsorshipHoldUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
@@ -22609,11 +24605,8 @@ export namespace Prisma {
   export type StudentRegistrationCreateManyStudentInput = {
     id?: string
     eventId: string
-    timeSlotId: string
-    preferredCompanyId?: string | null
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -22621,32 +24614,25 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
-    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
-    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+    bookings?: StudentSlotBookingUpdateManyWithoutRegistrationNestedInput
   }
 
   export type StudentRegistrationUncheckedUpdateWithoutStudentInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookings?: StudentSlotBookingUncheckedUpdateManyWithoutRegistrationNestedInput
   }
 
   export type StudentRegistrationUncheckedUpdateManyWithoutStudentInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -22661,15 +24647,14 @@ export namespace Prisma {
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
 
-  export type StudentRegistrationCreateManyPreferredCompanyInput = {
+  export type CompanyTimeSlotCreateManyCompanyInput = {
     id?: string
     eventId: string
-    studentId: string
-    timeSlotId: string
-    resumeObjectKey?: string | null
-    resumeFileName?: string | null
-    consentAt?: Date | string | null
-    createdAt?: Date | string
+    label: string
+    startsAt: Date | string
+    endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
   }
 
   export type SponsorshipHoldCreateManyCompanyInput = {
@@ -22723,37 +24708,36 @@ export namespace Prisma {
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
-  export type StudentRegistrationUpdateWithoutPreferredCompanyInput = {
+  export type CompanyTimeSlotUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
-    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
-    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    event?: EventUpdateOneRequiredWithoutTimeSlotsNestedInput
+    booking?: StudentSlotBookingUpdateOneWithoutSlotNestedInput
   }
 
-  export type StudentRegistrationUncheckedUpdateWithoutPreferredCompanyInput = {
+  export type CompanyTimeSlotUncheckedUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
-    studentId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    booking?: StudentSlotBookingUncheckedUpdateOneWithoutSlotNestedInput
   }
 
-  export type StudentRegistrationUncheckedUpdateManyWithoutPreferredCompanyInput = {
+  export type CompanyTimeSlotUncheckedUpdateManyWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
-    studentId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type SponsorshipHoldUpdateWithoutCompanyInput = {
@@ -22810,21 +24794,21 @@ export namespace Prisma {
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type TimeSlotCreateManyEventInput = {
+  export type CompanyTimeSlotCreateManyEventInput = {
     id?: string
+    companyId: string
     label: string
     startsAt: Date | string
     endsAt: Date | string
+    slotKind?: $Enums.CompanySlotKind
+    adminBlockReason?: string | null
   }
 
   export type StudentRegistrationCreateManyEventInput = {
     id?: string
     studentId: string
-    timeSlotId: string
-    preferredCompanyId?: string | null
     resumeObjectKey?: string | null
     resumeFileName?: string | null
-    consentAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -22846,59 +24830,61 @@ export namespace Prisma {
     paidAt?: Date | string | null
   }
 
-  export type TimeSlotUpdateWithoutEventInput = {
+  export type CompanyTimeSlotUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    registrations?: StudentRegistrationUpdateManyWithoutTimeSlotNestedInput
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    company?: CompanyUpdateOneRequiredWithoutTimeSlotsNestedInput
+    booking?: StudentSlotBookingUpdateOneWithoutSlotNestedInput
   }
 
-  export type TimeSlotUncheckedUpdateWithoutEventInput = {
+  export type CompanyTimeSlotUncheckedUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    registrations?: StudentRegistrationUncheckedUpdateManyWithoutTimeSlotNestedInput
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    booking?: StudentSlotBookingUncheckedUpdateOneWithoutSlotNestedInput
   }
 
-  export type TimeSlotUncheckedUpdateManyWithoutEventInput = {
+  export type CompanyTimeSlotUncheckedUpdateManyWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slotKind?: EnumCompanySlotKindFieldUpdateOperationsInput | $Enums.CompanySlotKind
+    adminBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StudentRegistrationUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
-    timeSlot?: TimeSlotUpdateOneRequiredWithoutRegistrationsNestedInput
-    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+    bookings?: StudentSlotBookingUpdateManyWithoutRegistrationNestedInput
   }
 
   export type StudentRegistrationUncheckedUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookings?: StudentSlotBookingUncheckedUpdateManyWithoutRegistrationNestedInput
   }
 
   export type StudentRegistrationUncheckedUpdateManyWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: StringFieldUpdateOperationsInput | string
-    timeSlotId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
     resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -22956,47 +24942,27 @@ export namespace Prisma {
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type StudentRegistrationCreateManyTimeSlotInput = {
+  export type StudentSlotBookingCreateManyRegistrationInput = {
     id?: string
-    eventId: string
-    studentId: string
-    preferredCompanyId?: string | null
-    resumeObjectKey?: string | null
-    resumeFileName?: string | null
-    consentAt?: Date | string | null
+    slotId: string
     createdAt?: Date | string
   }
 
-  export type StudentRegistrationUpdateWithoutTimeSlotInput = {
+  export type StudentSlotBookingUpdateWithoutRegistrationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
-    student?: StudentProfileUpdateOneRequiredWithoutRegistrationsNestedInput
-    preferredCompany?: CompanyUpdateOneWithoutPreferredByNestedInput
+    slot?: CompanyTimeSlotUpdateOneRequiredWithoutBookingNestedInput
   }
 
-  export type StudentRegistrationUncheckedUpdateWithoutTimeSlotInput = {
+  export type StudentSlotBookingUncheckedUpdateWithoutRegistrationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    eventId?: StringFieldUpdateOperationsInput | string
-    studentId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    slotId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type StudentRegistrationUncheckedUpdateManyWithoutTimeSlotInput = {
+  export type StudentSlotBookingUncheckedUpdateManyWithoutRegistrationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    eventId?: StringFieldUpdateOperationsInput | string
-    studentId?: StringFieldUpdateOperationsInput | string
-    preferredCompanyId?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
-    resumeFileName?: NullableStringFieldUpdateOperationsInput | string | null
-    consentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    slotId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

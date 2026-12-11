@@ -200,26 +200,42 @@ exports.Prisma.EventScalarFieldEnum = {
   name: 'name',
   startsAt: 'startsAt',
   endsAt: 'endsAt',
-  totalTables: 'totalTables'
+  totalTables: 'totalTables',
+  studentRegistrationOpensAt: 'studentRegistrationOpensAt',
+  studentRegistrationClosesAt: 'studentRegistrationClosesAt',
+  studentRegistrationMode: 'studentRegistrationMode',
+  employerRegistrationOpensAt: 'employerRegistrationOpensAt',
+  employerRegistrationClosesAt: 'employerRegistrationClosesAt',
+  employerRegistrationMode: 'employerRegistrationMode',
+  slotWindowStartMinutes: 'slotWindowStartMinutes',
+  slotWindowEndMinutes: 'slotWindowEndMinutes',
+  slotIntervalMinutes: 'slotIntervalMinutes'
 };
 
-exports.Prisma.TimeSlotScalarFieldEnum = {
+exports.Prisma.CompanyTimeSlotScalarFieldEnum = {
   id: 'id',
   eventId: 'eventId',
+  companyId: 'companyId',
   label: 'label',
   startsAt: 'startsAt',
-  endsAt: 'endsAt'
+  endsAt: 'endsAt',
+  slotKind: 'slotKind',
+  adminBlockReason: 'adminBlockReason'
 };
 
 exports.Prisma.StudentRegistrationScalarFieldEnum = {
   id: 'id',
   eventId: 'eventId',
   studentId: 'studentId',
-  timeSlotId: 'timeSlotId',
-  preferredCompanyId: 'preferredCompanyId',
   resumeObjectKey: 'resumeObjectKey',
   resumeFileName: 'resumeFileName',
-  consentAt: 'consentAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.StudentSlotBookingScalarFieldEnum = {
+  id: 'id',
+  registrationId: 'registrationId',
+  slotId: 'slotId',
   createdAt: 'createdAt'
 };
 
@@ -263,6 +279,17 @@ exports.Role = exports.$Enums.Role = {
   ADMIN: 'ADMIN'
 };
 
+exports.StudentRegistrationMode = exports.$Enums.StudentRegistrationMode = {
+  AUTO: 'AUTO',
+  FORCE_OPEN: 'FORCE_OPEN',
+  FORCE_CLOSED: 'FORCE_CLOSED'
+};
+
+exports.CompanySlotKind = exports.$Enums.CompanySlotKind = {
+  BOOKABLE: 'BOOKABLE',
+  BREAK: 'BREAK'
+};
+
 exports.SponsorshipTier = exports.$Enums.SponsorshipTier = {
   SILVER: 'SILVER',
   GOLD: 'GOLD',
@@ -285,8 +312,9 @@ exports.Prisma.ModelName = {
   EmployerProfile: 'EmployerProfile',
   Company: 'Company',
   Event: 'Event',
-  TimeSlot: 'TimeSlot',
+  CompanyTimeSlot: 'CompanyTimeSlot',
   StudentRegistration: 'StudentRegistration',
+  StudentSlotBooking: 'StudentSlotBooking',
   SponsorshipHold: 'SponsorshipHold',
   Sponsorship: 'Sponsorship'
 };
