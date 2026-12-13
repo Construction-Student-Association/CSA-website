@@ -9,18 +9,47 @@ import { navGroups, type NavLink } from "@/app/_data/site";
 
 type AuthNavButtonProps = { size?: "sm" | "md" };
 
+function roleLabel(role: string | undefined) {
+  if (role === "EMPLOYER") return "employer";
+  if (role === "STUDENT") return "student";
+  if (role === "ADMIN") return "admin";
+  return "user";
+}
+
 function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
   const { data: session, status } = useSession();
 
   if (status === "authenticated" && session?.user) {
+    const who = session.user.name?.trim();
+    const kind = roleLabel(session.user.role);
+
+    if (!who) {
+      return (
+        <Button
+          type="button"
+          size={size}
+          onClick={() => void signOut({ callbackUrl: "/" })}
+        >
+          Log out
+        </Button>
+      );
+    }
+
     return (
-      <Button
-        type="button"
-        size={size}
-        onClick={() => void signOut({ callbackUrl: "/" })}
-      >
-        Log out
-      </Button>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p className="max-w-[16rem] text-left text-[0.8rem] leading-snug text-steel sm:max-w-[20rem] sm:text-[0.85rem]">
+          Logged in as:{" "}
+          <span className="font-semibold text-ink">{who}</span>{" "}
+          <span className="text-muted-light">({kind})</span>
+        </p>
+        <Button
+          type="button"
+          size={size}
+          onClick={() => void signOut({ callbackUrl: "/" })}
+        >
+          Log out
+        </Button>
+      </div>
     );
   }
 
@@ -31,7 +60,20 @@ function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
   );
 }
 
-const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+const isActive = (pathname: string, href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
+
+/** Registration shares the /construction-connections prefix with Sponsors. */
+const isChildActive = (pathname: string, href: string) => {
+  if (href === "/construction-connections") {
+    return (
+      pathname === "/construction-connections" ||
+      (pathname.startsWith("/construction-connections/") &&
+        !pathname.startsWith("/construction-connections/sponsors"))
+    );
+  }
+  return isActive(pathname, href);
+};
 
 const tap = "[-webkit-tap-highlight-color:transparent]";
 
@@ -105,22 +147,43 @@ export default function NavBar() {
                   key={g.label}
                   className="group/item relative can-hover:after:absolute can-hover:after:inset-x-0 can-hover:after:top-full can-hover:after:h-[0.6rem]"
                 >
-                  <button
-                    type="button"
-                    className={`${topLink} ${topLinkState(groupActive(g.children))}`}
-                    aria-expanded={sub === i}
-                    aria-controls={`nb-sub-${i}`}
-                    onClick={() => setSub((s) => (s === i ? null : i))}
+                  <div
+                    className={`${topLink} ${topLinkState(
+                      groupActive(g.children) ||
+                        (!!g.href && isActive(pathname, g.href)),
+                    )}`}
                   >
-                    {g.label}
-                    <svg
-                      className={`size-3 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.8] transition-transform duration-120 ease-snap ${sub === i ? "rotate-180" : ""}`}
-                      viewBox="0 0 12 12"
-                      aria-hidden="true"
+                    {g.href ? (
+                      <Link href={g.href} className="inline-flex items-center">
+                        {g.label}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-expanded={sub === i}
+                        aria-controls={`nb-sub-${i}`}
+                        onClick={() => setSub((s) => (s === i ? null : i))}
+                      >
+                        {g.label}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="inline-grid place-items-center"
+                      aria-expanded={sub === i}
+                      aria-controls={`nb-sub-${i}`}
+                      aria-label={`${g.label} menu`}
+                      onClick={() => setSub((s) => (s === i ? null : i))}
                     >
-                      <path d="M2.5 4.5 6 8l3.5-3.5" />
-                    </svg>
-                  </button>
+                      <svg
+                        className={`size-3 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.8] transition-transform duration-120 ease-snap ${sub === i ? "rotate-180" : ""}`}
+                        viewBox="0 0 12 12"
+                        aria-hidden="true"
+                      >
+                        <path d="M2.5 4.5 6 8l3.5-3.5" />
+                      </svg>
+                    </button>
+                  </div>
                   {/* Dropdowns grow out of the item that opened them */}
                   <ul
                     id={`nb-sub-${i}`}
@@ -131,11 +194,13 @@ export default function NavBar() {
                     }`}
                   >
                     {g.children.map((c) => (
-                      <li key={c.href}>
+                      <li key={`${c.label}-${c.href}`}>
                         <Link
                           href={c.href}
                           className={`block rounded-lg px-3 py-[0.6rem] font-medium whitespace-nowrap transition-colors duration-200 ease-out hover:bg-bp/7 ${tap} ${
-                            isActive(pathname, c.href) ? "text-csa-red-dark" : ""
+                            isChildActive(pathname, c.href)
+                              ? "text-csa-red-dark"
+                              : ""
                           }`}
                         >
                           {c.label}
@@ -191,13 +256,32 @@ export default function NavBar() {
           {navGroups.map((g) =>
             "children" in g ? (
               <div key={g.label} className="border-b border-[#e2e7ea] pt-[0.85rem] pb-[0.6rem]">
-                <p className="mb-1 text-[0.85rem] font-semibold text-muted-light">{g.label}</p>
+                {g.href ? (
+                  <Link
+                    href={g.href}
+                    className={`mb-1 block text-[0.85rem] font-semibold ${
+                      isActive(pathname, g.href)
+                        ? "text-csa-red-dark"
+                        : "text-muted-light"
+                    }`}
+                  >
+                    {g.label}
+                  </Link>
+                ) : (
+                  <p className="mb-1 text-[0.85rem] font-semibold text-muted-light">
+                    {g.label}
+                  </p>
+                )}
                 <ul className="columns-2 gap-x-4">
                   {g.children.map((c) => (
-                    <li key={c.href} className="break-inside-avoid">
+                    <li key={`${c.label}-${c.href}`} className="break-inside-avoid">
                       <Link
                         href={c.href}
-                        className={`block py-2 text-[1.02rem] font-medium ${isActive(pathname, c.href) ? "text-csa-red-dark" : ""}`}
+                        className={`block py-2 text-[1.02rem] font-medium ${
+                          isChildActive(pathname, c.href)
+                            ? "text-csa-red-dark"
+                            : ""
+                        }`}
                       >
                         {c.label}
                       </Link>

@@ -4,9 +4,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 
+import CompanyLogoField from "@/app/construction-connections/employer/_components/company-logo-field";
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
 import { Card, H2, Section } from "@/app/_components/ui";
+import {
+  COMPANY_DESCRIPTION_MIN_CHARS,
+  companyDescriptionHelpText,
+  companyDescriptionStatus,
+} from "@/lib/company-description";
+import { PLATINUM_REP_NOTE } from "@/lib/employer-representatives";
 import { SEEKING_FOR, SEEKING_MAJORS } from "@/data/employer-options";
 import { api } from "@/trpc/react";
 
@@ -30,9 +37,14 @@ export default function EmployerOnboardingPage() {
   });
 
   const [companyName, setCompanyName] = useState("");
+  const [website, setWebsite] = useState("");
+  const [description, setDescription] = useState("");
+  const [logoObjectKey, setLogoObjectKey] = useState("");
   const [phone, setPhone] = useState("");
   const [representative1, setRepresentative1] = useState("");
   const [representative2, setRepresentative2] = useState("");
+  const [representative3, setRepresentative3] = useState("");
+  const [representative4, setRepresentative4] = useState("");
   const [seekingMajors, setSeekingMajors] = useState<string[]>([]);
   const [seekingFor, setSeekingFor] = useState<string[]>([]);
 
@@ -63,6 +75,8 @@ export default function EmployerOnboardingPage() {
     );
   }
 
+  const descStatus = companyDescriptionStatus(description);
+
   return (
     <>
       <PageHero title="Employer Registration" />
@@ -77,11 +91,18 @@ export default function EmployerOnboardingPage() {
             className="mt-4 flex max-w-xl flex-col gap-5"
             onSubmit={(e) => {
               e.preventDefault();
+              if (!logoObjectKey) return;
+              if (descStatus.tooShort || descStatus.tooLong) return;
               complete.mutate({
                 companyName,
+                website,
+                description,
+                logoObjectKey,
                 phone,
                 representative1,
                 representative2: representative2 || undefined,
+                representative3: representative3 || undefined,
+                representative4: representative4 || undefined,
                 seekingMajors,
                 seekingFor,
               });
@@ -99,6 +120,47 @@ export default function EmployerOnboardingPage() {
             </label>
 
             <label className="flex flex-col gap-1">
+              Company website
+              <span className={helpClass}>Public company site linked from the sponsors page.</span>
+              <input
+                required
+                type="text"
+                inputMode="url"
+                placeholder="https://www.example.com"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                className={fieldClass}
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              Company description
+              <span className={helpClass}>{companyDescriptionHelpText()}</span>
+              <textarea
+                required
+                rows={5}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className={fieldClass}
+                aria-invalid={descStatus.tooLong || descStatus.tooShort}
+              />
+              <span
+                className={
+                  descStatus.tooLong || descStatus.tooShort
+                    ? "text-sm text-csa-red"
+                    : helpClass
+                }
+              >
+                {descStatus.message}
+              </span>
+            </label>
+
+            <CompanyLogoField
+              logoObjectKey={logoObjectKey || null}
+              onUploaded={setLogoObjectKey}
+            />
+
+            <label className="flex flex-col gap-1">
               Phone
               <span className={helpClass}>Best number for day-of coordination.</span>
               <input
@@ -110,26 +172,42 @@ export default function EmployerOnboardingPage() {
               />
             </label>
 
-            <label className="flex flex-col gap-1">
-              Company Representative 1
-              <span className={helpClass}>Primary representative attending the event.</span>
-              <input
-                required
-                value={representative1}
-                onChange={(e) => setRepresentative1(e.target.value)}
-                className={fieldClass}
-              />
-            </label>
-
-            <label className="flex flex-col gap-1">
-              Company Representative 2
-              <span className={helpClass}>Optional second representative.</span>
-              <input
-                value={representative2}
-                onChange={(e) => setRepresentative2(e.target.value)}
-                className={fieldClass}
-              />
-            </label>
+            <fieldset className="flex flex-col gap-3">
+              <legend className="font-semibold text-steel-dark">
+                Company representatives
+              </legend>
+              <span className={helpClass}>{PLATINUM_REP_NOTE}</span>
+              {[1, 2, 3, 4].map((n) => {
+                const value =
+                  n === 1
+                    ? representative1
+                    : n === 2
+                      ? representative2
+                      : n === 3
+                        ? representative3
+                        : representative4;
+                const setValue =
+                  n === 1
+                    ? setRepresentative1
+                    : n === 2
+                      ? setRepresentative2
+                      : n === 3
+                        ? setRepresentative3
+                        : setRepresentative4;
+                return (
+                  <label key={n} className="flex flex-col gap-1">
+                    Representative {n}
+                    {n === 1 ? " (required)" : " (optional)"}
+                    <input
+                      required={n === 1}
+                      value={value}
+                      onChange={(e) => setValue(e.target.value)}
+                      className={fieldClass}
+                    />
+                  </label>
+                );
+              })}
+            </fieldset>
 
             <fieldset className="flex flex-col gap-2">
               <legend className="font-semibold text-steel-dark">Seeking students studying</legend>
@@ -165,8 +243,17 @@ export default function EmployerOnboardingPage() {
               <p className="text-csa-red">{complete.error.message}</p>
             )}
 
-            <Button type="submit" disabled={complete.isPending}>
-                {complete.isPending ? "Saving…" : "Continue to sponsorship"}
+            <Button
+              type="submit"
+              disabled={
+                complete.isPending ||
+                !logoObjectKey ||
+                descStatus.tooShort ||
+                descStatus.tooLong ||
+                descStatus.chars < COMPANY_DESCRIPTION_MIN_CHARS
+              }
+            >
+              {complete.isPending ? "Saving…" : "Continue to sponsorship"}
             </Button>
           </form>
         </Card>

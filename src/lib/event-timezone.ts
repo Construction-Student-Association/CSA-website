@@ -12,6 +12,11 @@ const dateTimeFmt = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
+const timeFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: EVENT_TIME_ZONE,
+  timeStyle: "short",
+});
+
 const wallPartsFmt = new Intl.DateTimeFormat("en-US", {
   timeZone: EVENT_TIME_ZONE,
   year: "numeric",
@@ -85,6 +90,26 @@ export function formatEventDateTime(d: Date | null | undefined) {
   return `${dateTimeFmt.format(d)} ET`;
 }
 
+export function formatEventTime(d: Date | null | undefined) {
+  if (!d) return null;
+  return `${timeFmt.format(d)} ET`;
+}
+
+export function formatEventTimeRange(
+  startsAt: Date | null | undefined,
+  endsAt: Date | null | undefined,
+) {
+  if (!startsAt || !endsAt) return null;
+  return `${timeFmt.format(startsAt)} – ${timeFmt.format(endsAt)} ET`;
+}
+
+/** Same month/day next calendar year in Eastern (for offseason messaging). */
+export function nextAnnualEventDate(d: Date | null | undefined): Date | null {
+  if (!d) return null;
+  const w = getEasternWallParts(d);
+  return easternWallTimeToUtc(w.year + 1, w.month, w.day, 12, 0);
+}
+
 export function formatRegistrationWindowLabel(
   open: Date | null | undefined,
   close: Date | null | undefined,
@@ -95,4 +120,21 @@ export function formatRegistrationWindowLabel(
   if (open) return `Opens ${formatEventDateTime(open)}`;
   if (close) return `Closes ${formatEventDateTime(close)}`;
   return "Not scheduled yet";
+}
+
+/** User-facing sentence for landing hero registration panels. */
+export function formatRegistrationOpenDescription(
+  open: Date | null | undefined,
+  close: Date | null | undefined,
+) {
+  if (open && close) {
+    return `Registration is open from ${formatEventDateTime(open)} to ${formatEventDateTime(close)}.`;
+  }
+  if (open) {
+    return `Registration opens ${formatEventDateTime(open)}.`;
+  }
+  if (close) {
+    return `Registration closes ${formatEventDateTime(close)}.`;
+  }
+  return "Registration dates are not scheduled yet.";
 }

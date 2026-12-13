@@ -184,6 +184,8 @@ exports.Prisma.EmployerProfileScalarFieldEnum = {
   contactEmail: 'contactEmail',
   representative1: 'representative1',
   representative2: 'representative2',
+  representative3: 'representative3',
+  representative4: 'representative4',
   seekingMajors: 'seekingMajors',
   seekingFor: 'seekingFor'
 };
@@ -192,6 +194,8 @@ exports.Prisma.CompanyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   website: 'website',
+  description: 'description',
+  logoObjectKey: 'logoObjectKey',
   emailDomain: 'emailDomain',
   approvalStatus: 'approvalStatus'
 };
@@ -223,6 +227,7 @@ exports.Prisma.CompanyTimeSlotScalarFieldEnum = {
   id: 'id',
   eventId: 'eventId',
   companyId: 'companyId',
+  tableNumber: 'tableNumber',
   label: 'label',
   startsAt: 'startsAt',
   endsAt: 'endsAt',

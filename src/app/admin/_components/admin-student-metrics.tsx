@@ -16,6 +16,17 @@ export default function AdminStudentMetrics() {
     );
   }
 
+  if (metrics.isError) {
+    return (
+      <Card>
+        <H2>Event overview</H2>
+        <p className="mt-2 text-sm text-csa-red" role="alert">
+          Couldn’t load metrics: {metrics.error.message}
+        </p>
+      </Card>
+    );
+  }
+
   if (!metrics.data) return null;
 
   const m = metrics.data;

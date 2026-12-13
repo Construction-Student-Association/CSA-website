@@ -21,10 +21,7 @@ const whatToWear = [
 
 export default function ConnectionsPrepare() {
   return (
-    <div
-      id="prepare"
-      className="scroll-mt-24 rounded-2xl border border-dashed border-line bg-mist/30 p-6 md:p-10"
-    >
+    <div id="prepare" className="scroll-mt-24">
       <p className="font-head text-xs font-bold tracking-[0.12em] text-csa-red uppercase">
         How to prepare
       </p>

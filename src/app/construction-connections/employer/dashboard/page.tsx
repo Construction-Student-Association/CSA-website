@@ -8,6 +8,7 @@ import EmployerProfileForm from "@/app/construction-connections/employer/employe
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
 import { Card, H2, H3, Section } from "@/app/_components/ui";
+import { companyLogoUrl } from "@/lib/company-website";
 import { api } from "@/trpc/react";
 
 type SponsorshipTier = "SILVER" | "GOLD" | "PLATINUM";
@@ -136,10 +137,17 @@ export default function EmployerDashboardPage() {
 
   const { employer, event, hold, sponsorship, tiers } = dash.data;
 
+  const logoBackgroundSrc = employer.company.logoObjectKey
+    ? `${companyLogoUrl(employer.company.id)}?v=${encodeURIComponent(employer.company.logoObjectKey)}`
+    : null;
+
   if (editingProfile) {
     return (
       <>
-        <PageHero title="Edit your information" />
+        <PageHero
+          title="Edit your information"
+          backgroundSrc={logoBackgroundSrc}
+        />
         <EmployerProfileForm onDone={() => setEditingProfile(false)} />
       </>
     );
@@ -147,7 +155,10 @@ export default function EmployerDashboardPage() {
 
   return (
     <>
-      <PageHero title="Employer dashboard" />
+      <PageHero
+        title="Employer dashboard"
+        backgroundSrc={logoBackgroundSrc}
+      />
       <Section className="flex flex-col gap-5">
         <Card>
           <H2>{employer.company.name}</H2>
@@ -188,25 +199,99 @@ export default function EmployerDashboardPage() {
               <p className="text-csa-red">{resumes.error.message}</p>
             )}
 
-            {resumes.data && (
+            {resumes.data && (() => {
+              const resumeData = resumes.data;
+              const tableCount = resumeData.tableCount ?? 1;
+              const tableNumbers = Array.from(
+                { length: tableCount },
+                (_, i) => i + 1,
+              );
+              return (
               <>
-                <div className="mb-4">
+                <div className="mb-4 flex flex-wrap gap-2">
                   <Button
                     type="button"
-                    disabled={resumes.data.resumes.length === 0}
+                    disabled={resumeData.resumes.length === 0}
                     onClick={() => {
                       window.location.href = "/api/resumes/download-all";
                     }}
                   >
-                    Download all
+                    Download all resumes
                   </Button>
+                  {tableCount > 1 &&
+                    tableNumbers.map((tableNumber) => (
+                      <Button
+                        key={tableNumber}
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        disabled={
+                          resumeData.resumes.filter((r) =>
+                            r.tableNumbers.includes(tableNumber),
+                          ).length === 0
+                        }
+                        onClick={() => {
+                          window.location.href = `/api/resumes/download-all?table=${tableNumber}`;
+                        }}
+                      >
+                        Table {tableNumber} (ZIP)
+                      </Button>
+                    ))}
                 </div>
 
-                {resumes.data.resumes.length === 0 ? (
+                {resumeData.resumes.length === 0 ? (
                   <p className="text-steel">No resumes available yet.</p>
+                ) : tableCount > 1 ? (
+                  <div className="flex flex-col gap-8">
+                    {tableNumbers.map((tableNumber) => {
+                      const tableResumes = resumeData.resumes.filter((r) =>
+                        r.tableNumbers.includes(tableNumber),
+                      );
+                      return (
+                        <div key={tableNumber}>
+                          <H3>Table {tableNumber}</H3>
+                          {tableResumes.length === 0 ? (
+                            <p className="mt-2 text-sm text-steel">
+                              No students booked at this table yet.
+                            </p>
+                          ) : (
+                            <ul className="mt-2 divide-y divide-line">
+                              {tableResumes.map((r) => (
+                                <li
+                                  key={`${tableNumber}-${r.id}`}
+                                  className="flex flex-wrap items-center justify-between gap-3 py-3"
+                                >
+                                  <div>
+                                    <p className="font-semibold text-steel-dark">
+                                      {r.fullName}
+                                    </p>
+                                    <p className="text-sm text-steel">
+                                      {[r.major, r.gradYear, r.timeSlotLabel]
+                                        .filter(Boolean)
+                                        .join(" · ")}
+                                    </p>
+                                  </div>
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="ghost"
+                                    onClick={() => {
+                                      window.location.href = `/api/resumes/${r.id}`;
+                                    }}
+                                  >
+                                    Download
+                                  </Button>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 ) : (
                   <ul className="divide-y divide-line">
-                    {resumes.data.resumes.map((r) => (
+                    {resumeData.resumes.map((r) => (
                       <li
                         key={r.id}
                         className="flex flex-wrap items-center justify-between gap-3 py-3"
@@ -236,7 +321,8 @@ export default function EmployerDashboardPage() {
                   </ul>
                 )}
               </>
-            )}
+              );
+            })()}
           </Card>
         ) : hold ? (
           <Card>

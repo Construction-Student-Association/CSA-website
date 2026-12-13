@@ -1,7 +1,9 @@
 /** Matches company slot length in event.ts */
 export const SLOT_LENGTH_MINUTES = 8;
 
-/** 30-minute windows for filtering (UTC clock on event day). */
+import { getEasternWallParts } from "@/lib/event-timezone";
+
+/** 30-minute windows for filtering (Eastern wall clock on event day). */
 export const TIME_FILTER_BLOCKS = [
   {
     id: "13:00-13:30",
@@ -41,20 +43,21 @@ export const TIME_FILTER_BLOCKS = [
   },
 ] as const;
 
-export function utcMinutesFromMidnight(d: Date) {
-  return d.getUTCHours() * 60 + d.getUTCMinutes();
+export function easternMinutesFromMidnight(d: Date) {
+  const w = getEasternWallParts(d);
+  return w.hour * 60 + w.minute;
 }
 
-/** Slot must start and end inside the window (no overtime past window end). */
-export function slotFullyInsideWindow(
+/** Slot overlaps the filter window (any bookable time inside the block counts). */
+export function slotOverlapsWindow(
   startsAt: Date,
   endsAt: Date,
   windowStartMinutes: number,
   windowEndMinutes: number,
 ) {
-  const start = utcMinutesFromMidnight(startsAt);
-  const end = utcMinutesFromMidnight(endsAt);
-  return start >= windowStartMinutes && end <= windowEndMinutes;
+  const start = easternMinutesFromMidnight(startsAt);
+  const end = easternMinutesFromMidnight(endsAt);
+  return start < windowEndMinutes && end > windowStartMinutes;
 }
 
 export function slotMatchesTimeFilters(
@@ -66,7 +69,7 @@ export function slotMatchesTimeFilters(
   return activeWindowIds.some((id) => {
     const block = TIME_FILTER_BLOCKS.find((b) => b.id === id);
     if (!block) return false;
-    return slotFullyInsideWindow(
+    return slotOverlapsWindow(
       startsAt,
       endsAt,
       block.startMinutes,

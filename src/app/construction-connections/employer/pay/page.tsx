@@ -156,7 +156,7 @@ export default function EmployerPayPage() {
     let cancelled = false;
     const holdId = dash.data.hold.id;
 
-    (async () => {
+    void (async () => {
       try {
         setUiError(null);
         setSquareReady(false);
@@ -204,7 +204,7 @@ export default function EmployerPayPage() {
       })();
       void holdId;
     };
-  }, [dash.data?.hold?.id, expired, busy]);
+  }, [dash.data?.hold, expired, busy]);
 
   if (status === "loading" || dash.isLoading) {
     return (
@@ -283,7 +283,7 @@ export default function EmployerPayPage() {
 
           <div id="card-container" className="mb-4 min-h-[90px]" />
 
-          {(uiError || createPayment.error) && (
+          {(uiError ?? createPayment.error) && (
             <p className="mb-3 text-csa-red">
               {uiError ?? createPayment.error?.message}
             </p>

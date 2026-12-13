@@ -14,7 +14,9 @@ const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.ge
 const byDate = new Map<string, CalendarEvent[]>();
 events.forEach((e) => byDate.set(e.date, [...(byDate.get(e.date) ?? []), e]));
 
-const subscribe = () => () => {};
+const subscribe = () => {
+  return () => undefined;
+};
 
 function monthWeeks(y: number, m: number) {
   const lead = new Date(y, m, 1).getDay();
@@ -36,7 +38,9 @@ export default function Calendar() {
     return <div className="min-h-[26rem] rounded-2xl border border-line bg-white" aria-busy="true" />;
   }
 
-  const [ty, tm] = todayIso.split("-").map(Number);
+  const [tyRaw, tmRaw] = todayIso.split("-").map(Number);
+  const ty = tyRaw ?? 1970;
+  const tm = tmRaw ?? 1;
   const cursor = new Date(ty, tm - 1 + offset, 1);
   const weeks = monthWeeks(cursor.getFullYear(), cursor.getMonth());
   const monthEvents = weeks

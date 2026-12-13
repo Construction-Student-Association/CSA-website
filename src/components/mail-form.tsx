@@ -40,7 +40,13 @@ export default function MailForm({
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const body = fields.map((f) => `${f.label}: ${data.get(f.name) ?? ""}`).join("\n\n");
+    const body = fields
+      .map((f) => {
+        const value = data.get(f.name);
+        const text = typeof value === "string" ? value : "";
+        return `${f.label}: ${text}`;
+      })
+      .join("\n\n");
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
@@ -71,7 +77,7 @@ export default function MailForm({
             <input
               id={`f-${f.name}`}
               name={f.name}
-              type={f.type || "text"}
+              type={f.type ?? "text"}
               autoComplete={f.autoComplete}
               required={f.required !== false}
               className={control}

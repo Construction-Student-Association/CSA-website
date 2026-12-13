@@ -45,18 +45,22 @@ export function resumeListWhere(
   eventId: string,
   companyId: string,
   tier: SponsorshipTier,
+  tableNumber?: number,
 ): Prisma.StudentRegistrationWhereInput {
   const base: Prisma.StudentRegistrationWhereInput = {
     eventId,
     resumeObjectKey: { not: null },
   };
 
-  if (tier === "SILVER") {
+  if (tier === "SILVER" || tableNumber != null) {
     return {
       ...base,
       bookings: {
         some: {
-          slot: { companyId },
+          slot: {
+            companyId,
+            ...(tableNumber != null ? { tableNumber } : {}),
+          },
         },
       },
     };

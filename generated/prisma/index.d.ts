@@ -8995,6 +8995,8 @@ export namespace Prisma {
     contactEmail: string | null
     representative1: string | null
     representative2: string | null
+    representative3: string | null
+    representative4: string | null
   }
 
   export type EmployerProfileMaxAggregateOutputType = {
@@ -9005,6 +9007,8 @@ export namespace Prisma {
     contactEmail: string | null
     representative1: string | null
     representative2: string | null
+    representative3: string | null
+    representative4: string | null
   }
 
   export type EmployerProfileCountAggregateOutputType = {
@@ -9015,6 +9019,8 @@ export namespace Prisma {
     contactEmail: number
     representative1: number
     representative2: number
+    representative3: number
+    representative4: number
     seekingMajors: number
     seekingFor: number
     _all: number
@@ -9029,6 +9035,8 @@ export namespace Prisma {
     contactEmail?: true
     representative1?: true
     representative2?: true
+    representative3?: true
+    representative4?: true
   }
 
   export type EmployerProfileMaxAggregateInputType = {
@@ -9039,6 +9047,8 @@ export namespace Prisma {
     contactEmail?: true
     representative1?: true
     representative2?: true
+    representative3?: true
+    representative4?: true
   }
 
   export type EmployerProfileCountAggregateInputType = {
@@ -9049,6 +9059,8 @@ export namespace Prisma {
     contactEmail?: true
     representative1?: true
     representative2?: true
+    representative3?: true
+    representative4?: true
     seekingMajors?: true
     seekingFor?: true
     _all?: true
@@ -9134,6 +9146,8 @@ export namespace Prisma {
     contactEmail: string | null
     representative1: string
     representative2: string | null
+    representative3: string | null
+    representative4: string | null
     seekingMajors: string[]
     seekingFor: string[]
     _count: EmployerProfileCountAggregateOutputType | null
@@ -9163,6 +9177,8 @@ export namespace Prisma {
     contactEmail?: boolean
     representative1?: boolean
     representative2?: boolean
+    representative3?: boolean
+    representative4?: boolean
     seekingMajors?: boolean
     seekingFor?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9177,6 +9193,8 @@ export namespace Prisma {
     contactEmail?: boolean
     representative1?: boolean
     representative2?: boolean
+    representative3?: boolean
+    representative4?: boolean
     seekingMajors?: boolean
     seekingFor?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9191,6 +9209,8 @@ export namespace Prisma {
     contactEmail?: boolean
     representative1?: boolean
     representative2?: boolean
+    representative3?: boolean
+    representative4?: boolean
     seekingMajors?: boolean
     seekingFor?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9205,11 +9225,13 @@ export namespace Prisma {
     contactEmail?: boolean
     representative1?: boolean
     representative2?: boolean
+    representative3?: boolean
+    representative4?: boolean
     seekingMajors?: boolean
     seekingFor?: boolean
   }
 
-  export type EmployerProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyId" | "phone" | "contactEmail" | "representative1" | "representative2" | "seekingMajors" | "seekingFor", ExtArgs["result"]["employerProfile"]>
+  export type EmployerProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyId" | "phone" | "contactEmail" | "representative1" | "representative2" | "representative3" | "representative4" | "seekingMajors" | "seekingFor", ExtArgs["result"]["employerProfile"]>
   export type EmployerProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -9237,6 +9259,8 @@ export namespace Prisma {
       contactEmail: string | null
       representative1: string
       representative2: string | null
+      representative3: string | null
+      representative4: string | null
       seekingMajors: string[]
       seekingFor: string[]
     }, ExtArgs["result"]["employerProfile"]>
@@ -9671,6 +9695,8 @@ export namespace Prisma {
     readonly contactEmail: FieldRef<"EmployerProfile", 'String'>
     readonly representative1: FieldRef<"EmployerProfile", 'String'>
     readonly representative2: FieldRef<"EmployerProfile", 'String'>
+    readonly representative3: FieldRef<"EmployerProfile", 'String'>
+    readonly representative4: FieldRef<"EmployerProfile", 'String'>
     readonly seekingMajors: FieldRef<"EmployerProfile", 'String[]'>
     readonly seekingFor: FieldRef<"EmployerProfile", 'String[]'>
   }
@@ -10101,6 +10127,8 @@ export namespace Prisma {
     id: string | null
     name: string | null
     website: string | null
+    description: string | null
+    logoObjectKey: string | null
     emailDomain: string | null
     approvalStatus: $Enums.EmployerApprovalStatus | null
   }
@@ -10109,6 +10137,8 @@ export namespace Prisma {
     id: string | null
     name: string | null
     website: string | null
+    description: string | null
+    logoObjectKey: string | null
     emailDomain: string | null
     approvalStatus: $Enums.EmployerApprovalStatus | null
   }
@@ -10117,6 +10147,8 @@ export namespace Prisma {
     id: number
     name: number
     website: number
+    description: number
+    logoObjectKey: number
     emailDomain: number
     approvalStatus: number
     _all: number
@@ -10127,6 +10159,8 @@ export namespace Prisma {
     id?: true
     name?: true
     website?: true
+    description?: true
+    logoObjectKey?: true
     emailDomain?: true
     approvalStatus?: true
   }
@@ -10135,6 +10169,8 @@ export namespace Prisma {
     id?: true
     name?: true
     website?: true
+    description?: true
+    logoObjectKey?: true
     emailDomain?: true
     approvalStatus?: true
   }
@@ -10143,6 +10179,8 @@ export namespace Prisma {
     id?: true
     name?: true
     website?: true
+    description?: true
+    logoObjectKey?: true
     emailDomain?: true
     approvalStatus?: true
     _all?: true
@@ -10224,6 +10262,8 @@ export namespace Prisma {
     id: string
     name: string
     website: string | null
+    description: string | null
+    logoObjectKey: string | null
     emailDomain: string | null
     approvalStatus: $Enums.EmployerApprovalStatus
     _count: CompanyCountAggregateOutputType | null
@@ -10249,6 +10289,8 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     website?: boolean
+    description?: boolean
+    logoObjectKey?: boolean
     emailDomain?: boolean
     approvalStatus?: boolean
     employers?: boolean | Company$employersArgs<ExtArgs>
@@ -10262,6 +10304,8 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     website?: boolean
+    description?: boolean
+    logoObjectKey?: boolean
     emailDomain?: boolean
     approvalStatus?: boolean
   }, ExtArgs["result"]["company"]>
@@ -10270,6 +10314,8 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     website?: boolean
+    description?: boolean
+    logoObjectKey?: boolean
     emailDomain?: boolean
     approvalStatus?: boolean
   }, ExtArgs["result"]["company"]>
@@ -10278,11 +10324,13 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     website?: boolean
+    description?: boolean
+    logoObjectKey?: boolean
     emailDomain?: boolean
     approvalStatus?: boolean
   }
 
-  export type CompanyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "website" | "emailDomain" | "approvalStatus", ExtArgs["result"]["company"]>
+  export type CompanyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "website" | "description" | "logoObjectKey" | "emailDomain" | "approvalStatus", ExtArgs["result"]["company"]>
   export type CompanyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employers?: boolean | Company$employersArgs<ExtArgs>
     timeSlots?: boolean | Company$timeSlotsArgs<ExtArgs>
@@ -10305,6 +10353,8 @@ export namespace Prisma {
       id: string
       name: string
       website: string | null
+      description: string | null
+      logoObjectKey: string | null
       emailDomain: string | null
       approvalStatus: $Enums.EmployerApprovalStatus
     }, ExtArgs["result"]["company"]>
@@ -10737,6 +10787,8 @@ export namespace Prisma {
     readonly id: FieldRef<"Company", 'String'>
     readonly name: FieldRef<"Company", 'String'>
     readonly website: FieldRef<"Company", 'String'>
+    readonly description: FieldRef<"Company", 'String'>
+    readonly logoObjectKey: FieldRef<"Company", 'String'>
     readonly emailDomain: FieldRef<"Company", 'String'>
     readonly approvalStatus: FieldRef<"Company", 'EmployerApprovalStatus'>
   }
@@ -12669,14 +12721,25 @@ export namespace Prisma {
 
   export type AggregateCompanyTimeSlot = {
     _count: CompanyTimeSlotCountAggregateOutputType | null
+    _avg: CompanyTimeSlotAvgAggregateOutputType | null
+    _sum: CompanyTimeSlotSumAggregateOutputType | null
     _min: CompanyTimeSlotMinAggregateOutputType | null
     _max: CompanyTimeSlotMaxAggregateOutputType | null
+  }
+
+  export type CompanyTimeSlotAvgAggregateOutputType = {
+    tableNumber: number | null
+  }
+
+  export type CompanyTimeSlotSumAggregateOutputType = {
+    tableNumber: number | null
   }
 
   export type CompanyTimeSlotMinAggregateOutputType = {
     id: string | null
     eventId: string | null
     companyId: string | null
+    tableNumber: number | null
     label: string | null
     startsAt: Date | null
     endsAt: Date | null
@@ -12688,6 +12751,7 @@ export namespace Prisma {
     id: string | null
     eventId: string | null
     companyId: string | null
+    tableNumber: number | null
     label: string | null
     startsAt: Date | null
     endsAt: Date | null
@@ -12699,6 +12763,7 @@ export namespace Prisma {
     id: number
     eventId: number
     companyId: number
+    tableNumber: number
     label: number
     startsAt: number
     endsAt: number
@@ -12708,10 +12773,19 @@ export namespace Prisma {
   }
 
 
+  export type CompanyTimeSlotAvgAggregateInputType = {
+    tableNumber?: true
+  }
+
+  export type CompanyTimeSlotSumAggregateInputType = {
+    tableNumber?: true
+  }
+
   export type CompanyTimeSlotMinAggregateInputType = {
     id?: true
     eventId?: true
     companyId?: true
+    tableNumber?: true
     label?: true
     startsAt?: true
     endsAt?: true
@@ -12723,6 +12797,7 @@ export namespace Prisma {
     id?: true
     eventId?: true
     companyId?: true
+    tableNumber?: true
     label?: true
     startsAt?: true
     endsAt?: true
@@ -12734,6 +12809,7 @@ export namespace Prisma {
     id?: true
     eventId?: true
     companyId?: true
+    tableNumber?: true
     label?: true
     startsAt?: true
     endsAt?: true
@@ -12780,6 +12856,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: CompanyTimeSlotAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CompanyTimeSlotSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: CompanyTimeSlotMinAggregateInputType
@@ -12810,6 +12898,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: CompanyTimeSlotCountAggregateInputType | true
+    _avg?: CompanyTimeSlotAvgAggregateInputType
+    _sum?: CompanyTimeSlotSumAggregateInputType
     _min?: CompanyTimeSlotMinAggregateInputType
     _max?: CompanyTimeSlotMaxAggregateInputType
   }
@@ -12818,12 +12908,15 @@ export namespace Prisma {
     id: string
     eventId: string
     companyId: string
+    tableNumber: number
     label: string
     startsAt: Date
     endsAt: Date
     slotKind: $Enums.CompanySlotKind
     adminBlockReason: string | null
     _count: CompanyTimeSlotCountAggregateOutputType | null
+    _avg: CompanyTimeSlotAvgAggregateOutputType | null
+    _sum: CompanyTimeSlotSumAggregateOutputType | null
     _min: CompanyTimeSlotMinAggregateOutputType | null
     _max: CompanyTimeSlotMaxAggregateOutputType | null
   }
@@ -12846,6 +12939,7 @@ export namespace Prisma {
     id?: boolean
     eventId?: boolean
     companyId?: boolean
+    tableNumber?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
@@ -12860,6 +12954,7 @@ export namespace Prisma {
     id?: boolean
     eventId?: boolean
     companyId?: boolean
+    tableNumber?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
@@ -12873,6 +12968,7 @@ export namespace Prisma {
     id?: boolean
     eventId?: boolean
     companyId?: boolean
+    tableNumber?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
@@ -12886,6 +12982,7 @@ export namespace Prisma {
     id?: boolean
     eventId?: boolean
     companyId?: boolean
+    tableNumber?: boolean
     label?: boolean
     startsAt?: boolean
     endsAt?: boolean
@@ -12893,7 +12990,7 @@ export namespace Prisma {
     adminBlockReason?: boolean
   }
 
-  export type CompanyTimeSlotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "companyId" | "label" | "startsAt" | "endsAt" | "slotKind" | "adminBlockReason", ExtArgs["result"]["companyTimeSlot"]>
+  export type CompanyTimeSlotOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "companyId" | "tableNumber" | "label" | "startsAt" | "endsAt" | "slotKind" | "adminBlockReason", ExtArgs["result"]["companyTimeSlot"]>
   export type CompanyTimeSlotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -12919,6 +13016,10 @@ export namespace Prisma {
       id: string
       eventId: string
       companyId: string
+      /**
+       * Parallel interview table (1 = single-table company; 2 = second platinum table).
+       */
+      tableNumber: number
       label: string
       startsAt: Date
       endsAt: Date
@@ -13356,6 +13457,7 @@ export namespace Prisma {
     readonly id: FieldRef<"CompanyTimeSlot", 'String'>
     readonly eventId: FieldRef<"CompanyTimeSlot", 'String'>
     readonly companyId: FieldRef<"CompanyTimeSlot", 'String'>
+    readonly tableNumber: FieldRef<"CompanyTimeSlot", 'Int'>
     readonly label: FieldRef<"CompanyTimeSlot", 'String'>
     readonly startsAt: FieldRef<"CompanyTimeSlot", 'DateTime'>
     readonly endsAt: FieldRef<"CompanyTimeSlot", 'DateTime'>
@@ -18303,6 +18405,8 @@ export namespace Prisma {
     contactEmail: 'contactEmail',
     representative1: 'representative1',
     representative2: 'representative2',
+    representative3: 'representative3',
+    representative4: 'representative4',
     seekingMajors: 'seekingMajors',
     seekingFor: 'seekingFor'
   };
@@ -18314,6 +18418,8 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     website: 'website',
+    description: 'description',
+    logoObjectKey: 'logoObjectKey',
     emailDomain: 'emailDomain',
     approvalStatus: 'approvalStatus'
   };
@@ -18351,6 +18457,7 @@ export namespace Prisma {
     id: 'id',
     eventId: 'eventId',
     companyId: 'companyId',
+    tableNumber: 'tableNumber',
     label: 'label',
     startsAt: 'startsAt',
     endsAt: 'endsAt',
@@ -18977,6 +19084,8 @@ export namespace Prisma {
     contactEmail?: StringNullableFilter<"EmployerProfile"> | string | null
     representative1?: StringFilter<"EmployerProfile"> | string
     representative2?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative3?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative4?: StringNullableFilter<"EmployerProfile"> | string | null
     seekingMajors?: StringNullableListFilter<"EmployerProfile">
     seekingFor?: StringNullableListFilter<"EmployerProfile">
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -18991,6 +19100,8 @@ export namespace Prisma {
     contactEmail?: SortOrderInput | SortOrder
     representative1?: SortOrder
     representative2?: SortOrderInput | SortOrder
+    representative3?: SortOrderInput | SortOrder
+    representative4?: SortOrderInput | SortOrder
     seekingMajors?: SortOrder
     seekingFor?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -19008,6 +19119,8 @@ export namespace Prisma {
     contactEmail?: StringNullableFilter<"EmployerProfile"> | string | null
     representative1?: StringFilter<"EmployerProfile"> | string
     representative2?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative3?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative4?: StringNullableFilter<"EmployerProfile"> | string | null
     seekingMajors?: StringNullableListFilter<"EmployerProfile">
     seekingFor?: StringNullableListFilter<"EmployerProfile">
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -19022,6 +19135,8 @@ export namespace Prisma {
     contactEmail?: SortOrderInput | SortOrder
     representative1?: SortOrder
     representative2?: SortOrderInput | SortOrder
+    representative3?: SortOrderInput | SortOrder
+    representative4?: SortOrderInput | SortOrder
     seekingMajors?: SortOrder
     seekingFor?: SortOrder
     _count?: EmployerProfileCountOrderByAggregateInput
@@ -19040,6 +19155,8 @@ export namespace Prisma {
     contactEmail?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
     representative1?: StringWithAggregatesFilter<"EmployerProfile"> | string
     representative2?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    representative3?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+    representative4?: StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
     seekingMajors?: StringNullableListFilter<"EmployerProfile">
     seekingFor?: StringNullableListFilter<"EmployerProfile">
   }
@@ -19051,6 +19168,8 @@ export namespace Prisma {
     id?: StringFilter<"Company"> | string
     name?: StringFilter<"Company"> | string
     website?: StringNullableFilter<"Company"> | string | null
+    description?: StringNullableFilter<"Company"> | string | null
+    logoObjectKey?: StringNullableFilter<"Company"> | string | null
     emailDomain?: StringNullableFilter<"Company"> | string | null
     approvalStatus?: EnumEmployerApprovalStatusFilter<"Company"> | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileListRelationFilter
@@ -19063,6 +19182,8 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     website?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    logoObjectKey?: SortOrderInput | SortOrder
     emailDomain?: SortOrderInput | SortOrder
     approvalStatus?: SortOrder
     employers?: EmployerProfileOrderByRelationAggregateInput
@@ -19079,6 +19200,8 @@ export namespace Prisma {
     NOT?: CompanyWhereInput | CompanyWhereInput[]
     name?: StringFilter<"Company"> | string
     website?: StringNullableFilter<"Company"> | string | null
+    description?: StringNullableFilter<"Company"> | string | null
+    logoObjectKey?: StringNullableFilter<"Company"> | string | null
     approvalStatus?: EnumEmployerApprovalStatusFilter<"Company"> | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileListRelationFilter
     timeSlots?: CompanyTimeSlotListRelationFilter
@@ -19090,6 +19213,8 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     website?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    logoObjectKey?: SortOrderInput | SortOrder
     emailDomain?: SortOrderInput | SortOrder
     approvalStatus?: SortOrder
     _count?: CompanyCountOrderByAggregateInput
@@ -19104,6 +19229,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Company"> | string
     name?: StringWithAggregatesFilter<"Company"> | string
     website?: StringNullableWithAggregatesFilter<"Company"> | string | null
+    description?: StringNullableWithAggregatesFilter<"Company"> | string | null
+    logoObjectKey?: StringNullableWithAggregatesFilter<"Company"> | string | null
     emailDomain?: StringNullableWithAggregatesFilter<"Company"> | string | null
     approvalStatus?: EnumEmployerApprovalStatusWithAggregatesFilter<"Company"> | $Enums.EmployerApprovalStatus
   }
@@ -19256,6 +19383,7 @@ export namespace Prisma {
     id?: StringFilter<"CompanyTimeSlot"> | string
     eventId?: StringFilter<"CompanyTimeSlot"> | string
     companyId?: StringFilter<"CompanyTimeSlot"> | string
+    tableNumber?: IntFilter<"CompanyTimeSlot"> | number
     label?: StringFilter<"CompanyTimeSlot"> | string
     startsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
     endsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
@@ -19270,6 +19398,7 @@ export namespace Prisma {
     id?: SortOrder
     eventId?: SortOrder
     companyId?: SortOrder
+    tableNumber?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
@@ -19282,12 +19411,13 @@ export namespace Prisma {
 
   export type CompanyTimeSlotWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    eventId_companyId_startsAt?: CompanyTimeSlotEventIdCompanyIdStartsAtCompoundUniqueInput
+    eventId_companyId_tableNumber_startsAt?: CompanyTimeSlotEventIdCompanyIdTableNumberStartsAtCompoundUniqueInput
     AND?: CompanyTimeSlotWhereInput | CompanyTimeSlotWhereInput[]
     OR?: CompanyTimeSlotWhereInput[]
     NOT?: CompanyTimeSlotWhereInput | CompanyTimeSlotWhereInput[]
     eventId?: StringFilter<"CompanyTimeSlot"> | string
     companyId?: StringFilter<"CompanyTimeSlot"> | string
+    tableNumber?: IntFilter<"CompanyTimeSlot"> | number
     label?: StringFilter<"CompanyTimeSlot"> | string
     startsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
     endsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
@@ -19296,20 +19426,23 @@ export namespace Prisma {
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     booking?: XOR<StudentSlotBookingNullableScalarRelationFilter, StudentSlotBookingWhereInput> | null
-  }, "id" | "eventId_companyId_startsAt">
+  }, "id" | "eventId_companyId_tableNumber_startsAt">
 
   export type CompanyTimeSlotOrderByWithAggregationInput = {
     id?: SortOrder
     eventId?: SortOrder
     companyId?: SortOrder
+    tableNumber?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
     slotKind?: SortOrder
     adminBlockReason?: SortOrderInput | SortOrder
     _count?: CompanyTimeSlotCountOrderByAggregateInput
+    _avg?: CompanyTimeSlotAvgOrderByAggregateInput
     _max?: CompanyTimeSlotMaxOrderByAggregateInput
     _min?: CompanyTimeSlotMinOrderByAggregateInput
+    _sum?: CompanyTimeSlotSumOrderByAggregateInput
   }
 
   export type CompanyTimeSlotScalarWhereWithAggregatesInput = {
@@ -19319,6 +19452,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
     eventId?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
     companyId?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
+    tableNumber?: IntWithAggregatesFilter<"CompanyTimeSlot"> | number
     label?: StringWithAggregatesFilter<"CompanyTimeSlot"> | string
     startsAt?: DateTimeWithAggregatesFilter<"CompanyTimeSlot"> | Date | string
     endsAt?: DateTimeWithAggregatesFilter<"CompanyTimeSlot"> | Date | string
@@ -19995,6 +20129,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
     user: UserCreateNestedOneWithoutEmployerInput
@@ -20009,6 +20145,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
@@ -20019,6 +20157,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
     user?: UserUpdateOneRequiredWithoutEmployerNestedInput
@@ -20033,6 +20173,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
@@ -20045,6 +20187,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
@@ -20055,6 +20199,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
@@ -20067,6 +20213,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
@@ -20075,6 +20223,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
@@ -20087,6 +20237,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
@@ -20099,6 +20251,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
@@ -20111,6 +20265,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
@@ -20123,6 +20279,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
   }
@@ -20131,6 +20289,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
   }
@@ -20139,6 +20299,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
   }
@@ -20322,6 +20484,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotCreateInput = {
     id?: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -20336,6 +20499,7 @@ export namespace Prisma {
     id?: string
     eventId: string
     companyId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -20346,6 +20510,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20360,6 +20525,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20372,6 +20538,7 @@ export namespace Prisma {
     id?: string
     eventId: string
     companyId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -20381,6 +20548,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20392,6 +20560,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -21116,6 +21285,8 @@ export namespace Prisma {
     contactEmail?: SortOrder
     representative1?: SortOrder
     representative2?: SortOrder
+    representative3?: SortOrder
+    representative4?: SortOrder
     seekingMajors?: SortOrder
     seekingFor?: SortOrder
   }
@@ -21128,6 +21299,8 @@ export namespace Prisma {
     contactEmail?: SortOrder
     representative1?: SortOrder
     representative2?: SortOrder
+    representative3?: SortOrder
+    representative4?: SortOrder
   }
 
   export type EmployerProfileMinOrderByAggregateInput = {
@@ -21138,6 +21311,8 @@ export namespace Prisma {
     contactEmail?: SortOrder
     representative1?: SortOrder
     representative2?: SortOrder
+    representative3?: SortOrder
+    representative4?: SortOrder
   }
 
   export type EnumEmployerApprovalStatusFilter<$PrismaModel = never> = {
@@ -21191,6 +21366,8 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     website?: SortOrder
+    description?: SortOrder
+    logoObjectKey?: SortOrder
     emailDomain?: SortOrder
     approvalStatus?: SortOrder
   }
@@ -21199,6 +21376,8 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     website?: SortOrder
+    description?: SortOrder
+    logoObjectKey?: SortOrder
     emailDomain?: SortOrder
     approvalStatus?: SortOrder
   }
@@ -21207,6 +21386,8 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     website?: SortOrder
+    description?: SortOrder
+    logoObjectKey?: SortOrder
     emailDomain?: SortOrder
     approvalStatus?: SortOrder
   }
@@ -21350,9 +21531,10 @@ export namespace Prisma {
     isNot?: StudentSlotBookingWhereInput | null
   }
 
-  export type CompanyTimeSlotEventIdCompanyIdStartsAtCompoundUniqueInput = {
+  export type CompanyTimeSlotEventIdCompanyIdTableNumberStartsAtCompoundUniqueInput = {
     eventId: string
     companyId: string
+    tableNumber: number
     startsAt: Date | string
   }
 
@@ -21360,6 +21542,7 @@ export namespace Prisma {
     id?: SortOrder
     eventId?: SortOrder
     companyId?: SortOrder
+    tableNumber?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
@@ -21367,10 +21550,15 @@ export namespace Prisma {
     adminBlockReason?: SortOrder
   }
 
+  export type CompanyTimeSlotAvgOrderByAggregateInput = {
+    tableNumber?: SortOrder
+  }
+
   export type CompanyTimeSlotMaxOrderByAggregateInput = {
     id?: SortOrder
     eventId?: SortOrder
     companyId?: SortOrder
+    tableNumber?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
@@ -21382,11 +21570,16 @@ export namespace Prisma {
     id?: SortOrder
     eventId?: SortOrder
     companyId?: SortOrder
+    tableNumber?: SortOrder
     label?: SortOrder
     startsAt?: SortOrder
     endsAt?: SortOrder
     slotKind?: SortOrder
     adminBlockReason?: SortOrder
+  }
+
+  export type CompanyTimeSlotSumOrderByAggregateInput = {
+    tableNumber?: SortOrder
   }
 
   export type EnumCompanySlotKindWithAggregatesFilter<$PrismaModel = never> = {
@@ -23127,6 +23320,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
     company: CompanyCreateNestedOneWithoutEmployersInput
@@ -23139,6 +23334,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
@@ -23276,6 +23473,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
     company?: CompanyUpdateOneRequiredWithoutEmployersNestedInput
@@ -23288,6 +23487,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
@@ -23484,6 +23685,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotCreateNestedManyWithoutCompanyInput
@@ -23495,6 +23698,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotUncheckedCreateNestedManyWithoutCompanyInput
@@ -23561,6 +23766,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotUpdateManyWithoutCompanyNestedInput
@@ -23572,6 +23779,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     timeSlots?: CompanyTimeSlotUncheckedUpdateManyWithoutCompanyNestedInput
@@ -23585,6 +23794,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
     user: UserCreateNestedOneWithoutEmployerInput
@@ -23597,6 +23808,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
@@ -23613,6 +23826,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotCreateWithoutCompanyInput = {
     id?: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -23625,6 +23839,7 @@ export namespace Prisma {
   export type CompanyTimeSlotUncheckedCreateWithoutCompanyInput = {
     id?: string
     eventId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -23726,6 +23941,8 @@ export namespace Prisma {
     contactEmail?: StringNullableFilter<"EmployerProfile"> | string | null
     representative1?: StringFilter<"EmployerProfile"> | string
     representative2?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative3?: StringNullableFilter<"EmployerProfile"> | string | null
+    representative4?: StringNullableFilter<"EmployerProfile"> | string | null
     seekingMajors?: StringNullableListFilter<"EmployerProfile">
     seekingFor?: StringNullableListFilter<"EmployerProfile">
   }
@@ -23753,6 +23970,7 @@ export namespace Prisma {
     id?: StringFilter<"CompanyTimeSlot"> | string
     eventId?: StringFilter<"CompanyTimeSlot"> | string
     companyId?: StringFilter<"CompanyTimeSlot"> | string
+    tableNumber?: IntFilter<"CompanyTimeSlot"> | number
     label?: StringFilter<"CompanyTimeSlot"> | string
     startsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
     endsAt?: DateTimeFilter<"CompanyTimeSlot"> | Date | string
@@ -23820,6 +24038,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotCreateWithoutEventInput = {
     id?: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -23832,6 +24051,7 @@ export namespace Prisma {
   export type CompanyTimeSlotUncheckedCreateWithoutEventInput = {
     id?: string
     companyId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -24059,6 +24279,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
@@ -24070,6 +24292,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
@@ -24177,6 +24401,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
@@ -24188,6 +24414,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
@@ -24459,6 +24687,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotCreateWithoutBookingInput = {
     id?: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -24472,6 +24701,7 @@ export namespace Prisma {
     id?: string
     eventId: string
     companyId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -24526,6 +24756,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotUpdateWithoutBookingInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24539,6 +24770,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -24607,6 +24839,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
@@ -24618,6 +24852,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
@@ -24708,6 +24944,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
@@ -24719,6 +24957,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
@@ -24787,6 +25027,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileCreateNestedManyWithoutCompanyInput
@@ -24798,6 +25040,8 @@ export namespace Prisma {
     id?: string
     name: string
     website?: string | null
+    description?: string | null
+    logoObjectKey?: string | null
     emailDomain?: string | null
     approvalStatus?: $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedCreateNestedManyWithoutCompanyInput
@@ -24888,6 +25132,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUpdateManyWithoutCompanyNestedInput
@@ -24899,6 +25145,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     website?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    logoObjectKey?: NullableStringFieldUpdateOperationsInput | string | null
     emailDomain?: NullableStringFieldUpdateOperationsInput | string | null
     approvalStatus?: EnumEmployerApprovalStatusFieldUpdateOperationsInput | $Enums.EmployerApprovalStatus
     employers?: EmployerProfileUncheckedUpdateManyWithoutCompanyNestedInput
@@ -25058,6 +25306,8 @@ export namespace Prisma {
     contactEmail?: string | null
     representative1: string
     representative2?: string | null
+    representative3?: string | null
+    representative4?: string | null
     seekingMajors?: EmployerProfileCreateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileCreateseekingForInput | string[]
   }
@@ -25065,6 +25315,7 @@ export namespace Prisma {
   export type CompanyTimeSlotCreateManyCompanyInput = {
     id?: string
     eventId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -25096,6 +25347,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
     user?: UserUpdateOneRequiredWithoutEmployerNestedInput
@@ -25108,6 +25361,8 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
@@ -25119,12 +25374,15 @@ export namespace Prisma {
     contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
     representative1?: StringFieldUpdateOperationsInput | string
     representative2?: NullableStringFieldUpdateOperationsInput | string | null
+    representative3?: NullableStringFieldUpdateOperationsInput | string | null
+    representative4?: NullableStringFieldUpdateOperationsInput | string | null
     seekingMajors?: EmployerProfileUpdateseekingMajorsInput | string[]
     seekingFor?: EmployerProfileUpdateseekingForInput | string[]
   }
 
   export type CompanyTimeSlotUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25137,6 +25395,7 @@ export namespace Prisma {
   export type CompanyTimeSlotUncheckedUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25148,6 +25407,7 @@ export namespace Prisma {
   export type CompanyTimeSlotUncheckedUpdateManyWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     eventId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25212,6 +25472,7 @@ export namespace Prisma {
   export type CompanyTimeSlotCreateManyEventInput = {
     id?: string
     companyId: string
+    tableNumber?: number
     label: string
     startsAt: Date | string
     endsAt: Date | string
@@ -25247,6 +25508,7 @@ export namespace Prisma {
 
   export type CompanyTimeSlotUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25259,6 +25521,7 @@ export namespace Prisma {
   export type CompanyTimeSlotUncheckedUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25270,6 +25533,7 @@ export namespace Prisma {
   export type CompanyTimeSlotUncheckedUpdateManyWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
+    tableNumber?: IntFieldUpdateOperationsInput | number
     label?: StringFieldUpdateOperationsInput | string
     startsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string

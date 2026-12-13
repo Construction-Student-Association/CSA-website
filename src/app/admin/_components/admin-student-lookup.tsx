@@ -33,6 +33,8 @@ function StudentListCard({
   onSave,
   onCancel,
   savePending,
+  onDelete,
+  deletePending,
 }: {
   s: StudentListItem;
   editingUserId: string | null;
@@ -48,6 +50,8 @@ function StudentListCard({
   onSave: () => void;
   onCancel: () => void;
   savePending: boolean;
+  onDelete: () => void;
+  deletePending: boolean;
 }) {
   return (
     <li className="rounded-xl border border-line bg-mist/20 p-4">
@@ -73,6 +77,15 @@ function StudentListCard({
           )}
           <Button type="button" size="sm" variant="ghost" onClick={onEdit}>
             Edit login
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={deletePending}
+            onClick={onDelete}
+          >
+            Delete
           </Button>
         </div>
       </div>
@@ -168,6 +181,26 @@ export default function AdminStudentLookup() {
       setEditConfirm("");
     },
   });
+
+  const deleteStudent = api.admin.deleteRegisteredStudent.useMutation({
+    onSuccess: async () => {
+      await utils.admin.searchRegisteredStudents.invalidate();
+      await utils.admin.listRegisteredStudents.invalidate();
+      await utils.admin.studentDashboardMetrics.invalidate();
+      setEditingUserId(null);
+    },
+  });
+
+  function confirmDeleteStudent(s: StudentListItem) {
+    if (
+      !window.confirm(
+        `Delete ${s.fullName}? This removes their account, registration, and interview bookings.`,
+      )
+    ) {
+      return;
+    }
+    deleteStudent.mutate({ userId: s.userId });
+  }
 
   function startEdit(userId: string, email: string | null) {
     setEditingUserId(userId);
@@ -299,6 +332,8 @@ export default function AdminStudentLookup() {
               onSave={() => saveAccount(s.userId)}
               onCancel={() => setEditingUserId(null)}
               savePending={updateAccount.isPending}
+              onDelete={() => confirmDeleteStudent(s)}
+              deletePending={deleteStudent.isPending}
             />
           ))}
         </ul>
@@ -323,6 +358,8 @@ export default function AdminStudentLookup() {
               onSave={() => saveAccount(s.userId)}
               onCancel={() => setEditingUserId(null)}
               savePending={updateAccount.isPending}
+              onDelete={() => confirmDeleteStudent(s)}
+              deletePending={deleteStudent.isPending}
             />
           ))}
         </ul>

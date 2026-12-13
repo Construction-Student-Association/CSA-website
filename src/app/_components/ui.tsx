@@ -37,8 +37,14 @@ export function H3({ children }: { children: ReactNode }) {
 
 const card = "block rounded-2xl border border-line bg-white p-6 [&_h2]:mb-[0.4em] [&_h3]:mb-[0.4em]";
 
-export function Card({ children }: { children: ReactNode }) {
-  return <div className={card}>{children}</div>;
+export function Card({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <div className={`${card} ${className}`.trim()}>{children}</div>;
 }
 
 export function LinkCard({ href, children }: { href: string; children: ReactNode }) {
