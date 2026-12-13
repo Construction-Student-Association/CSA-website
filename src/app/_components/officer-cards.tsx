@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 import type { OfficerMember, OfficerRole } from "@/app/_data/officers";
 import { textLink } from "@/app/_components/ui";
@@ -32,12 +33,24 @@ function initials(name: string) {
 function MemberPanel({ member }: { member: OfficerMember }) {
   return (
     <div className="border-line bg-mist flex gap-3 rounded-xl border p-4">
-      <span
-        className="text-steel-dark border-line font-head grid size-10 flex-none place-items-center rounded-full border bg-white text-sm font-bold"
-        aria-hidden="true"
-      >
-        {initials(member.name)}
-      </span>
+      {member.photo ? (
+        <span className="border-line relative size-16 flex-none overflow-hidden rounded-full border bg-white">
+          <Image
+            src={encodeURI(member.photo)}
+            alt={member.name}
+            fill
+            sizes="64px"
+            className="object-cover object-[center_18%]"
+          />
+        </span>
+      ) : (
+        <span
+          className="text-steel-dark border-line font-head grid size-16 flex-none place-items-center rounded-full border bg-white text-sm font-bold"
+          aria-hidden="true"
+        >
+          {initials(member.name)}
+        </span>
+      )}
       <div className="min-w-0 flex-1">
         <p className="text-ink text-sm font-semibold">{member.name}</p>
         {member.email && (

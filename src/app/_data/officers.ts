@@ -1,12 +1,61 @@
-// Update this roster each year. Names, emails, and LinkedIn URLs come from the
-// current CSA leadership list. Leave `email` or `linkedin` blank to hide that
-// item in the View members panel. A person can appear on more than one role.
+// Update this roster each year. Names, emails, LinkedIn URLs, and photo files
+// come from the current CSA leadership list. Leave `email`, `linkedin`, or
+// `photo` blank to hide that item in the View members panel. A person can
+// appear on more than one role. Photo files live in `public/`.
 
 export type OfficerMember = {
   name: string;
   email?: string;
   linkedin?: string;
+  photo?: string;
 };
+
+// Filenames match the files in `public/`, including the spellings on those files.
+const memberPhotos: Record<string, string> = {
+  "Paige Huggins": "/Paige Huggins.jpg",
+  "Daniel Schlegel": "/Daniel Schlegel.jpg",
+  "Drew Hopper": "/Drew Hopper.jpg",
+  "Maria Klare": "/Maria Klare.jpg",
+  "Abhijeet Deshpande": "/Abhijeet Deshpande.jpg",
+  "Joe Basti": "/Joe Basti.jpg",
+  "Chris Eden": "/Chris Eden.jpg",
+  "Brooke Sunderhaus": "/Brooke Sunderhaus.jpeg",
+  "Dom Takacs": "/Dom Takacs.jpg",
+  "Elijah Lay": "/Elijah Lay.PNG",
+  "Matt Jennings": "/Matt Jennings.jpg",
+  "Siddharth Prasad": "/Sid Prasad.jpg",
+  "Andrew Weinrich": "/Andrew Weinrich.jpg",
+  "Casey Sullivan": "/Casey Sullivan.jpg",
+  "Jonah Hutchins": "/Jonah Hutchins.jpg",
+  "Juan Cruz Garcia": "/Juan Cruz Garcia.jpg",
+  "Logan Mitchell": "/Logan Mitchell.jpeg",
+  "Piero Bautista": "/Piero Baustia.jpg",
+  "Will Grant": "/Will Grant.jpg",
+  "Sasha Chuchkova": "/Sasha Chuchkova.jpg",
+  "Sydney Huffman": "/Sydney Huffman.jpg",
+  "Nathan Hwodeky": "/Nathan Hwodeky.jpg",
+  "Evan Kaiser": "/Evan Kaiser.png",
+  "Ryan Turner": "/Ryan Turner.jpg",
+  "Will Schmitz": "/Will Schmitz.jpg",
+  "Andrew Gorski": "/Andrew Gorski.jpg",
+  "Ashley Harper": "/Ashley Harper.jpg",
+  "Collin Hetterscheidt": "/Colin Hetterscheidt.jpg",
+  "Ian Kowalski": "/Ian Kowalski.jpg",
+  "Evan Zido": "/Evan Zido.jpg",
+  "Ben O'Bryan": "/Ben O'Bryan.jpg",
+  "Krish Patel": "/Krish Patel.jpeg",
+  "Blake Krupinski": "/Blake Krupinski.jpeg",
+};
+
+function withPhotos(roles: OfficerRole[]): OfficerRole[] {
+  return roles.map((role) => ({
+    ...role,
+    members: role.members.map((member) => ({
+      ...member,
+      photo: member.photo ?? memberPhotos[member.name],
+    })),
+  }));
+}
 
 export type OfficerRole = {
   role: string;
@@ -14,7 +63,7 @@ export type OfficerRole = {
   members: OfficerMember[];
 };
 
-export const officers: OfficerRole[] = [
+const officerRoles: OfficerRole[] = [
   {
     role: "President",
     description:
@@ -67,11 +116,15 @@ export const officers: OfficerRole[] = [
     role: "Faculty Advisor",
     description:
       "The Faculty Advisor is CSA’s connection to the department. They attend every executive board meeting, help maintain department relationships, and assist with expense approvals so the board can put its plans into action.",
-    members: [],
+    members: [
+      {
+        name: "Abhijeet Deshpande",
+      },
+    ],
   },
 ];
 
-export const committeeChairs: OfficerRole[] = [
+const committeeChairRoles: OfficerRole[] = [
   {
     role: "CCC President",
     description:
@@ -345,3 +398,6 @@ export const committeeChairs: OfficerRole[] = [
     ],
   },
 ];
+
+export const officers = withPhotos(officerRoles);
+export const committeeChairs = withPhotos(committeeChairRoles);

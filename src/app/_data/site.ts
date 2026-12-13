@@ -23,7 +23,6 @@ export type NavGroup =
 // The navbar menu. Items with `children` become dropdowns (and grouped lists in the phone menu).
 export const navGroups: NavGroup[] = [
   { label: 'About', href: '/about' },
-  { label: 'Officers', href: '/officers' },
   { label: 'Committees', href: '/committees' },
   {
     label: 'Construction Connections',
