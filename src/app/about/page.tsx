@@ -91,8 +91,8 @@ export default function About() {
       <Section>
         <H2>Get involved</H2>
         <div className={cardGrid}>
-          <LinkCard href="/officers">
-            <H3>Officers</H3>
+          <LinkCard href="/committees">
+            <H3>Committees</H3>
             <p>
               See each officer and committee role and who holds it this year.
             </p>
