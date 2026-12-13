@@ -4,7 +4,7 @@ import { type NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 
-import { isAdminDevLoginEnabled } from "@/server/api/admin-auth";
+import { findAdminUserByLogin } from "@/server/auth/admin-credentials";
 import { db } from "@/server/db";
 import type { Role } from "../../../generated/prisma";
 
@@ -13,22 +13,16 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 });
 
-const ADMIN_EMAIL_SUFFIX = "@admin.csa.local";
-
 function nonempty(value: string | null | undefined): string | null {
   if (value == null || value.length === 0) return null;
   return value;
 }
 
-/** Student full name, employer company name, or exec username. */
+/** Student full name, employer company name, or officer display name. */
 async function resolveDisplayName(
   userId: string,
   role: Role,
 ): Promise<string | null> {
-  if (userId.startsWith("admin-dev:")) {
-    return nonempty(userId.slice("admin-dev:".length));
-  }
-
   const user = await db.user.findUnique({
     where: { id: userId },
     include: {
@@ -45,11 +39,10 @@ async function resolveDisplayName(
     return nonempty(user.employer?.company.name?.trim());
   }
   if (role === "ADMIN" || user.role === "ADMIN") {
-    const email = user.email ?? "";
-    if (email.endsWith(ADMIN_EMAIL_SUFFIX)) {
-      return nonempty(email.slice(0, -ADMIN_EMAIL_SUFFIX.length));
-    }
-    return nonempty(user.name?.trim());
+    return (
+      nonempty(user.name?.trim()) ??
+      nonempty(user.email?.split("@")[0] ?? null)
+    );
   }
 
   return nonempty(user.name?.trim());
@@ -112,37 +105,30 @@ export const authConfig = {
       id: "admin",
       name: "Admin",
       credentials: {
-        ucId: { label: "Executive username (6+2)", type: "text" },
+        ucId: { label: "Email or username", type: "text" },
         password: { label: "Password", type: "password" },
       },
       async authorize(raw) {
-        const ucIdRaw = raw?.ucId;
+        const loginRaw = raw?.ucId;
         const passwordRaw = raw?.password;
-        const ucId =
-          typeof ucIdRaw === "string" ? ucIdRaw.trim() : "";
+        const login = typeof loginRaw === "string" ? loginRaw.trim() : "";
         const password = typeof passwordRaw === "string" ? passwordRaw : "";
-        if (!ucId || !password) return null;
+        if (!login || !password) return null;
 
-        if (isAdminDevLoginEnabled()) {
-          return {
-            id: `admin-dev:${ucId}`,
-            email: `${ucId}${ADMIN_EMAIL_SUFFIX}`,
-            name: ucId,
-            role: "ADMIN" as Role,
-          };
-        }
-
-        const email = `${ucId.toLowerCase()}${ADMIN_EMAIL_SUFFIX}`;
-        const user = await db.user.findUnique({ where: { email } });
+        const user = await findAdminUserByLogin(db, login);
         if (!user?.passwordHash || user.role !== "ADMIN") return null;
 
         const valid = await bcrypt.compare(password, user.passwordHash);
         if (!valid) return null;
 
+        const displayName =
+          nonempty(user.name?.trim()) ??
+          nonempty(user.email?.split("@")[0] ?? null);
+
         return {
           id: user.id,
           email: user.email,
-          name: ucId,
+          name: displayName,
           role: user.role,
         };
       },
@@ -175,7 +161,7 @@ export const authConfig = {
         ...session.user,
         id: token.id as string,
         role: token.role as Role,
-        name: (token.name) ?? null,
+        name: token.name ?? null,
       },
     }),
   },
