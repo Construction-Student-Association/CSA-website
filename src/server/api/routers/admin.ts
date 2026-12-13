@@ -15,12 +15,20 @@ import {
 } from "@/server/api/slot-regen";
 import { MAX_STUDENT_SLOT_BOOKINGS } from "@/server/api/event";
 import { normalizeSeekingMajor, SEEKING_MAJORS } from "@/data/employer-options";
+import { fetchAdminScheduleUnits } from "@/server/api/admin-schedule-board";
+import {
+  encodeScheduleUnitId,
+  formatCompanyScheduleName,
+  getCompanyTableCountsForEvent,
+} from "@/server/api/company-tables";
 import { scheduleCompanyWhere } from "@/server/api/employer-companies";
 import { removeEmployerCompany } from "@/server/api/employer-removal";
+import { removeStudentAccount } from "@/server/api/student-removal";
 import {
-  isEmployerRegistrationOpen,
+  isEmployerRegistrationScheduledOpen,
   isEmployerSignupOpen,
   isStudentRegistrationOpen,
+  isStudentRegistrationScheduledOpen,
 } from "@/server/api/registration";
 import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
 import { formatRegistrationWindowLabel } from "@/lib/event-timezone";
@@ -48,6 +56,7 @@ export const adminRouter = createTRPCRouter({
       studentRegistrationClosesAt: event.studentRegistrationClosesAt,
       studentRegistrationMode: event.studentRegistrationMode,
       registrationOpen: isStudentRegistrationOpen(event),
+      studentRegistrationScheduledOpen: isStudentRegistrationScheduledOpen(event),
       registrationManual:
         event.studentRegistrationMode === "FORCE_OPEN"
           ? ("open" as const)
@@ -62,7 +71,8 @@ export const adminRouter = createTRPCRouter({
       employerRegistrationClosesAt: event.employerRegistrationClosesAt,
       employerRegistrationMode: event.employerRegistrationMode,
       employerRegistrationOpen: employerSignupOpen,
-      employerRegistrationScheduledOpen: isEmployerRegistrationOpen(event),
+      employerRegistrationScheduledOpen:
+        isEmployerRegistrationScheduledOpen(event),
       employerRegistrationManual:
         event.employerRegistrationMode === "FORCE_OPEN"
           ? ("open" as const)
@@ -276,7 +286,8 @@ export const adminRouter = createTRPCRouter({
     const employerCount = employers.length;
     const companyIds = employers.map((c) => c.id);
 
-    await ensureCompanySlotsForEvent(ctx.db, event.id, companyIds, event);
+    // Read-only fill stats — do not reconcile/mutate slots here (that can race
+    // when the admin page also loads boards and blocks).
     const slotTemplate = buildSlotDefinitionsForEvent(event);
 
     const allSlots =
@@ -294,17 +305,29 @@ export const adminRouter = createTRPCRouter({
       byCompany.set(slot.companyId, list);
     }
 
+    const tableCounts = await getCompanyTableCountsForEvent(
+      ctx.db,
+      event.id,
+      companyIds,
+    );
+
     let bookableSlots = 0;
     let totalBookings = 0;
     for (const companyId of companyIds) {
-      const mapped = mapCompanySlotsToTemplate(
-        slotTemplate,
-        byCompany.get(companyId) ?? [],
-      );
-      for (const slot of mapped) {
-        if (slot.slotKind !== "BOOKABLE") continue;
-        bookableSlots += 1;
-        if (slot.booking) totalBookings += 1;
+      const tableCount = tableCounts.get(companyId) ?? 1;
+      const companySlots = byCompany.get(companyId) ?? [];
+      for (let tableNumber = 1; tableNumber <= tableCount; tableNumber++) {
+        const mapped = mapCompanySlotsToTemplate(
+          slotTemplate,
+          companySlots,
+          undefined,
+          tableNumber,
+        );
+        for (const slot of mapped) {
+          if (slot.slotKind !== "BOOKABLE") continue;
+          bookableSlots += 1;
+          if (slot.booking) totalBookings += 1;
+        }
       }
     }
 
@@ -358,6 +381,19 @@ export const adminRouter = createTRPCRouter({
         },
       });
 
+      const companyIds = [
+        ...new Set(
+          profiles.flatMap((p) =>
+            (p.registrations[0]?.bookings ?? []).map((b) => b.slot.companyId),
+          ),
+        ),
+      ];
+      const tableCounts = await getCompanyTableCountsForEvent(
+        ctx.db,
+        event.id,
+        companyIds,
+      );
+
       return profiles.map((p) => {
         const reg = p.registrations[0];
         return {
@@ -370,10 +406,17 @@ export const adminRouter = createTRPCRouter({
           bookingCount: reg?._count.bookings ?? 0,
           hasResume: Boolean(reg?.resumeObjectKey),
           bookings:
-            reg?.bookings.map((b) => ({
-              companyName: b.slot.company.name,
-              timeLabel: b.slot.label,
-            })) ?? [],
+            reg?.bookings.map((b) => {
+              const tableCount = tableCounts.get(b.slot.companyId) ?? 1;
+              return {
+                companyName: formatCompanyScheduleName(
+                  b.slot.company.name,
+                  b.slot.tableNumber,
+                  tableCount,
+                ),
+                timeLabel: b.slot.label,
+              };
+            }) ?? [],
         };
       });
     }),
@@ -443,7 +486,11 @@ export const adminRouter = createTRPCRouter({
     const companyIds = companies.map((c) => c.id);
     const companyCount = companyIds.length;
 
-    await ensureCompanySlotsForEvent(ctx.db, event.id, companyIds, event);
+    const tableCounts = await getCompanyTableCountsForEvent(
+      ctx.db,
+      event.id,
+      companyIds,
+    );
 
     const defs = buildSlotDefinitionsForEvent(event);
     const slots =
@@ -476,12 +523,19 @@ export const adminRouter = createTRPCRouter({
 
         for (const companyId of companyIds) {
           const companySlots = byCompany.get(companyId) ?? [];
-          const row =
-            companySlots.find((s) => s.startsAt.getTime() === defMs) ??
-            companySlots.find((s) => s.label === def.label);
-          if (row?.slotKind === "BREAK") {
+          const expectedTables = tableCounts.get(companyId) ?? 1;
+          const rows = companySlots.filter(
+            (s) =>
+              s.startsAt.getTime() === defMs || s.label === def.label,
+          );
+          if (rows.length < expectedTables) continue;
+          if (
+            rows.length > 0 &&
+            rows.every((row) => row.slotKind === "BREAK")
+          ) {
             blocked++;
-            if (row.adminBlockReason) reason = row.adminBlockReason;
+            const withReason = rows.find((r) => r.adminBlockReason);
+            if (withReason?.adminBlockReason) reason = withReason.adminBlockReason;
           }
         }
 
@@ -508,54 +562,20 @@ export const adminRouter = createTRPCRouter({
   }),
 
   adminSchedulingBoard: adminProcedure.query(async ({ ctx }) => {
-    const event = await getOrCreateEvent(ctx.db);
-    const companies = await ctx.db.company.findMany({
-      where: { employers: { some: {} } },
-      orderBy: { name: "asc" },
-      select: { id: true, name: true },
-    });
-    const companyIds = companies.map((c) => c.id);
-    if (companyIds.length === 0) return [];
-
-    await ensureCompanySlotsForEvent(ctx.db, event.id, companyIds, event);
-
-    const slotTemplate = buildSlotDefinitionsForEvent(event);
-
-    const slots = await ctx.db.companyTimeSlot.findMany({
-      where: { eventId: event.id, companyId: { in: companyIds } },
-      orderBy: { startsAt: "asc" },
-      include: {
-        booking: {
-          include: {
-            registration: {
-              include: { student: { select: { fullName: true } } },
-            },
-          },
-        },
-      },
-    });
-
-    const byCompany = new Map<string, typeof slots>();
-    for (const slot of slots) {
-      const list = byCompany.get(slot.companyId) ?? [];
-      list.push(slot);
-      byCompany.set(slot.companyId, list);
-    }
-
-    return companies.map((company) => ({
-      id: company.id,
-      name: company.name,
-      slots: mapCompanySlotsToTemplate(
-        slotTemplate,
-        byCompany.get(company.id) ?? [],
-      ).map((slot) => ({
+    const units = await fetchAdminScheduleUnits(ctx.db);
+    return units.map((unit) => ({
+      id: unit.id,
+      companyId: unit.companyId,
+      tableNumber: unit.tableNumber,
+      name: unit.name,
+      slots: unit.slots.map((slot) => ({
         id: slot.id,
         label: slot.label,
         startsAt: slot.startsAt,
-        isBlocked: slot.slotKind === "BREAK",
+        isBlocked: slot.isBlocked,
         adminBlockReason: slot.adminBlockReason,
-        isBooked: Boolean(slot.booking),
-        studentName: slot.booking?.registration.student.fullName ?? null,
+        isBooked: slot.isBooked,
+        studentName: slot.studentName,
       })),
     }));
   }),
@@ -865,12 +885,45 @@ export const adminRouter = createTRPCRouter({
 
   listExportCompanies: adminProcedure.query(async ({ ctx }) => {
     const event = await getOrCreateEvent(ctx.db);
-    return ctx.db.company.findMany({
+    const companies = await ctx.db.company.findMany({
       where: { employers: { some: {} } },
       orderBy: { name: "asc" },
       select: { id: true, name: true },
     });
+    const companyIds = companies.map((c) => c.id);
+    const tableCounts = await getCompanyTableCountsForEvent(
+      ctx.db,
+      event.id,
+      companyIds,
+    );
+
+  return companies.flatMap((company) => {
+      const tableCount = tableCounts.get(company.id) ?? 1;
+      return Array.from({ length: tableCount }, (_, i) => {
+        const tableNumber = i + 1;
+        return {
+          id: encodeScheduleUnitId(company.id, tableNumber),
+          companyId: company.id,
+          tableNumber,
+          name: formatCompanyScheduleName(
+            company.name,
+            tableNumber,
+            tableCount,
+          ),
+        };
+      });
+    });
   }),
+
+  deleteRegisteredStudent: adminProcedure
+    .input(z.object({ userId: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const event = await getOrCreateEvent(ctx.db);
+      await ctx.db.$transaction(async (tx) => {
+        await removeStudentAccount(tx, input.userId, event.id);
+      });
+      return { ok: true };
+    }),
 
   updateStudentAccount: adminProcedure
     .input(
@@ -894,7 +947,7 @@ export const adminRouter = createTRPCRouter({
         where: { id: input.userId },
         select: { id: true, role: true },
       });
-      if (!user || user.role !== "STUDENT") {
+      if (user?.role !== "STUDENT") {
         throw new TRPCError({
           code: "NOT_FOUND",
           message: "Student account not found.",
@@ -924,20 +977,58 @@ export const adminRouter = createTRPCRouter({
 
   employerDashboardMetrics: adminProcedure.query(async ({ ctx }) => {
     const event = await getOrCreateEvent(ctx.db);
-    const [used, remaining, pending, approved, paidCount] = await Promise.all([
-      tablesUsed(ctx.db, event.id),
-      tablesRemaining(ctx.db, event),
-      ctx.db.company.count({
-        where: {
-          employers: { some: {} },
-          approvalStatus: "PENDING",
-        },
-      }),
-      ctx.db.company.count({ where: scheduleCompanyWhere }),
-      ctx.db.sponsorship.count({
-        where: { eventId: event.id, paidAt: { not: null } },
-      }),
-    ]);
+    const majorLabel = Object.fromEntries(
+      SEEKING_MAJORS.map((m) => [m.value, m.label]),
+    ) as Record<string, string>;
+
+    const [used, remaining, pending, approved, paidCount, employers] =
+      await Promise.all([
+        tablesUsed(ctx.db, event.id),
+        tablesRemaining(ctx.db, event),
+        ctx.db.company.count({
+          where: {
+            employers: { some: {} },
+            approvalStatus: "PENDING",
+          },
+        }),
+        ctx.db.company.count({ where: scheduleCompanyWhere }),
+        ctx.db.sponsorship.count({
+          where: { eventId: event.id, paidAt: { not: null } },
+        }),
+        ctx.db.employerProfile.findMany({
+          select: { seekingMajors: true, seekingFor: true },
+        }),
+      ]);
+
+    const seekingByMajor = new Map<string, number>();
+    const seekingForCounts = new Map<string, number>();
+    for (const ep of employers) {
+      for (const raw of ep.seekingMajors) {
+        const key = normalizeSeekingMajor(raw);
+        seekingByMajor.set(key, (seekingByMajor.get(key) ?? 0) + 1);
+      }
+      for (const raw of ep.seekingFor) {
+        seekingForCounts.set(raw, (seekingForCounts.get(raw) ?? 0) + 1);
+      }
+    }
+
+    const seekingMajorBreakdown = [...seekingByMajor.entries()]
+      .map(([value, count]) => ({
+        value,
+        label: majorLabel[value] ?? (value === "unknown" ? "Unknown" : value),
+        count,
+      }))
+      .sort((a, b) => b.count - a.count);
+
+    const sponsorships = await ctx.db.sponsorship.findMany({
+      where: { eventId: event.id },
+      select: { tier: true },
+    });
+    const byTier = { SILVER: 0, GOLD: 0, PLATINUM: 0 };
+    for (const s of sponsorships) {
+      byTier[s.tier] += 1;
+    }
+
     return {
       totalTables: event.totalTables,
       tablesUsed: used,
@@ -945,6 +1036,12 @@ export const adminRouter = createTRPCRouter({
       pendingApprovals: pending,
       approvedCompanies: approved,
       paidSponsors: paidCount,
+      employerProfiles: employers.length,
+      seekingMajorBreakdown,
+      seekingForBreakdown: [...seekingForCounts.entries()].map(
+        ([value, count]) => ({ value, count }),
+      ),
+      tierBreakdown: byTier,
     };
   }),
 
@@ -1108,7 +1205,7 @@ export const adminRouter = createTRPCRouter({
         where: { id: input.userId },
         select: { id: true, role: true },
       });
-      if (!user || user.role !== "EMPLOYER") {
+      if (user?.role !== "EMPLOYER") {
         throw new TRPCError({
           code: "NOT_FOUND",
           message: "Employer account not found.",
@@ -1137,42 +1234,21 @@ export const adminRouter = createTRPCRouter({
     }),
 
   masterPlanBoard: adminProcedure.query(async ({ ctx }) => {
-    const event = await getOrCreateEvent(ctx.db);
-    const companies = await ctx.db.company.findMany({
-      where: { employers: { some: {} } },
-      orderBy: { name: "asc" },
-      include: {
-        timeSlots: {
-          where: { eventId: event.id },
-          orderBy: { startsAt: "asc" },
-          include: {
-            booking: {
-              include: {
-                registration: {
-                  include: { student: { select: { fullName: true } } },
-                },
-              },
-            },
-          },
-        },
-      },
-    });
-
-    return companies.map((company) => {
-      const slots = company.timeSlots.map((slot) => ({
+    const units = await fetchAdminScheduleUnits(ctx.db);
+    return units.map((unit) => {
+      const slots = unit.slots.map((slot) => ({
         id: slot.id,
         label: slot.label,
         slotKind: slot.slotKind,
         adminBlockReason: slot.adminBlockReason,
-        studentName:
-          slot.booking?.registration.student.fullName ?? null,
+        studentName: slot.studentName,
       }));
       const bookedCount = slots.filter(
         (s) => s.slotKind === "BOOKABLE" && s.studentName,
       ).length;
       return {
-        id: company.id,
-        name: company.name,
+        id: unit.id,
+        name: unit.name,
         bookedCount,
         slotCount: slots.length,
         slots,

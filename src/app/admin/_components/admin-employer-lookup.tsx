@@ -108,7 +108,7 @@ function EmployerCard({
             disabled={denyPending}
             onClick={onDeny}
           >
-            {row.approvalStatus === "PENDING" ? "Deny" : "Remove"}
+            {row.approvalStatus === "PENDING" ? "Deny" : "Delete"}
           </Button>
           <Button type="button" size="sm" variant="ghost" onClick={onEdit}>
             Edit login
@@ -234,10 +234,10 @@ export default function AdminEmployerLookup() {
         confirmPassword: editConfirm || undefined,
       },
       {
-        onSuccess: async () => {
+        onSuccess: () => {
           setEditingUserId(null);
-          await utils.admin.listRegisteredEmployers.invalidate();
-          await utils.admin.searchRegisteredEmployers.invalidate();
+          void utils.admin.listRegisteredEmployers.invalidate();
+          void utils.admin.searchRegisteredEmployers.invalidate();
         },
         onError: (e) => setAccountError(e.message),
       },
@@ -246,7 +246,7 @@ export default function AdminEmployerLookup() {
 
   function confirmDeny(row: EmployerRow) {
     const action =
-      row.approvalStatus === "PENDING" ? "Deny and remove" : "Remove";
+      row.approvalStatus === "PENDING" ? "Deny and remove" : "Delete";
     const paidNote = row.paidAt
       ? "\n\nThis company has a recorded payment. You must process any refund yourself (e.g. in Square); this tool only removes their account and event data."
       : "";

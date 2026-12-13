@@ -5,6 +5,7 @@ import {
 import type { Event, Prisma, PrismaClient } from "../../../generated/prisma";
 
 export type PrismaDbClient = PrismaClient | Prisma.TransactionClient;
+import { getCompanyTableCountsForEvent } from "@/server/api/company-tables";
 import { DEFAULT_TOTAL_TABLES, EVENT_NAME } from "@/server/api/sponsorship";
 
 /** Placeholder event day until admin sets real dates */
@@ -18,15 +19,13 @@ export async function getOrCreateEvent(db: PrismaDbClient) {
     orderBy: { id: "asc" },
   });
 
-  if (!event) {
-    event = await db.event.create({
-      data: {
-        name: EVENT_NAME,
-        totalTables: DEFAULT_TOTAL_TABLES,
-        startsAt: EVENT_DAY,
-      },
-    });
-  }
+  event ??= await db.event.create({
+    data: {
+      name: EVENT_NAME,
+      totalTables: DEFAULT_TOTAL_TABLES,
+      startsAt: EVENT_DAY,
+    },
+  });
 
   return event;
 }
@@ -81,17 +80,24 @@ export function easternMinutesFromUtc(instant: Date) {
 type SlotMapRow = {
   id: string;
   startsAt: Date;
+  tableNumber?: number;
   booking?: { registrationId: string } | null;
 };
 
-/** One DB row per template time, per company (stable id for bookings). */
+/** One DB row per template time, per company table (stable id for bookings). */
 export function mapCompanySlotsToTemplate<T extends SlotMapRow & { label?: string }>(
   defs: { startsAt: Date; label?: string }[],
   companySlots: T[],
   preferSlotIds?: ReadonlySet<string>,
+  tableNumber?: number,
 ): T[] {
+  const scoped =
+    tableNumber != null
+      ? companySlots.filter((s) => (s.tableNumber ?? 1) === tableNumber)
+      : companySlots;
+
   const labelToRows = new Map<string, T[]>();
-  for (const slot of companySlots) {
+  for (const slot of scoped) {
     const label = (slot as T & { label?: string }).label;
     if (!label) continue;
     const list = labelToRows.get(label) ?? [];
@@ -103,7 +109,7 @@ export function mapCompanySlotsToTemplate<T extends SlotMapRow & { label?: strin
   for (const def of defs) {
     const targetMs = def.startsAt.getTime();
     const label = def.label;
-    const exact = companySlots.filter((c) => c.startsAt.getTime() === targetMs);
+    const exact = scoped.filter((c) => c.startsAt.getTime() === targetMs);
     const byLabel = label ? (labelToRows.get(label) ?? []) : [];
     const pool: T[] = [];
     for (const row of exact) {
@@ -130,101 +136,184 @@ export function mapCompanySlotsToTemplate<T extends SlotMapRow & { label?: strin
   return ordered;
 }
 
+type GlobalBreakInfo = { reason: string | null };
+
+/**
+ * Template times already blocked for every other employer who has that slot
+ * (pending or approved). `excludeCompanyIds` are ignored so a new company's
+ * open rows cannot hide an existing event-wide break.
+ */
+async function findGlobalBreakTimes(
+  db: PrismaDbClient,
+  eventId: string,
+  defs: { label: string; startsAt: Date }[],
+  excludeCompanyIds: string[] = [],
+): Promise<Map<number, GlobalBreakInfo>> {
+  const result = new Map<number, GlobalBreakInfo>();
+  if (defs.length === 0) return result;
+
+  const exclude = new Set(excludeCompanyIds);
+  const peerIds = (
+    await db.company.findMany({
+      where: { employers: { some: {} } },
+      select: { id: true },
+    })
+  )
+    .map((c) => c.id)
+    .filter((id) => !exclude.has(id));
+  if (peerIds.length === 0) return result;
+
+  const slots = await db.companyTimeSlot.findMany({
+    where: { eventId, companyId: { in: peerIds } },
+    select: {
+      companyId: true,
+      label: true,
+      startsAt: true,
+      slotKind: true,
+      adminBlockReason: true,
+    },
+  });
+  const byCompany = new Map<string, typeof slots>();
+  for (const slot of slots) {
+    const list = byCompany.get(slot.companyId) ?? [];
+    list.push(slot);
+    byCompany.set(slot.companyId, list);
+  }
+
+  for (const def of defs) {
+    let peersWithSlot = 0;
+    let blockedPeers = 0;
+    let reason: string | null = null;
+
+    for (const peerId of peerIds) {
+      const rows = slotsAtTemplateTime(byCompany.get(peerId) ?? [], def);
+      if (rows.length === 0) continue;
+      peersWithSlot++;
+      if (rows.every((row) => row.slotKind === "BREAK")) {
+        blockedPeers++;
+        const withReason = rows.find((r) => r.adminBlockReason);
+        if (withReason?.adminBlockReason) reason = withReason.adminBlockReason;
+      }
+    }
+
+    if (peersWithSlot > 0 && blockedPeers === peersWithSlot) {
+      result.set(def.startsAt.getTime(), {
+        reason: reason ?? "Event-wide block",
+      });
+    }
+  }
+
+  return result;
+}
+
+function slotsAtTemplateTime<
+  T extends {
+    label: string;
+    startsAt: Date;
+    tableNumber?: number;
+    slotKind?: string;
+    adminBlockReason?: string | null;
+  },
+>(companySlots: T[], def: { label: string; startsAt: Date }, tableNumber?: number) {
+  const defMs = def.startsAt.getTime();
+  return companySlots.filter((s) => {
+    if (tableNumber != null && (s.tableNumber ?? 1) !== tableNumber) return false;
+    return s.startsAt.getTime() === defMs || s.label === def.label;
+  });
+}
+
 /** Align rows to template instants; move bookings off legacy “ghost” grids. */
 async function reconcileCompanySlotsToTemplate(
   db: PrismaDbClient,
   eventId: string,
   companyId: string,
   defs: { label: string; startsAt: Date; endsAt: Date }[],
+  globalBreaks = new Map<number, GlobalBreakInfo>(),
+  tableCount = 1,
 ) {
   const templateMs = new Set(defs.map((d) => d.startsAt.getTime()));
   const labelToDef = new Map(defs.map((d) => [d.label, d]));
 
-  let slots = await db.companyTimeSlot.findMany({
+  const slots = await db.companyTimeSlot.findMany({
     where: { eventId, companyId },
     include: { booking: true },
   });
 
-  const canonicalByMs = new Map<number, (typeof slots)[0]>();
-  for (const slot of slots) {
-    if (templateMs.has(slot.startsAt.getTime())) {
-      canonicalByMs.set(slot.startsAt.getTime(), slot);
-    }
-  }
-
-  for (const def of defs) {
-    const ms = def.startsAt.getTime();
-    if (canonicalByMs.has(ms)) continue;
-    const created = await db.companyTimeSlot.create({
-      data: {
-        eventId,
-        companyId,
-        label: def.label,
-        startsAt: def.startsAt,
-        endsAt: def.endsAt,
-        slotKind: "BOOKABLE",
-      },
-      include: { booking: true },
-    });
-    canonicalByMs.set(ms, created);
-    slots.push(created);
-  }
-
-  for (const slot of slots) {
-    if (templateMs.has(slot.startsAt.getTime())) continue;
-
-    const def = labelToDef.get(slot.label);
-    if (!def) {
-      if (!slot.booking) {
-        await db.companyTimeSlot.delete({ where: { id: slot.id } });
+  for (let tableNumber = 1; tableNumber <= tableCount; tableNumber++) {
+    const tableSlots = slots.filter(
+      (s) => (s.tableNumber ?? 1) === tableNumber,
+    );
+    const canonicalByMs = new Map<number, (typeof slots)[0]>();
+    for (const slot of tableSlots) {
+      if (templateMs.has(slot.startsAt.getTime())) {
+        canonicalByMs.set(slot.startsAt.getTime(), slot);
       }
-      continue;
     }
 
-    const canonical = canonicalByMs.get(def.startsAt.getTime());
-    if (!canonical) continue;
-
-    if (slot.booking) {
-      const freshCanonical = await db.companyTimeSlot.findUnique({
-        where: { id: canonical.id },
+    for (const def of defs) {
+      const ms = def.startsAt.getTime();
+      if (canonicalByMs.has(ms)) continue;
+      const globalBreak = globalBreaks.get(ms);
+      const created = await db.companyTimeSlot.create({
+        data: {
+          eventId,
+          companyId,
+          tableNumber,
+          label: def.label,
+          startsAt: def.startsAt,
+          endsAt: def.endsAt,
+          slotKind: globalBreak ? "BREAK" : "BOOKABLE",
+          adminBlockReason: globalBreak?.reason ?? null,
+        },
         include: { booking: true },
       });
-      if (freshCanonical && !freshCanonical.booking) {
-        await db.studentSlotBooking.update({
-          where: { id: slot.booking.id },
-          data: { slotId: freshCanonical.id },
-        });
-        canonicalByMs.set(def.startsAt.getTime(), {
-          ...freshCanonical,
-          booking: slot.booking,
-        });
-        await db.companyTimeSlot.deleteMany({ where: { id: slot.id } });
-      }
-      continue;
+      canonicalByMs.set(ms, created);
+      slots.push(created);
     }
 
-    await db.companyTimeSlot.deleteMany({ where: { id: slot.id } });
+    for (const slot of tableSlots) {
+      if (templateMs.has(slot.startsAt.getTime())) continue;
+
+      const def = labelToDef.get(slot.label);
+      if (!def) {
+        if (!slot.booking) {
+          await db.companyTimeSlot.deleteMany({ where: { id: slot.id } });
+        }
+        continue;
+      }
+
+      const canonical = canonicalByMs.get(def.startsAt.getTime());
+      if (!canonical) continue;
+
+      if (slot.booking) {
+        const freshCanonical = await db.companyTimeSlot.findUnique({
+          where: { id: canonical.id },
+          include: { booking: true },
+        });
+        if (freshCanonical && !freshCanonical.booking) {
+          await db.studentSlotBooking.update({
+            where: { id: slot.booking.id },
+            data: { slotId: freshCanonical.id },
+          });
+          canonicalByMs.set(def.startsAt.getTime(), {
+            ...freshCanonical,
+            booking: slot.booking,
+          });
+          await db.companyTimeSlot.deleteMany({ where: { id: slot.id } });
+        }
+        continue;
+      }
+
+      await db.companyTimeSlot.deleteMany({ where: { id: slot.id } });
+    }
   }
 }
 
-function canonicalSlotForTemplate<
-  T extends {
-    label: string;
-    startsAt: Date;
-    slotKind: string;
-    adminBlockReason: string | null;
-    id: string;
-    booking?: { id: string } | null;
-  },
->(companySlots: T[], def: { label: string; startsAt: Date }) {
-  const defMs = def.startsAt.getTime();
-  return (
-    companySlots.find((s) => s.startsAt.getTime() === defMs) ??
-    companySlots.find((s) => s.label === def.label)
-  );
-}
-
-/** Copy event-wide breaks when every other employer already has that time blocked. */
+/**
+ * Copy event-wide breaks onto companies that still show those times as open.
+ * Peers include pending + approved employers so a company approved after a
+ * global block still inherits it.
+ */
 async function syncGlobalBlocksForCompanies(
   db: PrismaDbClient,
   eventId: string,
@@ -234,15 +323,16 @@ async function syncGlobalBlocksForCompanies(
   if (companyIds.length === 0) return;
 
   const defs = buildSlotDefinitionsForEvent(event);
-  const allIds = (
-    await db.company.findMany({
-      where: { employers: { some: {} } },
-      select: { id: true },
-    })
-  ).map((c) => c.id);
+  const globalBreaks = await findGlobalBreakTimes(
+    db,
+    eventId,
+    defs,
+    companyIds,
+  );
+  if (globalBreaks.size === 0) return;
 
   const slots = await db.companyTimeSlot.findMany({
-    where: { eventId, companyId: { in: allIds } },
+    where: { eventId, companyId: { in: companyIds } },
     include: { booking: { select: { id: true } } },
   });
   const byCompany = new Map<string, typeof slots>();
@@ -252,40 +342,18 @@ async function syncGlobalBlocksForCompanies(
     byCompany.set(slot.companyId, list);
   }
 
-  for (const companyId of companyIds) {
-    const others = allIds.filter((id) => id !== companyId);
-    if (others.length === 0) continue;
+  for (const slot of slots) {
+    const globalBreak = globalBreaks.get(slot.startsAt.getTime());
+    if (!globalBreak) continue;
+    if (slot.slotKind === "BREAK" || slot.booking) continue;
 
-    const companySlots = byCompany.get(companyId) ?? [];
-
-    for (const def of defs) {
-      let blockedOthers = 0;
-      let reason: string | null = null;
-
-      for (const otherId of others) {
-        const row = canonicalSlotForTemplate(
-          byCompany.get(otherId) ?? [],
-          def,
-        );
-        if (row?.slotKind === "BREAK") {
-          blockedOthers++;
-          if (row.adminBlockReason) reason = row.adminBlockReason;
-        }
-      }
-
-      if (blockedOthers !== others.length) continue;
-
-      const target = canonicalSlotForTemplate(companySlots, def);
-      if (!target || target.slotKind === "BREAK" || target.booking) continue;
-
-      await db.companyTimeSlot.update({
-        where: { id: target.id },
-        data: {
-          slotKind: "BREAK",
-          adminBlockReason: reason ?? "Event-wide block",
-        },
-      });
-    }
+    await db.companyTimeSlot.update({
+      where: { id: slot.id },
+      data: {
+        slotKind: "BREAK",
+        adminBlockReason: globalBreak.reason ?? "Event-wide block",
+      },
+    });
   }
 }
 
@@ -299,8 +367,29 @@ export async function ensureCompanySlotsForEvent(
   if (companyIds.length === 0) return;
 
   const defs = buildSlotDefinitionsForEvent(event);
+  // Snapshot breaks from other employers before creating rows for newcomers.
+  const globalBreaks = await findGlobalBreakTimes(
+    db,
+    eventId,
+    defs,
+    companyIds,
+  );
+
+  const tableCounts = await getCompanyTableCountsForEvent(
+    db,
+    eventId,
+    companyIds,
+  );
+
   for (const companyId of companyIds) {
-    await reconcileCompanySlotsToTemplate(db, eventId, companyId, defs);
+    await reconcileCompanySlotsToTemplate(
+      db,
+      eventId,
+      companyId,
+      defs,
+      globalBreaks,
+      tableCounts.get(companyId) ?? 1,
+    );
   }
   await syncGlobalBlocksForCompanies(db, eventId, event, companyIds);
 }

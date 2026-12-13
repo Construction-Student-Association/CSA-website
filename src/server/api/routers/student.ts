@@ -4,6 +4,11 @@ import { z } from "zod";
 
 import { SEEKING_MAJORS } from "@/data/employer-options";
 import {
+  encodeScheduleUnitId,
+  formatCompanyScheduleName,
+  getCompanyTableCountsForEvent,
+} from "@/server/api/company-tables";
+import {
   buildSlotDefinitionsForEvent,
   easternMinutesFromUtc,
   ensureCompanySlots,
@@ -13,7 +18,14 @@ import {
   MAX_STUDENT_SLOT_BOOKINGS,
 } from "@/server/api/event";
 import { scheduleCompanyWhere } from "@/server/api/employer-companies";
-import { isStudentRegistrationOpen } from "@/server/api/registration";
+import {
+  getStudentPortalPhase,
+  isStudentRegistrationOpen,
+} from "@/server/api/registration";
+import {
+  formatEventDate,
+  nextAnnualEventDate,
+} from "@/lib/event-timezone";
 import {
   createTRPCRouter,
   protectedProcedure,
@@ -104,9 +116,41 @@ export const studentRouter = createTRPCRouter({
     });
 
     const registration = profile?.registrations[0] ?? null;
+    const portalPhase = getStudentPortalPhase(event);
+    const studentRegistrationOpen = isStudentRegistrationOpen(event);
+
+    const myBookings =
+      registration != null
+        ? await ctx.db.studentSlotBooking.findMany({
+            where: { registrationId: registration.id },
+            include: {
+              slot: { include: { company: { select: { id: true, name: true } } } },
+            },
+            orderBy: { slot: { startsAt: "asc" } },
+          })
+        : [];
+
+    const bookingCompanyIds = [
+      ...new Set(myBookings.map((b) => b.slot.companyId)),
+    ];
+    const tableCounts = await getCompanyTableCountsForEvent(
+      ctx.db,
+      event.id,
+      bookingCompanyIds,
+    );
+
+    const nextEventDate = nextAnnualEventDate(event.startsAt);
 
     return {
-      event: { id: event.id, name: event.name },
+      event: {
+        id: event.id,
+        name: event.name,
+        startsAt: event.startsAt,
+        endsAt: event.endsAt,
+      },
+      portalPhase,
+      studentRegistrationOpen,
+      nextEventDateLabel: nextEventDate ? formatEventDate(nextEventDate) : null,
       email: ctx.session.user.email ?? null,
       profile: profile
         ? {
@@ -116,6 +160,22 @@ export const studentRouter = createTRPCRouter({
           }
         : null,
       registration,
+      myBookings: myBookings.map((b) => {
+        const tableCount = tableCounts.get(b.slot.companyId) ?? 1;
+        return {
+          id: b.id,
+          slotId: b.slotId,
+          companyId: b.slot.companyId,
+          companyName: formatCompanyScheduleName(
+            b.slot.company.name,
+            b.slot.tableNumber,
+            tableCount,
+          ),
+          label: b.slot.label,
+          startsAt: b.slot.startsAt,
+          endsAt: b.slot.endsAt,
+        };
+      }),
     };
   }),
 
@@ -176,6 +236,11 @@ export const studentRouter = createTRPCRouter({
           },
         });
 
+        await tx.user.update({
+          where: { id: ctx.session.user.id },
+          data: { name: input.fullName.trim() },
+        });
+
         if (input.resumeObjectKey && input.resumeFileName) {
           await tx.studentRegistration.update({
             where: { id: registration.id },
@@ -222,6 +287,11 @@ export const studentRouter = createTRPCRouter({
           },
         });
 
+        await tx.user.update({
+          where: { id: ctx.session.user.id },
+          data: { name: input.fullName.trim() },
+        });
+
         const existing = await tx.studentRegistration.findUnique({
           where: {
             eventId_studentId: {
@@ -252,6 +322,9 @@ export const studentRouter = createTRPCRouter({
     await requireStudentRole(ctx.db, ctx.session.user);
 
     const event = await getOrCreateEvent(ctx.db);
+    const portalPhase = getStudentPortalPhase(event);
+    const schedulingOpen = portalPhase === "REGISTRATION";
+
     const profile = await ctx.db.studentProfile.findUnique({
       where: { userId: ctx.session.user.id },
     });
@@ -259,11 +332,14 @@ export const studentRouter = createTRPCRouter({
     if (!profile) {
       return {
         needsRegistration: true as const,
+        portalPhase,
+        schedulingOpen,
         event: { id: event.id, name: event.name },
         maxSlots: MAX_STUDENT_SLOT_BOOKINGS,
         myBookingCount: 0,
         registrationId: null,
         companies: [],
+        myBookings: [],
       };
     }
 
@@ -279,10 +355,61 @@ export const studentRouter = createTRPCRouter({
     if (!registration) {
       return {
         needsRegistration: true as const,
+        portalPhase,
+        schedulingOpen,
         event: { id: event.id, name: event.name },
         maxSlots: MAX_STUDENT_SLOT_BOOKINGS,
         myBookingCount: 0,
         registrationId: null,
+        companies: [],
+        myBookings: [],
+      };
+    }
+
+    const myBookingsRaw = await ctx.db.studentSlotBooking.findMany({
+      where: { registrationId: registration.id },
+      include: {
+        slot: { include: { company: { select: { id: true, name: true } } } },
+      },
+      orderBy: { slot: { startsAt: "asc" } },
+    });
+
+    const myBookingCompanyIds = [
+      ...new Set(myBookingsRaw.map((b) => b.slot.companyId)),
+    ];
+    const myBookingTableCounts = await getCompanyTableCountsForEvent(
+      ctx.db,
+      event.id,
+      myBookingCompanyIds,
+    );
+
+    const myBookings = myBookingsRaw.map((b) => {
+      const tableCount = myBookingTableCounts.get(b.slot.companyId) ?? 1;
+      return {
+        id: b.id,
+        slotId: b.slotId,
+        companyId: b.slot.companyId,
+        companyName: formatCompanyScheduleName(
+          b.slot.company.name,
+          b.slot.tableNumber,
+          tableCount,
+        ),
+        label: b.slot.label,
+        startsAt: b.slot.startsAt,
+        endsAt: b.slot.endsAt,
+      };
+    });
+
+    if (!schedulingOpen) {
+      return {
+        needsRegistration: false as const,
+        portalPhase,
+        schedulingOpen,
+        event: { id: event.id, name: event.name },
+        maxSlots: MAX_STUDENT_SLOT_BOOKINGS,
+        myBookingCount: myBookings.length,
+        registrationId: registration.id,
+        myBookings,
         companies: [],
       };
     }
@@ -329,39 +456,29 @@ export const studentRouter = createTRPCRouter({
       byCompany.set(slot.companyId, list);
     }
 
-    const myBookingsRaw = await ctx.db.studentSlotBooking.findMany({
-      where: { registrationId: registration.id },
-      include: {
-        slot: { include: { company: { select: { id: true, name: true } } } },
-      },
-      orderBy: { slot: { startsAt: "asc" } },
-    });
+    const tableCounts = await getCompanyTableCountsForEvent(
+      ctx.db,
+      event.id,
+      companyIds,
+    );
 
-    const myBookingCount = myBookingsRaw.length;
-    const myBookedSlotIds = new Set(myBookingsRaw.map((b) => b.slotId));
+    const myBookingCount = myBookings.length;
+    const myBookedSlotIds = new Set(myBookings.map((b) => b.slotId));
 
-    return {
-      needsRegistration: false as const,
-      event: { id: event.id, name: event.name },
-      maxSlots: MAX_STUDENT_SLOT_BOOKINGS,
-      myBookingCount,
-      registrationId: registration.id,
-      myBookings: myBookingsRaw.map((b) => ({
-        id: b.id,
-        slotId: b.slotId,
-        companyId: b.slot.companyId,
-        companyName: b.slot.company.name,
-        label: b.slot.label,
-        startsAt: b.slot.startsAt,
-      })),
-      companies: companies.map((company) => {
-        const seeking = company.employers[0]?.seekingMajors ?? [];
+    const scheduleUnits = companies.flatMap((company) => {
+      const tableCount = tableCounts.get(company.id) ?? 1;
+      const seeking = company.employers[0]?.seekingMajors ?? [];
+      const companySlots = byCompany.get(company.id) ?? [];
+
+      return Array.from({ length: tableCount }, (_, i) => {
+        const tableNumber = i + 1;
         const companyRows = mapCompanySlotsToTemplate(
           slotTemplate,
-          byCompany.get(company.id) ?? [],
+          companySlots,
           myBookedSlotIds,
+          tableNumber,
         );
-        const slots = companyRows.map((slot) => {
+        const unitSlots = companyRows.map((slot) => {
           const isBreak = slot.slotKind === "BREAK";
           const booked = slot.booking !== null;
           const isMine = slot.booking?.registrationId === registration.id;
@@ -375,19 +492,37 @@ export const studentRouter = createTRPCRouter({
             isTaken: !isBreak && booked && !isMine,
           };
         });
-        const openCount = slots.filter(
+        const openCount = unitSlots.filter(
           (s) => !s.isBreak && !s.isTaken && !s.isMine,
         ).length;
         return {
-          id: company.id,
-          name: company.name,
+          id: encodeScheduleUnitId(company.id, tableNumber),
+          companyId: company.id,
+          tableNumber,
+          name: formatCompanyScheduleName(
+            company.name,
+            tableNumber,
+            tableCount,
+          ),
           seekingMajors: seeking,
           seekingLabel: seeking.map((v) => majorLabel[v] ?? v).join(", "),
           openSlotCount: openCount,
-          isFull: openCount === 0 && !slots.some((s) => s.isMine),
-          slots,
+          isFull: openCount === 0 && !unitSlots.some((s) => s.isMine),
+          slots: unitSlots,
         };
-      }),
+      });
+    });
+
+    return {
+      needsRegistration: false as const,
+      portalPhase,
+      schedulingOpen,
+      event: { id: event.id, name: event.name },
+      maxSlots: MAX_STUDENT_SLOT_BOOKINGS,
+      myBookingCount,
+      registrationId: registration.id,
+      myBookings,
+      companies: scheduleUnits,
     };
   }),
 
@@ -495,11 +630,15 @@ export const studentRouter = createTRPCRouter({
       }
 
       if (
-        myBookings.some((b) => b.slot.companyId === slotAfterReconcile.companyId)
+        myBookings.some(
+          (b) =>
+            b.slot.companyId === slotAfterReconcile.companyId &&
+            b.slot.tableNumber === slotAfterReconcile.tableNumber,
+        )
       ) {
         throw new TRPCError({
           code: "CONFLICT",
-          message: "You can only book one time slot per company.",
+          message: "You can only book one time slot per company table.",
         });
       }
 
@@ -522,7 +661,7 @@ export const studentRouter = createTRPCRouter({
             where: { id: slotAfterReconcile.id },
             include: { booking: true },
           });
-          if (!fresh || fresh.eventId !== event.id) {
+          if (fresh?.eventId !== event.id) {
             throw new TRPCError({
               code: "NOT_FOUND",
               message: "Time slot not found.",

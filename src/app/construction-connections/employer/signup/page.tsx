@@ -12,6 +12,7 @@ import { api } from "@/trpc/react";
 
 export default function EmployerSignupPage() {
   const router = useRouter();
+  const landing = api.cc.publicLanding.useQuery();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -34,6 +35,45 @@ export default function EmployerSignupPage() {
     },
     onError: (err) => setError(err.message),
   });
+
+  const signupOpen = landing.data?.employerSignupOpen ?? false;
+
+  if (landing.isPending) {
+    return (
+      <>
+        <PageHero title="Create employer account" />
+        <Section>
+          <Card>Loading…</Card>
+        </Section>
+      </>
+    );
+  }
+
+  if (!signupOpen) {
+    return (
+      <>
+        <PageHero title="Create employer account" />
+        <Section>
+          <Card>
+            <H2>Registration is closed</H2>
+            <p className="mt-2 text-steel">
+              Employer accounts can only be created while registration is open
+              and tables are available. Log in anytime if you already have an
+              account.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button href="/construction-connections/employer/login">
+                Log in
+              </Button>
+              <Button href="/construction-connections" variant="ghost">
+                Back
+              </Button>
+            </div>
+          </Card>
+        </Section>
+      </>
+    );
+  }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();

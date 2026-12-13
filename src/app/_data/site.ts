@@ -15,11 +15,20 @@ export const site = {
 };
 
 export type NavLink = { label: string; href: string };
-export type NavGroup = NavLink | { label: string; children: NavLink[] };
+export type NavGroup =
+  | NavLink
+  | { label: string; href?: string; children: NavLink[] };
 
 // The navbar menu. Items with `children` become dropdowns (and grouped lists in the phone menu).
 export const navGroups: NavGroup[] = [
   { label: 'About', href: '/about' },
   { label: 'Committees', href: '/committees' },
-  { label: 'Construction Connections', href: '/construction-connections' },
+  {
+    label: 'Construction Connections',
+    href: '/construction-connections',
+    children: [
+      { label: 'Registration', href: '/construction-connections' },
+      { label: 'Sponsors', href: '/construction-connections/sponsors' },
+    ],
+  },
 ];

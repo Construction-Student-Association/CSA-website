@@ -18,9 +18,9 @@ export const TIER_CONFIG: Record<
     priceCents: 200_000, // $2,000 — filler
     tables: 2,
     benefits: [
-      "Full Page Feature on Website",
       "2 Tables at Event",
       "All student resumes",
+      "Ad on Website",
     ],
   },
   GOLD: {
@@ -28,9 +28,9 @@ export const TIER_CONFIG: Record<
     priceCents: 100_000, // $1,000 — filler
     tables: 1,
     benefits: [
-      "Half Page Feature on Website",
       "1 Table at Event",
       "All student resumes",
+      "Ad on Website",
     ],
   },
   SILVER: {
@@ -40,6 +40,7 @@ export const TIER_CONFIG: Record<
     benefits: [
       "1 Table at Event",
       "Resumes only for students scheduled with table",
+      "Ad on Website",
     ],
   },
 };

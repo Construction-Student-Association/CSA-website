@@ -12,6 +12,7 @@ import { api } from "@/trpc/react";
 
 export default function StudentSignupPage() {
   const router = useRouter();
+  const landing = api.cc.publicLanding.useQuery();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -34,6 +35,44 @@ export default function StudentSignupPage() {
     },
     onError: (err) => setError(err.message),
   });
+
+  const signupOpen = landing.data?.studentSignupOpen ?? false;
+
+  if (landing.isPending) {
+    return (
+      <>
+        <PageHero title="Create student account" />
+        <Section>
+          <Card>Loading…</Card>
+        </Section>
+      </>
+    );
+  }
+
+  if (!signupOpen) {
+    return (
+      <>
+        <PageHero title="Create student account" />
+        <Section>
+          <Card>
+            <H2>Registration is closed</H2>
+            <p className="mt-2 text-steel">
+              Student accounts can only be created while registration is open.
+              You can log in anytime if you already have an account.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button href="/construction-connections/student/login">
+                Log in
+              </Button>
+              <Button href="/construction-connections" variant="ghost">
+                Back
+              </Button>
+            </div>
+          </Card>
+        </Section>
+      </>
+    );
+  }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();

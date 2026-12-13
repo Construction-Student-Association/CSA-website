@@ -6,7 +6,7 @@ import { requireAdminSession } from "@/server/api/admin-auth";
 import { db } from "@/server/db";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ companyId: string }> },
 ) {
   const session = await requireAdminSession();
@@ -15,7 +15,13 @@ export async function GET(
   }
 
   const { companyId } = await ctx.params;
-  const data = await fetchCompanySlotsExport(db, companyId);
+  const tableParam = new URL(req.url).searchParams.get("table");
+  const tableNumber = tableParam ? Math.max(1, Number.parseInt(tableParam, 10)) : 1;
+  const data = await fetchCompanySlotsExport(
+    db,
+    companyId,
+    Number.isFinite(tableNumber) ? tableNumber : 1,
+  );
   if (!data) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

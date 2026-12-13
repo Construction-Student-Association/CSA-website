@@ -25,7 +25,7 @@ export default function StudentProfileForm({
   const [gradYear, setGradYear] = useState(
     () => new Date().getFullYear() + 1,
   );
-  const [major, setMajor] = useState<string>(SEEKING_MAJORS[0]!.value);
+  const [major, setMajor] = useState<string>(SEEKING_MAJORS[0].value);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [existingResumeName, setExistingResumeName] = useState<string | null>(
     null,
@@ -246,7 +246,7 @@ export default function StudentProfileForm({
 
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-steel-dark">
-                Resume (PDF, max 5 MB)
+                Resume (PDF, 1 page, max 5 MB)
                 {isEdit ? " — leave unchanged unless replacing" : ""}
               </span>
               <input

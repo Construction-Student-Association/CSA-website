@@ -33,12 +33,21 @@ export default function AdminExportsCard({ embedded }: { embedded?: boolean }) {
           </summary>
           <ul className="mt-3 flex max-h-48 flex-col gap-1 overflow-y-auto text-sm">
             {companies.data.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-medium text-steel-dark">{c.name}</span>
+                <span className="text-steel">·</span>
                 <a
-                  href={`/api/admin/export/company/${c.id}`}
+                  href={`/api/admin/export/company/${c.companyId}${c.tableNumber > 1 ? `?table=${c.tableNumber}` : ""}`}
                   className="text-csa-red underline hover:no-underline"
                 >
-                  {c.name}
+                  Schedule (CSV)
+                </a>
+                <span className="text-steel">·</span>
+                <a
+                  href={`/api/admin/export/company/${c.companyId}/resumes${c.tableNumber > 1 ? `?table=${c.tableNumber}` : ""}`}
+                  className="text-csa-red underline hover:no-underline"
+                >
+                  Resumes (ZIP)
                 </a>
               </li>
             ))}

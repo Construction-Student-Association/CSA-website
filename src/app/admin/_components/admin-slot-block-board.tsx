@@ -16,12 +16,6 @@ type BoardSlot = {
   studentName: string | null;
 };
 
-type BoardCompany = {
-  id: string;
-  name: string;
-  slots: BoardSlot[];
-};
-
 type ActiveBlock = {
   startsAtMs: number;
   label: string;
@@ -165,7 +159,9 @@ export default function AdminSlotBlockBoard() {
   const [employerMode, setEmployerMode] = useState(false);
   const [addBlockMode, setAddBlockMode] = useState(false);
   const [companyQuery, setCompanyQuery] = useState("");
-  const [expandedCompanyId, setExpandedCompanyId] = useState<string | null>(null);
+  const [expandedCompanyIds, setExpandedCompanyIds] = useState<Set<string>>(
+    () => new Set(),
+  );
 
   const [selectedBlockTimes, setSelectedBlockTimes] = useState<Set<number>>(
     new Set(),
@@ -180,6 +176,7 @@ export default function AdminSlotBlockBoard() {
   });
   const board = api.admin.adminSchedulingBoard.useQuery(undefined, {
     enabled: employerMode,
+    retry: 1,
   });
 
   const invalidate = async () => {
@@ -228,7 +225,10 @@ export default function AdminSlotBlockBoard() {
     onError: (e) => setActionError(e.message),
   });
 
-  const activeBlocks: ActiveBlock[] = blocksQuery.data?.blocks ?? [];
+  const activeBlocks = useMemo(
+    () => (blocksQuery.data?.blocks ?? []) as ActiveBlock[],
+    [blocksQuery.data?.blocks],
+  );
   const templateTimes: TemplateTime[] = blocksQuery.data?.templateTimes ?? [];
   const employerCount = blocksQuery.data?.companyCount ?? 0;
 
@@ -568,7 +568,23 @@ export default function AdminSlotBlockBoard() {
         </>
       )}
 
-      {employerMode && employerCount > 0 && (
+      {employerMode && board.isPending && (
+        <p className="text-sm text-steel">Loading employer schedules…</p>
+      )}
+      {employerMode && board.isError && (
+        <p className="text-sm text-csa-red" role="alert">
+          Could not load schedules: {board.error.message}
+        </p>
+      )}
+
+      {employerMode &&
+        !board.isPending &&
+        !board.isError &&
+        companies.length === 0 && (
+          <p className="text-sm text-steel">No companies on the event yet.</p>
+        )}
+
+      {employerMode && !board.isPending && !board.isError && companies.length > 0 && (
         <>
           <input
             type="search"
@@ -580,7 +596,7 @@ export default function AdminSlotBlockBoard() {
           />
           <div className="grid max-h-[28rem] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
             {filteredCompanies.map((company) => {
-              const expanded = expandedCompanyId === company.id;
+              const expanded = expandedCompanyIds.has(company.id);
               return (
                 <div
                   key={company.id}
@@ -588,10 +604,14 @@ export default function AdminSlotBlockBoard() {
                 >
                   <button
                     type="button"
+                    aria-expanded={expanded}
                     onClick={() =>
-                      setExpandedCompanyId((id) =>
-                        id === company.id ? null : company.id,
-                      )
+                      setExpandedCompanyIds((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(company.id)) next.delete(company.id);
+                        else next.add(company.id);
+                        return next;
+                      })
                     }
                     className="flex w-full items-center justify-between gap-2 p-4 text-left hover:bg-mist/30"
                   >
@@ -626,6 +646,9 @@ export default function AdminSlotBlockBoard() {
               );
             })}
           </div>
+          {filteredCompanies.length === 0 && (
+            <p className="text-sm text-steel">No employers match your search.</p>
+          )}
           <div className="rounded-xl border border-line bg-mist/30 p-4">
             <label className="flex max-w-lg flex-col gap-1 text-sm">
               Reason (admins only)

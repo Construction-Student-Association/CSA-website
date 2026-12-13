@@ -17,8 +17,9 @@ export function isRegistrationWindowOpen(
   now: Date = new Date(),
   options?: { defaultWhenUnset?: boolean },
 ) {
-  if (mode === "FORCE_OPEN") return true;
   if (mode === "FORCE_CLOSED") return false;
+  /** Admin override: ignore scheduled open/close until they return to AUTO. */
+  if (mode === "FORCE_OPEN") return true;
 
   const defaultWhenUnset = options?.defaultWhenUnset ?? false;
   if (!opensAt && !closesAt) return defaultWhenUnset;
@@ -43,7 +44,26 @@ export function isStudentRegistrationOpen(
       mode: event.studentRegistrationMode,
     },
     now,
-    { defaultWhenUnset: true },
+    { defaultWhenUnset: false },
+  );
+}
+
+/** Student signup per scheduled window only (ignores manual FORCE_*). */
+export function isStudentRegistrationScheduledOpen(
+  event: Pick<
+    Event,
+    "studentRegistrationOpensAt" | "studentRegistrationClosesAt"
+  >,
+  now: Date = new Date(),
+) {
+  return isRegistrationWindowOpen(
+    {
+      opensAt: event.studentRegistrationOpensAt,
+      closesAt: event.studentRegistrationClosesAt,
+      mode: "AUTO",
+    },
+    now,
+    { defaultWhenUnset: false },
   );
 }
 
@@ -68,6 +88,25 @@ export function isEmployerRegistrationOpen(
 }
 
 /** Employer signup stays closed when table inventory is full. */
+/** Employer signup per scheduled window only (ignores manual FORCE_*). */
+export function isEmployerRegistrationScheduledOpen(
+  event: Pick<
+    Event,
+    "employerRegistrationOpensAt" | "employerRegistrationClosesAt"
+  >,
+  now: Date = new Date(),
+) {
+  return isRegistrationWindowOpen(
+    {
+      opensAt: event.employerRegistrationOpensAt,
+      closesAt: event.employerRegistrationClosesAt,
+      mode: "AUTO",
+    },
+    now,
+    { defaultWhenUnset: false },
+  );
+}
+
 export async function isEmployerSignupOpen(
   db: Db,
   event: Pick<
@@ -80,14 +119,44 @@ export async function isEmployerSignupOpen(
   >,
   now: Date = new Date(),
 ) {
-  if (event.employerRegistrationMode === "FORCE_CLOSED") return false;
+  if (!isEmployerRegistrationOpen(event, now)) return false;
   const remaining = await tablesRemaining(db, event);
-  if (remaining <= 0) return false;
-  if (event.employerRegistrationMode === "FORCE_OPEN") return true;
-  return isEmployerRegistrationOpen(event, now);
+  return remaining > 0;
 }
 
-/** Only one registration path on the public landing page at a time. */
+export type StudentPortalPhase = "REGISTRATION" | "SCHEDULE_LOCKED" | "OFFSEASON";
+
+const OFFSEASON_DAYS_AFTER_EVENT = 7;
+
+/** First instant after which the student portal shows the offseason screen. */
+export function studentOffseasonStartsAt(
+  event: Pick<Event, "startsAt" | "endsAt">,
+): Date | null {
+  const anchor = event.endsAt ?? event.startsAt;
+  if (!anchor) return null;
+  const t = new Date(anchor.getTime());
+  t.setUTCDate(t.getUTCDate() + OFFSEASON_DAYS_AFTER_EVENT);
+  return t;
+}
+
+export function getStudentPortalPhase(
+  event: Pick<
+    Event,
+    | "startsAt"
+    | "endsAt"
+    | "studentRegistrationOpensAt"
+    | "studentRegistrationClosesAt"
+    | "studentRegistrationMode"
+  >,
+  now: Date = new Date(),
+): StudentPortalPhase {
+  if (isStudentRegistrationOpen(event, now)) return "REGISTRATION";
+  const offseasonStart = studentOffseasonStartsAt(event);
+  if (offseasonStart && now >= offseasonStart) return "OFFSEASON";
+  return "SCHEDULE_LOCKED";
+}
+
+/** Which signup cards to show on the public landing page. */
 export function constructionConnectionsLandingCards(
   event: Pick<
     Event,
@@ -106,8 +175,11 @@ export function constructionConnectionsLandingCards(
   return {
     studentOpen,
     employerOpen,
-    showStudentCard: studentOpen && !employerOpen,
-    showEmployerCard: employerOpen && !studentOpen,
+    /** Login cards stay on the landing page year-round. */
+    showStudentCard: true,
+    showEmployerCard: true,
+    studentSignupOpen: studentOpen,
+    employerSignupOpen: employerOpen,
     bothOpen: studentOpen && employerOpen,
   };
 }

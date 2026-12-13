@@ -7,7 +7,9 @@ import {
   formatUsd,
 } from "@/server/api/sponsorship";
 import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
-import { getOrCreateEvent } from "@/server/api/event";
+import { normalizeTableCount } from "@/server/api/company-tables";
+import { ensureCompanySlotsForEvent, getOrCreateEvent } from "@/server/api/event";
+import { countEmployerRepresentatives } from "@/lib/employer-representatives";
 import { resumeListWhere } from "@/server/api/resume-access";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { square, squareLocationId } from "@/server/square";
@@ -137,6 +139,17 @@ export const sponsorshipRouter = createTRPCRouter({
           code: "PRECONDITION_FAILED",
           message: `Not enough tables left (need ${config.tables}, ${remaining} remaining).`,
         });
+      }
+
+      if (config.tables >= 2) {
+        const repCount = countEmployerRepresentatives(employer);
+        if (repCount < 2) {
+          throw new TRPCError({
+            code: "PRECONDITION_FAILED",
+            message:
+              "Platinum (2 tables) requires at least 2 representatives on your company profile.",
+          });
+        }
       }
 
       const expiresAt = new Date(Date.now() + HOLD_MINUTES * 60_000);
@@ -277,6 +290,13 @@ export const sponsorshipRouter = createTRPCRouter({
         });
       });
 
+      await ensureCompanySlotsForEvent(
+        ctx.db,
+        event.id,
+        [employer.companyId],
+        event,
+      );
+
       return {
         sponsorship,
         amountLabel: formatUsd(amountCents),
@@ -289,7 +309,7 @@ export const sponsorshipRouter = createTRPCRouter({
       include: { company: true },
     });
     if (!employer) {
-      return { tier: null, resumes: [] };
+      return { tier: null, tableCount: 1, resumes: [] };
     }
 
     const event = await getOrCreateEvent(ctx.db);
@@ -302,7 +322,11 @@ export const sponsorshipRouter = createTRPCRouter({
       },
     });
     if (!sponsorship || employer.company.approvalStatus !== "APPROVED") {
-      return { tier: sponsorship?.tier ?? null, resumes: [] };
+      return {
+        tier: sponsorship?.tier ?? null,
+        tableCount: sponsorship ? normalizeTableCount(sponsorship.tables) : 1,
+        resumes: [],
+      };
     }
 
     const rows = await ctx.db.studentRegistration.findMany({
@@ -324,16 +348,30 @@ export const sponsorshipRouter = createTRPCRouter({
       orderBy: { createdAt: "asc" },
     });
 
+    const tableCount = normalizeTableCount(sponsorship.tables);
+
+    const resumes = rows.map((r) => ({
+      id: r.id,
+      fullName: r.student.fullName,
+      major: r.student.major,
+      gradYear: r.student.gradYear,
+      timeSlotLabel: r.bookings
+        .map((b) =>
+          tableCount > 1
+            ? `Table ${b.slot.tableNumber} · ${b.slot.label}`
+            : b.slot.label,
+        )
+        .join(", "),
+      tableNumbers: [
+        ...new Set(r.bookings.map((b) => b.slot.tableNumber)),
+      ].sort(),
+      resumeFileName: r.resumeFileName,
+    }));
+
     return {
       tier: sponsorship.tier,
-      resumes: rows.map((r) => ({
-        id: r.id,
-        fullName: r.student.fullName,
-        major: r.student.major,
-        gradYear: r.student.gradYear,
-        timeSlotLabel: r.bookings.map((b) => b.slot.label).join(", "),
-        resumeFileName: r.resumeFileName,
-      })),
+      tableCount,
+      resumes,
     };
   }),
 });
