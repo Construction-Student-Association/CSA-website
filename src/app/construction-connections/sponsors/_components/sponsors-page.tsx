@@ -33,13 +33,13 @@ export default function SponsorsPageContent({ tiers }: Props) {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/construction-connections-banner.jpg"
-            alt="Students and employers meeting one-on-one at Construction Connections"
+            src="/construction-connections-sponsors-banner.jpg"
+            alt="Student and employer shaking hands at a Construction Connections table"
             fill
             priority
             sizes="100vw"
             quality={90}
-            className="object-cover object-[center_40%]"
+            className="object-cover object-[38%_35%]"
           />
           <div className="absolute inset-0 bg-black/30" aria-hidden />
           <div className="absolute inset-0 bg-[rgb(69_87_98/0.45)]" aria-hidden />
