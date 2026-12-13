@@ -7,8 +7,6 @@ export const env = createEnv({
       process.env.NODE_ENV === "production"
         ? z.string()
         : z.string().optional(),
-    AUTH_GOOGLE_ID: z.string(),
-    AUTH_GOOGLE_SECRET: z.string(),
     DATABASE_URL: z.string().url(),
     SQUARE_ACCESS_TOKEN: z.string(),
     SQUARE_LOCATION_ID: z.string(),
@@ -24,8 +22,6 @@ export const env = createEnv({
 
   runtimeEnv: {
     AUTH_SECRET: process.env.AUTH_SECRET,
-    AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
-    AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
     DATABASE_URL: process.env.DATABASE_URL,
     SQUARE_ACCESS_TOKEN: process.env.SQUARE_ACCESS_TOKEN,
     SQUARE_LOCATION_ID: process.env.SQUARE_LOCATION_ID,
