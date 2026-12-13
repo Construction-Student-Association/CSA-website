@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/app/_components/button";
+import DashboardReturnButton from "@/app/_components/dashboard-return-button";
 import { navGroups, type NavLink } from "@/app/_data/site";
 
 type AuthNavButtonProps = { size?: "sm" | "md" };
@@ -54,8 +55,8 @@ function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
   }
 
   return (
-    <Button href="/about" size={size}>
-      Join CSA
+    <Button href="/login" size={size}>
+      Login
     </Button>
   );
 }
@@ -121,6 +122,8 @@ export default function NavBar() {
       ref={ref}
       className="pointer-events-none sticky top-0 z-50 -mb-18 px-gutter pt-3 text-ink"
     >
+      <div className="relative mx-auto flex w-full max-w-[calc(72rem+9.5rem)] items-center gap-3">
+      <div className="relative min-w-0 flex-1">
       <div className="pointer-events-auto relative mx-auto flex min-h-15 w-full max-w-6xl items-center gap-5 rounded-full bg-white/86 py-[0.35rem] pr-[0.4rem] pl-5 shadow-[0_12px_32px_rgb(16_43_66/0.2),0_0_0_1px_rgb(16_43_66/0.06)] backdrop-blur-[18px] backdrop-saturate-180 reduce-transparency:bg-white reduce-transparency:backdrop-filter-none">
         <Link
           href="/"
@@ -249,7 +252,7 @@ export default function NavBar() {
 
       <div
         id="nb-panel"
-        className="pointer-events-auto absolute inset-x-gutter top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] animate-panel-in overflow-auto rounded-3xl bg-white px-gutter pt-3 pb-6 shadow-[0_18px_44px_rgb(16_43_66/0.24)] motion-reduce:animate-none nav:hidden"
+        className="pointer-events-auto absolute inset-x-0 top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] animate-panel-in overflow-auto rounded-3xl bg-white px-gutter pt-3 pb-6 shadow-[0_18px_44px_rgb(16_43_66/0.24)] motion-reduce:animate-none nav:hidden"
         hidden={!open}
       >
         <nav aria-label="Primary (mobile)">
@@ -302,7 +305,13 @@ export default function NavBar() {
         </nav>
         <div className="mt-5 flex flex-wrap gap-3">
           <AuthNavButton />
+          <DashboardReturnButton />
         </div>
+      </div>
+      </div>
+      <div className="hidden flex-none nav:block">
+        <DashboardReturnButton />
+      </div>
       </div>
     </header>
   );

@@ -46,49 +46,48 @@ export default function AdminLoginPage() {
 
   return (
     <>
-      <PageHero title="Admin login" />
+      <PageHero title="Officer login" />
       <Section>
         <Card>
           <div className="max-w-md">
-          <H2>Executive sign-in</H2>
-          <p className="mt-2 text-sm text-steel">
-            Use your 6+2 username and password. Account creation is managed by
-            CSA leadership (dev mode accepts any username and password).
-          </p>
-          <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3">
-            <label className="flex flex-col gap-1">
-              Username (6+2)
-              <input
-                type="text"
-                required
-                autoComplete="username"
-                value={ucId}
-                onChange={(e) => setUcId(e.target.value)}
-                placeholder="123456ab"
-                className="rounded border border-steel px-3 py-2"
-              />
-            </label>
-            <label className="flex flex-col gap-1">
-              Password
-              <input
-                type="password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="rounded border border-steel px-3 py-2"
-              />
-            </label>
-            {error && <p className="text-csa-red">{error}</p>}
-            <Button type="submit" disabled={pending}>
-              {pending ? "Signing in…" : "Log in"}
+            <H2>Executive sign-in</H2>
+            <p className="mt-2 text-sm text-steel">
+              Use your officer email, or just the part before @.
+            </p>
+            <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3">
+              <label className="flex flex-col gap-1">
+                Email or username
+                <input
+                  type="text"
+                  required
+                  autoComplete="username"
+                  value={ucId}
+                  onChange={(e) => setUcId(e.target.value)}
+                  placeholder="name@example.com"
+                  className="rounded border border-steel px-3 py-2"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                Password
+                <input
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="rounded border border-steel px-3 py-2"
+                />
+              </label>
+              {error && <p className="text-csa-red">{error}</p>}
+              <Button type="submit" disabled={pending}>
+                {pending ? "Signing in…" : "Log in"}
               </Button>
-          </form>
-          <p className="mt-4 text-sm">
-            <Link href="/" className={textLink}>
-              Back to home
-            </Link>
-          </p>
+            </form>
+            <p className="mt-4 text-sm">
+              <Link href="/login" className={textLink}>
+                Back to login options
+              </Link>
+            </p>
           </div>
         </Card>
       </Section>

@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
-import { Card, H2, Section, textLink } from "@/app/_components/ui";
+import { Card, H2, Section } from "@/app/_components/ui";
 import { api } from "@/trpc/react";
 
 export default function EmployerLoginPage() {
@@ -77,12 +76,6 @@ export default function EmployerLoginPage() {
               </Button>
             </div>
           </form>
-          <p className="mt-4">
-            New here?{" "}
-            <Link href="/construction-connections/employer/signup" className={textLink}>
-              Create an account
-            </Link>
-          </p>
         </Card>
       </Section>
     </>
