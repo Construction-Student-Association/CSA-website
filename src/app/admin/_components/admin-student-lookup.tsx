@@ -82,7 +82,7 @@ function StudentListCard({
             type="button"
             size="sm"
             variant="ghost"
-            disabled={deletePending}
+            loading={deletePending}
             onClick={onDelete}
           >
             Delete
@@ -138,7 +138,7 @@ function StudentListCard({
             <Button
               type="button"
               size="sm"
-              disabled={savePending}
+              loading={savePending}
               onClick={onSave}
             >
               Save
@@ -192,13 +192,10 @@ export default function AdminStudentLookup() {
   });
 
   function confirmDeleteStudent(s: StudentListItem) {
-    if (
-      !window.confirm(
-        `Delete ${s.fullName}? This removes their account, registration, and interview bookings.`,
-      )
-    ) {
-      return;
-    }
+    const ok = window.confirm(
+      `Delete student ${s.fullName} (${s.email ?? "no email"})?\n\nThis permanently removes their account, event registration, resume, and interview bookings. This cannot be undone.`,
+    );
+    if (!ok) return;
     deleteStudent.mutate({ userId: s.userId });
   }
 

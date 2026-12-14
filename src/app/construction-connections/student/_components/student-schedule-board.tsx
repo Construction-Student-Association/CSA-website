@@ -68,8 +68,13 @@ type Props = {
   companies: ScheduleBoardCompany[];
   onEditProfile: () => void;
   onToggleSlot: (slotId: string) => void;
+  onSubmitCompanySelection: (
+    companyId: string,
+    slotId: string | null,
+  ) => void;
   slotErrors: Record<string, string>;
   busyCompanyId: string | null;
+  busySlotId: string | null;
 };
 
 export default function StudentScheduleBoard({
@@ -80,8 +85,10 @@ export default function StudentScheduleBoard({
   companies,
   onEditProfile,
   onToggleSlot,
+  onSubmitCompanySelection,
   slotErrors,
   busyCompanyId,
+  busySlotId,
 }: Props) {
   const [companySearch, setCompanySearch] = useState("");
   const [pendingTimeWindows, setPendingTimeWindows] = useState<string[]>([]);
@@ -180,7 +187,8 @@ export default function StudentScheduleBoard({
                 key={b.id}
                 booking={b}
                 onRemove={() => onToggleSlot(b.slotId)}
-                removeDisabled={busyCompanyId === b.companyId}
+                removeDisabled={busyCompanyId !== null}
+                removeLoading={busySlotId === b.slotId}
               />
             ))}
           </div>
@@ -308,7 +316,12 @@ export default function StudentScheduleBoard({
                     onToggleExpand={() => toggleCompanyExpanded(company.id)}
                     slotError={slotErrors[company.id]}
                     isBusy={busyCompanyId === company.id}
-                    onToggleSlot={onToggleSlot}
+                    busySlotId={
+                      busyCompanyId === company.id ? busySlotId : null
+                    }
+                    onSubmitSelection={(slotId) =>
+                      onSubmitCompanySelection(company.id, slotId)
+                    }
                   />
                 ))}
               </div>

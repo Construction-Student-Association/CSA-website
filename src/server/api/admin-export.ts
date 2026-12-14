@@ -1,8 +1,7 @@
-import { SEEKING_FOR, SEEKING_MAJORS } from "@/data/employer-options";
-
-const majorLabel = Object.fromEntries(
-  SEEKING_MAJORS.map((m) => [m.value, m.label]),
-) as Record<string, string>;
+import {
+  SEEKING_FOR,
+  labelForSeekingMajor,
+} from "@/data/employer-options";
 
 const seekingForLabel = Object.fromEntries(
   SEEKING_FOR.map((m) => [m.value, m.label]),
@@ -17,41 +16,6 @@ function csvEscape(value: string) {
 
 function row(cells: string[]) {
   return cells.map(csvEscape).join(",");
-}
-
-export function buildEventBookingsCsv(
-  rows: {
-    fullName: string;
-    email: string | null;
-    major: string | null;
-    gradYear: number | null;
-    companyName: string;
-    timeLabel: string;
-  }[],
-) {
-  const lines = [
-    row([
-      "Student Name",
-      "Email",
-      "Major",
-      "Grad Year",
-      "Company",
-      "Time Slot",
-    ]),
-  ];
-  for (const r of rows) {
-    lines.push(
-      row([
-        r.fullName,
-        r.email ?? "",
-        r.major ? (majorLabel[r.major] ?? r.major) : "",
-        r.gradYear?.toString() ?? "",
-        r.companyName,
-        r.timeLabel,
-      ]),
-    );
-  }
-  return lines.join("\n");
 }
 
 export function buildCompanySlotsCsv(
@@ -69,6 +33,18 @@ export function buildCompanySlotsCsv(
     lines.push(row([s.label, s.studentName ?? ""]));
   }
   return lines.join("\n");
+}
+
+/** Stacked company/table sections for the admin Master Schedule download. */
+export function buildMasterScheduleCsv(
+  sections: {
+    companyName: string;
+    slots: { label: string; studentName: string | null }[];
+  }[],
+) {
+  return sections
+    .map((section) => buildCompanySlotsCsv(section.companyName, section.slots))
+    .join("\n\n");
 }
 
 export function buildStudentsRosterCsv(
@@ -169,12 +145,11 @@ export function buildEmployersRosterCsv(
 }
 
 export function formatMajorForExport(raw: string | null | undefined) {
-  if (!raw?.trim()) return "";
-  return majorLabel[raw] ?? raw;
+  return labelForSeekingMajor(raw);
 }
 
 export function formatSeekingMajorsForExport(values: string[]) {
-  return values.map((v) => majorLabel[v] ?? v).join("; ");
+  return values.map((v) => labelForSeekingMajor(v)).join("; ");
 }
 
 export function formatSeekingForExport(values: string[]) {

@@ -286,7 +286,7 @@ function AdminCcDashboardContent() {
                   <Button
                     type="button"
                     size="sm"
-                    disabled={setStudentRegistrationOpen.isPending}
+                    loading={setStudentRegistrationOpen.isPending}
                     onClick={() =>
                       setStudentRegistrationOpen.mutate({ state: "open" })
                     }
@@ -297,7 +297,7 @@ function AdminCcDashboardContent() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    disabled={setStudentRegistrationOpen.isPending}
+                    loading={setStudentRegistrationOpen.isPending}
                     onClick={() =>
                       setStudentRegistrationOpen.mutate({ state: "closed" })
                     }
@@ -308,7 +308,7 @@ function AdminCcDashboardContent() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    disabled={setStudentRegistrationOpen.isPending}
+                    loading={setStudentRegistrationOpen.isPending}
                     onClick={() =>
                       setStudentRegistrationOpen.mutate({ state: "schedule" })
                     }
@@ -371,7 +371,7 @@ function AdminCcDashboardContent() {
                   <Button
                     type="button"
                     size="sm"
-                    disabled={setEmployerRegistrationOpen.isPending}
+                    loading={setEmployerRegistrationOpen.isPending}
                     onClick={() =>
                       setEmployerRegistrationOpen.mutate({ state: "open" })
                     }
@@ -382,7 +382,7 @@ function AdminCcDashboardContent() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    disabled={setEmployerRegistrationOpen.isPending}
+                    loading={setEmployerRegistrationOpen.isPending}
                     onClick={() =>
                       setEmployerRegistrationOpen.mutate({ state: "closed" })
                     }
@@ -393,7 +393,7 @@ function AdminCcDashboardContent() {
                     type="button"
                     size="sm"
                     variant="ghost"
-                    disabled={setEmployerRegistrationOpen.isPending}
+                    loading={setEmployerRegistrationOpen.isPending}
                     onClick={() =>
                       setEmployerRegistrationOpen.mutate({ state: "schedule" })
                     }
@@ -463,7 +463,7 @@ function AdminCcDashboardContent() {
                 <Button
                   type="button"
                   size="sm"
-                  disabled={updateSettings.isPending}
+                  loading={updateSettings.isPending}
                   onClick={saveEventAndRegistration}
                 >
                   Save event & registration settings
@@ -547,7 +547,7 @@ function AdminCcDashboardContent() {
               <Button
                 type="button"
                 size="sm"
-                disabled={updateSettings.isPending}
+                loading={updateSettings.isPending}
                 onClick={saveInventoryAndPricing}
               >
                 Save tables & pricing

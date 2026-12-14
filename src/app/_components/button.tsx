@@ -20,26 +20,58 @@ const sizes: Record<Size, string> = {
   sm: "px-[1.2rem] py-[0.8rem] text-[0.78rem] tracking-[0.22em]",
 };
 
-type ButtonProps = {
+type SharedProps = {
   variant?: Variant;
   size?: Size;
   className?: string;
   children: ReactNode;
-} & (
-  | ({ href: string } & Omit<ComponentProps<"a">, "href" | "className" | "children">)
-  | ({ href?: undefined } & Omit<ComponentProps<"button">, "className" | "children">)
-);
+  /** When true, disables the control and shows loadingLabel (default: Loading…). */
+  loading?: boolean;
+  loadingLabel?: string;
+};
+
+type ButtonProps = SharedProps &
+  (
+    | ({ href: string } & Omit<
+        ComponentProps<"a">,
+        "href" | "className" | "children"
+      >)
+    | ({ href?: undefined } & Omit<
+        ComponentProps<"button">,
+        "className" | "children"
+      >)
+  );
 
 // One button for the whole site. Internal paths go through next/link, http(s) links open in a new tab.
-export default function Button({ variant = "solid", size = "md", className = "", children, href, ...rest }: ButtonProps) {
+export default function Button({
+  variant = "solid",
+  size = "md",
+  className = "",
+  children,
+  href,
+  loading = false,
+  loadingLabel = "Loading…",
+  ...rest
+}: ButtonProps) {
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`.trim();
+  const label = loading ? loadingLabel : children;
 
   if (href !== undefined) {
-    const anchorProps = rest as Omit<ComponentProps<"a">, "href" | "className" | "children">;
+    const anchorProps = rest as Omit<
+      ComponentProps<"a">,
+      "href" | "className" | "children"
+    >;
+    if (loading) {
+      return (
+        <span className={`${cls} pointer-events-none opacity-60`} aria-busy>
+          {label}
+        </span>
+      );
+    }
     if (href.startsWith("/")) {
       return (
         <Link className={cls} href={href} {...anchorProps}>
-          {children}
+          {label}
         </Link>
       );
     }
@@ -51,14 +83,24 @@ export default function Button({ variant = "solid", size = "md", className = "",
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         {...anchorProps}
       >
-        {children}
+        {label}
       </a>
     );
   }
 
+  const buttonProps = rest as Omit<
+    ComponentProps<"button">,
+    "className" | "children"
+  >;
   return (
-    <button className={cls} type="button" {...(rest as Omit<ComponentProps<"button">, "className" | "children">)}>
-      {children}
+    <button
+      className={cls}
+      type="button"
+      {...buttonProps}
+      disabled={loading || buttonProps.disabled}
+      aria-busy={loading || undefined}
+    >
+      {label}
     </button>
   );
 }

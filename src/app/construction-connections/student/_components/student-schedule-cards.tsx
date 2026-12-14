@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import Button from "@/app/_components/button";
 import { formatEventTimeRange } from "@/lib/event-timezone";
 
@@ -24,19 +26,19 @@ export type ScheduleBoardSlot = {
 };
 
 function slotTimeRange(slot: { label: string; startsAt: Date; endsAt: Date }) {
-  return (
-    formatEventTimeRange(slot.startsAt, slot.endsAt) ?? slot.label
-  );
+  return formatEventTimeRange(slot.startsAt, slot.endsAt) ?? slot.label;
 }
 
 export function MyInterviewCard({
   booking,
   onRemove,
   removeDisabled,
+  removeLoading,
 }: {
   booking: ScheduleBooking;
   onRemove?: () => void;
   removeDisabled?: boolean;
+  removeLoading?: boolean;
 }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-white">
@@ -59,6 +61,7 @@ export function MyInterviewCard({
               size="sm"
               variant="ghost"
               disabled={removeDisabled}
+              loading={removeLoading}
               onClick={onRemove}
             >
               Remove
@@ -93,11 +96,15 @@ export function LockedInterviewCard({ booking }: { booking: ScheduleBooking }) {
 function SlotPill({
   slot,
   disabled,
-  onToggle,
+  draftSelected,
+  isLoading,
+  onSelect,
 }: {
   slot: ScheduleBoardSlot;
   disabled: boolean;
-  onToggle: () => void;
+  draftSelected: boolean;
+  isLoading: boolean;
+  onSelect: () => void;
 }) {
   if (slot.isBreak) {
     return (
@@ -110,7 +117,7 @@ function SlotPill({
     );
   }
 
-  if (slot.isTaken) {
+  if (slot.isTaken && !slot.isMine) {
     return (
       <span
         className="inline-block cursor-not-allowed rounded-full bg-steel/25 px-3 py-1.5 text-sm font-medium text-steel"
@@ -121,15 +128,32 @@ function SlotPill({
     );
   }
 
-  if (slot.isMine) {
+  if (isLoading) {
+    return (
+      <span
+        className="inline-block rounded-full bg-steel/20 px-3 py-1.5 text-sm font-semibold text-steel"
+        aria-busy
+      >
+        Loading…
+      </span>
+    );
+  }
+
+  if (draftSelected) {
+    const saved = slot.isMine;
     return (
       <button
         type="button"
         disabled={disabled}
-        onClick={onToggle}
-        className="inline-block rounded-full bg-[#2f9e44] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#278a3a] disabled:opacity-60"
+        onClick={onSelect}
+        className={`inline-block rounded-full px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60 ${
+          saved
+            ? "bg-[#2f9e44] hover:bg-[#278a3a]"
+            : "bg-csa-red hover:bg-csa-red-dark"
+        }`}
       >
-        {slot.label} · Yours
+        {slot.label}
+        {saved ? " · Yours" : " · Selected"}
       </button>
     );
   }
@@ -138,7 +162,7 @@ function SlotPill({
     <button
       type="button"
       disabled={disabled}
-      onClick={onToggle}
+      onClick={onSelect}
       className="inline-block rounded-full border-2 border-csa-red bg-white px-3 py-1.5 text-sm font-semibold text-csa-red hover:bg-csa-red hover:text-white disabled:opacity-60"
     >
       {slot.label}
@@ -157,7 +181,8 @@ export function CompanyInterviewCard({
   onToggleExpand,
   slotError,
   isBusy,
-  onToggleSlot,
+  busySlotId,
+  onSubmitSelection,
 }: {
   name: string;
   seekingLabel: string;
@@ -170,10 +195,27 @@ export function CompanyInterviewCard({
   onToggleExpand: () => void;
   slotError?: string;
   isBusy: boolean;
-  onToggleSlot: (slotId: string) => void;
+  busySlotId: string | null;
+  /** Pass the slot to book, or null to clear this company's booking. */
+  onSubmitSelection: (slotId: string | null) => void;
 }) {
   const bookable = slots.filter((s) => !s.isBreak);
   const slotsToShow = (visibleSlots ?? bookable).filter((s) => !s.isBreak);
+  const mineId = slots.find((s) => s.isMine)?.id ?? null;
+  const [draftSlotId, setDraftSlotId] = useState<string | null>(mineId);
+
+  useEffect(() => {
+    if (!isBusy) {
+      setDraftSlotId(mineId);
+    }
+  }, [mineId, isBusy, expanded]);
+
+  function selectDraft(slotId: string) {
+    if (isBusy) return;
+    setDraftSlotId((prev) => (prev === slotId ? null : slotId));
+  }
+
+  const dirty = draftSlotId !== mineId;
 
   return (
     <div
@@ -237,10 +279,23 @@ export function CompanyInterviewCard({
                   key={slot.id}
                   slot={slot}
                   disabled={isBusy}
-                  onToggle={() => onToggleSlot(slot.id)}
+                  draftSelected={draftSlotId === slot.id}
+                  isLoading={isBusy && busySlotId === slot.id}
+                  onSelect={() => selectDraft(slot.id)}
                 />
               ))
             )}
+          </div>
+          <div className="mt-3">
+            <Button
+              type="button"
+              size="sm"
+              loading={isBusy}
+              disabled={!dirty && !isBusy}
+              onClick={() => onSubmitSelection(draftSlotId)}
+            >
+              Submit
+            </Button>
           </div>
         </div>
       )}

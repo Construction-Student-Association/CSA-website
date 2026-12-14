@@ -397,8 +397,8 @@ export default function AdminSlotBlockBoard() {
                   type="button"
                   size="sm"
                   variant="ghost"
+                  loading={applyGlobal.isPending}
                   disabled={
-                    applyGlobal.isPending ||
                     selectedBlockList.length === 0 ||
                     !selectedBlockList.some((ms) => {
                       const row = activeBlocks.find((b) => b.startsAtMs === ms);
@@ -434,9 +434,8 @@ export default function AdminSlotBlockBoard() {
                   type="button"
                   size="sm"
                   variant="ghost"
-                  disabled={
-                    removeGlobal.isPending || selectedBlockList.length === 0
-                  }
+                  loading={removeGlobal.isPending}
+                  disabled={selectedBlockList.length === 0}
                   onClick={() =>
                     removeGlobal.mutate({ startsAtMs: selectedBlockList })
                   }
@@ -469,11 +468,8 @@ export default function AdminSlotBlockBoard() {
                   type="button"
                   size="sm"
                   className="mt-2"
-                  disabled={
-                    applyGlobal.isPending ||
-                    !reason.trim() ||
-                    selectedBlockList.length === 0
-                  }
+                  loading={applyGlobal.isPending}
+                  disabled={!reason.trim() || selectedBlockList.length === 0}
                   onClick={() =>
                     applyGlobal.mutate({
                       startsAtMs: selectedBlockList,
@@ -534,8 +530,8 @@ export default function AdminSlotBlockBoard() {
                 <Button
                   type="button"
                   size="sm"
+                  loading={applyGlobal.isPending}
                   disabled={
-                    applyGlobal.isPending ||
                     pickerList.length === 0 ||
                     !reason.trim() ||
                     !pickerHasNewTimes
@@ -666,8 +662,8 @@ export default function AdminSlotBlockBoard() {
               <Button
                 type="button"
                 size="sm"
+                loading={applyEmployer.isPending}
                 disabled={
-                  applyEmployer.isPending ||
                   selectedSlotList.length === 0 ||
                   !reason.trim() ||
                   !employerSelectionHasOpen
@@ -685,10 +681,9 @@ export default function AdminSlotBlockBoard() {
                 type="button"
                 size="sm"
                 variant="ghost"
+                loading={removeEmployer.isPending}
                 disabled={
-                  removeEmployer.isPending ||
-                  selectedSlotList.length === 0 ||
-                  !employerSelectionHasBlocked
+                  selectedSlotList.length === 0 || !employerSelectionHasBlocked
                 }
                 onClick={() =>
                   removeEmployer.mutate({ slotIds: selectedSlotList })

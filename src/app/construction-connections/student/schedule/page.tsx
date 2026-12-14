@@ -101,26 +101,62 @@ function StudentSchedulePage() {
     },
   });
 
+  const clearCompanyError = useCallback(
+    (companyId: string) => {
+      setSlotErrors((prev) => {
+        if (!prev[companyId]) return prev;
+        const next = { ...prev };
+        delete next[companyId];
+        return next;
+      });
+    },
+    [],
+  );
+
   const handleToggleSlot = useCallback(
     (slotId: string) => {
       const companyId = slotToCompanyId.get(slotId);
-      if (companyId) {
-        setSlotErrors((prev) => {
-          if (!prev[companyId]) return prev;
-          const next = { ...prev };
-          delete next[companyId];
-          return next;
-        });
-      }
+      if (companyId) clearCompanyError(companyId);
       toggle.mutate({ slotId });
     },
-    [slotToCompanyId, toggle],
+    [slotToCompanyId, toggle, clearCompanyError],
   );
 
-  const busyCompanyId =
-    toggle.isPending && toggle.variables
-      ? (slotToCompanyId.get(toggle.variables.slotId) ?? null)
-      : null;
+  const handleSubmitCompanySelection = useCallback(
+    (companyId: string, slotId: string | null) => {
+      clearCompanyError(companyId);
+      const company = companies.find((c) => c.id === companyId);
+      if (!company) return;
+      const mine = company.slots.find((s) => s.isMine);
+
+      if (slotId === null) {
+        if (mine) toggle.mutate({ slotId: mine.id });
+        return;
+      }
+      if (mine?.id === slotId) return;
+
+      if (mine && mine.id !== slotId) {
+        void (async () => {
+          try {
+            await toggle.mutateAsync({ slotId: mine.id });
+            await toggle.mutateAsync({ slotId });
+          } catch {
+            /* onError sets slotErrors */
+          }
+        })();
+        return;
+      }
+
+      toggle.mutate({ slotId });
+    },
+    [companies, toggle, clearCompanyError],
+  );
+
+  const busySlotId =
+    toggle.isPending && toggle.variables ? toggle.variables.slotId : null;
+  const busyCompanyId = busySlotId
+    ? (slotToCompanyId.get(busySlotId) ?? null)
+    : null;
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -255,8 +291,10 @@ function StudentSchedulePage() {
           router.push("/construction-connections/student/schedule?edit=1")
         }
         onToggleSlot={handleToggleSlot}
+        onSubmitCompanySelection={handleSubmitCompanySelection}
         slotErrors={slotErrors}
         busyCompanyId={busyCompanyId}
+        busySlotId={busySlotId}
       />
     </>
   );

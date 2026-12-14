@@ -1,37 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
 
 import Button from "@/app/_components/button";
 import PageHero from "@/app/_components/page-hero";
 import { Card, H2, Section } from "@/app/_components/ui";
-import { env } from "@/env";
 import { api } from "@/trpc/react";
 
-type SquareCard = {
-  attach: (selector: string) => Promise<void>;
-  destroy?: () => Promise<void>;
-  tokenize: () => Promise<{
-    status: string;
-    token?: string;
-    errors?: { message: string }[];
-  }>;
-};
-
-declare global {
-  interface Window {
-    Square?: {
-      payments: (
-        applicationId: string,
-        locationId: string,
-      ) => Promise<{
-        card: () => Promise<SquareCard>;
-      }>;
-    };
-  }
-}
+import {
+  EmployerSquareCard,
+  type SquareCard,
+} from "./employer-square-card";
 
 function useCountdown(expiresAt: string | Date | null | undefined) {
   const [now, setNow] = useState(() => Date.now());
@@ -56,39 +37,6 @@ function useCountdown(expiresAt: string | Date | null | undefined) {
   }, [expiresAt, now]);
 }
 
-async function loadSquareScript() {
-  if (window.Square) return;
-
-  const existing = document.querySelector<HTMLScriptElement>(
-    "script[data-square-web-payments]",
-  );
-  if (existing) {
-    await new Promise<void>((resolve, reject) => {
-      if (window.Square) {
-        resolve();
-        return;
-      }
-      existing.addEventListener("load", () => resolve(), { once: true });
-      existing.addEventListener(
-        "error",
-        () => reject(new Error("Failed to load Square.js")),
-        { once: true },
-      );
-    });
-    return;
-  }
-
-  await new Promise<void>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://sandbox.web.squarecdn.com/v1/square.js";
-    script.async = true;
-    script.dataset.squareWebPayments = "true";
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load Square.js"));
-    document.body.appendChild(script);
-  });
-}
-
 export default function EmployerPayPage() {
   const router = useRouter();
   const { status } = useSession();
@@ -100,7 +48,10 @@ export default function EmployerPayPage() {
 
   const dash = api.sponsorship.getDashboard.useQuery(undefined, {
     enabled: status === "authenticated",
-    refetchInterval: completing ? false : 10_000,
+    // Polling re-created `hold` objects and was re-mounting Square's card iframe.
+    refetchInterval: false,
+    refetchOnWindowFocus: false,
+    staleTime: 60_000,
   });
 
   const createPayment = api.sponsorship.createPayment.useMutation({
@@ -110,7 +61,6 @@ export default function EmployerPayPage() {
       try {
         await utils.sponsorship.getDashboard.invalidate();
         await utils.sponsorship.listResumes.invalidate();
-        // Wait until the server says sponsorship exists before leaving.
         const fresh = await utils.sponsorship.getDashboard.fetch();
         if (!fresh.sponsorship) {
           setCompleting(false);
@@ -137,6 +87,16 @@ export default function EmployerPayPage() {
     dash.data?.hold?.expiresAt,
   );
 
+  const holdId = dash.data?.hold?.id;
+
+  const onSquareReady = useCallback((ready: boolean) => {
+    setSquareReady(ready);
+  }, []);
+
+  const onSquareError = useCallback((message: string | null) => {
+    setUiError(message);
+  }, []);
+
   useEffect(() => {
     if (status === "unauthenticated") {
       router.replace("/construction-connections/employer/login");
@@ -149,62 +109,6 @@ export default function EmployerPayPage() {
       setSquareReady(false);
     }
   }, [expired, busy]);
-
-  useEffect(() => {
-    if (!dash.data?.hold || expired || busy) return;
-
-    let cancelled = false;
-    const holdId = dash.data.hold.id;
-
-    void (async () => {
-      try {
-        setUiError(null);
-        setSquareReady(false);
-
-        await loadSquareScript();
-        if (cancelled || !window.Square) return;
-
-        if (cardRef.current) {
-          await cardRef.current.destroy?.();
-          cardRef.current = null;
-        }
-        const container = document.getElementById("card-container");
-        if (container) container.innerHTML = "";
-
-        const payments = await window.Square.payments(
-          env.NEXT_PUBLIC_SQUARE_APPLICATION_ID,
-          env.NEXT_PUBLIC_SQUARE_LOCATION_ID,
-        );
-        const card = await payments.card();
-        await card.attach("#card-container");
-
-        if (cancelled) {
-          await card.destroy?.();
-          return;
-        }
-
-        cardRef.current = card;
-        setSquareReady(true);
-      } catch (e) {
-        if (!cancelled) {
-          setUiError(e instanceof Error ? e.message : "Square failed to load");
-        }
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-      void (async () => {
-        const card = cardRef.current;
-        cardRef.current = null;
-        setSquareReady(false);
-        await card?.destroy?.();
-        const container = document.getElementById("card-container");
-        if (container) container.innerHTML = "";
-      })();
-      void holdId;
-    };
-  }, [dash.data?.hold, expired, busy]);
 
   if (status === "loading" || dash.isLoading) {
     return (
@@ -233,7 +137,7 @@ export default function EmployerPayPage() {
     );
   }
 
-  if (!dash.data?.hold) {
+  if (!dash.data?.hold || !holdId) {
     return (
       <>
         <PageHero title="Payment" />
@@ -254,6 +158,7 @@ export default function EmployerPayPage() {
 
   const hold = dash.data.hold;
   const tierMeta = dash.data.tiers.find((t) => t.tier === hold.tier);
+  const squareDisabled = expired;
 
   return (
     <>
@@ -281,7 +186,13 @@ export default function EmployerPayPage() {
             · any ZIP
           </p>
 
-          <div id="card-container" className="mb-4 min-h-[90px]" />
+          <EmployerSquareCard
+            holdId={holdId}
+            disabled={squareDisabled}
+            cardRef={cardRef}
+            onReadyChange={onSquareReady}
+            onError={onSquareError}
+          />
 
           {(uiError ?? createPayment.error) && (
             <p className="mb-3 text-csa-red">
@@ -292,7 +203,8 @@ export default function EmployerPayPage() {
           <div className="flex flex-wrap gap-3">
             <Button
               type="button"
-              disabled={!squareReady || busy || expired}
+              loading={busy}
+              disabled={!squareReady || expired}
               onClick={() => {
                 void (async () => {
                   setUiError(null);

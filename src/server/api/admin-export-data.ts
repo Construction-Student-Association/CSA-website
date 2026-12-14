@@ -6,58 +6,78 @@ import {
 import {
   formatCompanyScheduleName,
   getCompanyTableCountForEvent,
+  getCompanyTableCountsForEvent,
 } from "@/server/api/company-tables";
 import type { PrismaDbClient } from "@/server/api/event";
 import { buildSlotDefinitionsForEvent, getOrCreateEvent, mapCompanySlotsToTemplate } from "@/server/api/event";
 
-export async function fetchEventBookingsExportRows(db: PrismaDbClient) {
+export type MasterScheduleSection = {
+  companyName: string;
+  slots: { label: string; studentName: string | null }[];
+};
+
+/** All companies/tables with every event timeslot (student name or blank). */
+export async function fetchMasterScheduleExport(
+  db: PrismaDbClient,
+): Promise<MasterScheduleSection[]> {
   const event = await getOrCreateEvent(db);
-  const bookings = await db.studentSlotBooking.findMany({
-    where: { slot: { eventId: event.id } },
-    include: {
-      registration: {
-        include: {
-          student: { include: { user: { select: { email: true } } } },
-        },
-      },
-      slot: {
-        include: { company: { select: { name: true } } },
-      },
-    },
-    orderBy: [
-      { slot: { company: { name: "asc" } } },
-      { slot: { startsAt: "asc" } },
-    ],
+  const companies = await db.company.findMany({
+    where: { employers: { some: {} } },
+    orderBy: { name: "asc" },
+    select: { id: true, name: true },
   });
+  if (companies.length === 0) return [];
 
-  const companyIds = [
-    ...new Set(bookings.map((b) => b.slot.companyId)),
-  ];
-  const tableCountMap = new Map<string, number>();
-  await Promise.all(
-    companyIds.map(async (id) => {
-      tableCountMap.set(
-        id,
-        await getCompanyTableCountForEvent(db, event.id, id),
-      );
-    }),
+  const companyIds = companies.map((c) => c.id);
+  const tableCounts = await getCompanyTableCountsForEvent(
+    db,
+    event.id,
+    companyIds,
   );
+  const template = buildSlotDefinitionsForEvent(event);
 
-  return bookings.map((b) => {
-    const tableCount = tableCountMap.get(b.slot.companyId) ?? 1;
-    return {
-      fullName: b.registration.student.fullName,
-      email: b.registration.student.user.email,
-      major: b.registration.student.major,
-      gradYear: b.registration.student.gradYear,
-      companyName: formatCompanyScheduleName(
-        b.slot.company.name,
-        b.slot.tableNumber,
-        tableCount,
-      ),
-      timeLabel: b.slot.label,
-    };
-  });
+  const sections: MasterScheduleSection[] = [];
+  for (const company of companies) {
+    const tableCount = tableCounts.get(company.id) ?? 1;
+    for (let tableNumber = 1; tableNumber <= tableCount; tableNumber++) {
+      const slots = await db.companyTimeSlot.findMany({
+        where: {
+          eventId: event.id,
+          companyId: company.id,
+          tableNumber,
+        },
+        orderBy: { startsAt: "asc" },
+        include: {
+          booking: {
+            include: {
+              registration: {
+                include: { student: { select: { fullName: true } } },
+              },
+            },
+          },
+        },
+      });
+      const mapped = mapCompanySlotsToTemplate(
+        template,
+        slots,
+        undefined,
+        tableNumber,
+      );
+      sections.push({
+        companyName: formatCompanyScheduleName(
+          company.name,
+          tableNumber,
+          tableCount,
+        ),
+        slots: mapped.map((s) => ({
+          label: s.label,
+          studentName: s.booking?.registration.student.fullName ?? null,
+        })),
+      });
+    }
+  }
+
+  return sections;
 }
 
 export async function fetchCompanySlotsExport(

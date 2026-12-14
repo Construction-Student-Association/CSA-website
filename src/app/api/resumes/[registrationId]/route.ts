@@ -7,6 +7,7 @@ import {
 } from "@/server/api/resume-access";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
+import { bufferAsResponseBody } from "@/server/file-storage-backend";
 import { readResumePdf } from "@/server/resumes";
 
 export async function GET(
@@ -44,7 +45,7 @@ export async function GET(
       registration.id,
     );
 
-    return new NextResponse(bytes, {
+    return new NextResponse(bufferAsResponseBody(bytes), {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${filename}"`,

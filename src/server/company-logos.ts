@@ -2,6 +2,12 @@ import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
 
+import {
+  blobGet,
+  blobPut,
+  vercelBlobStorageEnabled,
+} from "@/server/file-storage-backend";
+
 const ROOT = path.join(process.cwd(), "storage", "company-logos");
 const MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 
@@ -20,13 +26,17 @@ export async function saveCompanyLogo(file: File, companyId: string) {
     throw new Error("Logo must be 2 MB or smaller.");
   }
 
-  await mkdir(ROOT, { recursive: true });
-
+  const buf = Buffer.from(await file.arrayBuffer());
   const key = `${companyId}/${randomUUID()}.${ext}`;
+
+  if (vercelBlobStorageEnabled()) {
+    const pathname = await blobPut(`company-logos/${key}`, buf, file.type);
+    return { objectKey: pathname };
+  }
+
+  await mkdir(ROOT, { recursive: true });
   const fullPath = path.join(ROOT, key);
   await mkdir(path.dirname(fullPath), { recursive: true });
-
-  const buf = Buffer.from(await file.arrayBuffer());
   await writeFile(fullPath, buf);
 
   return { objectKey: key };
@@ -41,14 +51,17 @@ export function logoAbsolutePath(objectKey: string) {
 }
 
 export async function readCompanyLogo(objectKey: string) {
+  if (vercelBlobStorageEnabled() || objectKey.startsWith("company-logos/")) {
+    return blobGet(objectKey);
+  }
   return readFile(logoAbsolutePath(objectKey));
 }
 
 export function logoContentType(objectKey: string) {
-  const ext = path.extname(objectKey).slice(1).toLowerCase();
+  const base = objectKey.split("/").pop() ?? objectKey;
+  const ext = path.extname(base).slice(1).toLowerCase();
   if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
   if (ext === "png") return "image/png";
   if (ext === "webp") return "image/webp";
   return "application/octet-stream";
 }
-
