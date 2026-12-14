@@ -3,7 +3,7 @@ import "server-only";
 import { get, put } from "@vercel/blob";
 
 /** Vercel serverless has no persistent writable disk; use Blob when deployed or token is set. */
-export function useVercelBlobStorage() {
+export function vercelBlobStorageEnabled() {
   if (process.env.FORCE_LOCAL_FILE_STORAGE === "1") return false;
   if (process.env.BLOB_READ_WRITE_TOKEN) return true;
   if (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN) return true;

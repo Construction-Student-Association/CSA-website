@@ -5,7 +5,7 @@ import { randomUUID } from "crypto";
 import {
   blobGet,
   blobPut,
-  useVercelBlobStorage,
+  vercelBlobStorageEnabled,
 } from "@/server/file-storage-backend";
 
 const ROOT = path.join(process.cwd(), "storage", "resumes");
@@ -22,7 +22,7 @@ export async function saveResumePdf(file: File, userId: string) {
   const buf = Buffer.from(await file.arrayBuffer());
   const key = `${userId}/${randomUUID()}.pdf`;
 
-  if (useVercelBlobStorage()) {
+  if (vercelBlobStorageEnabled()) {
     const pathname = await blobPut(
       `resumes/${key}`,
       buf,
@@ -54,7 +54,7 @@ export function resumeAbsolutePath(objectKey: string) {
 }
 
 export async function readResumePdf(objectKey: string) {
-  if (useVercelBlobStorage() || objectKey.startsWith("resumes/")) {
+  if (vercelBlobStorageEnabled() || objectKey.startsWith("resumes/")) {
     return blobGet(objectKey);
   }
   return readFile(resumeAbsolutePath(objectKey));
