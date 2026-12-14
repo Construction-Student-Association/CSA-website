@@ -4,6 +4,7 @@ import { requireAdminSession } from "@/server/api/admin-auth";
 import { getOrCreateEvent } from "@/server/api/event";
 import { safeDownloadName } from "@/server/api/resume-access";
 import { db } from "@/server/db";
+import { bufferAsResponseBody } from "@/server/file-storage-backend";
 import { readResumePdf } from "@/server/resumes";
 
 export async function GET(
@@ -33,7 +34,7 @@ export async function GET(
     registration.id,
   );
 
-  return new NextResponse(bytes, {
+  return new NextResponse(bufferAsResponseBody(bytes), {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,
