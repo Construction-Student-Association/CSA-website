@@ -5,7 +5,7 @@ import { randomUUID } from "crypto";
 import {
   blobGet,
   blobPut,
-  useVercelBlobStorage,
+  vercelBlobStorageEnabled,
 } from "@/server/file-storage-backend";
 
 const ROOT = path.join(process.cwd(), "storage", "company-logos");
@@ -29,7 +29,7 @@ export async function saveCompanyLogo(file: File, companyId: string) {
   const buf = Buffer.from(await file.arrayBuffer());
   const key = `${companyId}/${randomUUID()}.${ext}`;
 
-  if (useVercelBlobStorage()) {
+  if (vercelBlobStorageEnabled()) {
     const pathname = await blobPut(`company-logos/${key}`, buf, file.type);
     return { objectKey: pathname };
   }
@@ -51,7 +51,7 @@ export function logoAbsolutePath(objectKey: string) {
 }
 
 export async function readCompanyLogo(objectKey: string) {
-  if (useVercelBlobStorage() || objectKey.startsWith("company-logos/")) {
+  if (vercelBlobStorageEnabled() || objectKey.startsWith("company-logos/")) {
     return blobGet(objectKey);
   }
   return readFile(logoAbsolutePath(objectKey));
