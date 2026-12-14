@@ -1,16 +1,25 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
+import { labelForSeekingMajor } from "@/data/employer-options";
+import {
+  formatCompanyScheduleName,
+  normalizeTableCount,
+} from "@/server/api/company-tables";
+import {
+  buildSlotDefinitionsForEvent,
+  ensureCompanySlotsForEvent,
+  getOrCreateEvent,
+  mapCompanySlotsToTemplate,
+} from "@/server/api/event";
+import { countEmployerRepresentatives } from "@/lib/employer-representatives";
+import { resumeListWhere } from "@/server/api/resume-access";
 import {
   HOLD_MINUTES,
   eventTierConfig,
   formatUsd,
 } from "@/server/api/sponsorship";
 import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
-import { normalizeTableCount } from "@/server/api/company-tables";
-import { ensureCompanySlotsForEvent, getOrCreateEvent } from "@/server/api/event";
-import { countEmployerRepresentatives } from "@/lib/employer-representatives";
-import { resumeListWhere } from "@/server/api/resume-access";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { square, squareLocationId } from "@/server/square";
 import type { HoldStatus, PrismaClient } from "../../../../generated/prisma";
@@ -353,7 +362,7 @@ export const sponsorshipRouter = createTRPCRouter({
     const resumes = rows.map((r) => ({
       id: r.id,
       fullName: r.student.fullName,
-      major: r.student.major,
+      major: labelForSeekingMajor(r.student.major),
       gradYear: r.student.gradYear,
       timeSlotLabel: r.bookings
         .map((b) =>
@@ -373,5 +382,67 @@ export const sponsorshipRouter = createTRPCRouter({
       tableCount,
       resumes,
     };
+  }),
+
+  /** Employer-facing interview grid: timeslots with booked student names per table. */
+  getInterviewSchedule: protectedProcedure.query(async ({ ctx }) => {
+    const employer = await requireEmployerProfile(ctx.db, ctx.session.user.id);
+    const event = await getOrCreateEvent(ctx.db);
+    const sponsorship = await ctx.db.sponsorship.findUnique({
+      where: {
+        eventId_companyId: {
+          eventId: event.id,
+          companyId: employer.companyId,
+        },
+      },
+    });
+    if (!sponsorship || employer.company.approvalStatus !== "APPROVED") {
+      return { tableCount: 1, tables: [] as const };
+    }
+
+    const tableCount = normalizeTableCount(sponsorship.tables);
+    const template = buildSlotDefinitionsForEvent(event);
+    const slots = await ctx.db.companyTimeSlot.findMany({
+      where: {
+        eventId: event.id,
+        companyId: employer.companyId,
+      },
+      orderBy: { startsAt: "asc" },
+      include: {
+        booking: {
+          include: {
+            registration: {
+              include: { student: { select: { fullName: true } } },
+            },
+          },
+        },
+      },
+    });
+
+    const tables = Array.from({ length: tableCount }, (_, i) => {
+      const tableNumber = i + 1;
+      const mapped = mapCompanySlotsToTemplate(
+        template,
+        slots,
+        undefined,
+        tableNumber,
+      );
+      return {
+        tableNumber,
+        name: formatCompanyScheduleName(
+          employer.company.name,
+          tableNumber,
+          tableCount,
+        ),
+        slots: mapped.map((s) => ({
+          id: s.id,
+          label: s.label,
+          isBreak: s.slotKind === "BREAK",
+          studentName: s.booking?.registration.student.fullName ?? null,
+        })),
+      };
+    });
+
+    return { tableCount, tables };
   }),
 });

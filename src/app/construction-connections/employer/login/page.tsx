@@ -71,8 +71,8 @@ export default function EmployerLoginPage() {
             </label>
             {error && <p className="text-csa-red">{error}</p>}
             <div className="flex flex-wrap gap-3">
-              <Button type="submit" disabled={pending}>
-                {pending ? "Logging in…" : "Log in"}
+              <Button type="submit" loading={pending}>
+                Log in
               </Button>
             </div>
           </form>

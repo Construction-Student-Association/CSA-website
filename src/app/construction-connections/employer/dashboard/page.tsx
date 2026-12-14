@@ -13,6 +13,133 @@ import { api } from "@/trpc/react";
 
 type SponsorshipTier = "SILVER" | "GOLD" | "PLATINUM";
 
+type ScheduleSlotPill = {
+  id: string;
+  label: string;
+  isBreak: boolean;
+  studentName: string | null;
+};
+
+type ResumeRow = {
+  id: string;
+  fullName: string;
+  major: string;
+  gradYear: number | null;
+  timeSlotLabel: string;
+  tableNumbers: number[];
+};
+
+function EmployerTableSchedule({
+  tableNumber,
+  name,
+  slots,
+  tableResumes,
+  showTableHeading,
+  multiTable,
+}: {
+  tableNumber: number;
+  name: string;
+  slots: ScheduleSlotPill[];
+  tableResumes: ResumeRow[];
+  showTableHeading: boolean;
+  multiTable: boolean;
+}) {
+  return (
+    <div
+      className={
+        showTableHeading
+          ? "rounded-2xl border border-line bg-mist/20 p-4"
+          : undefined
+      }
+    >
+      {showTableHeading && <H3>{name}</H3>}
+      <div className={showTableHeading ? "mt-3 mb-4" : "mb-4"}>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          disabled={tableResumes.length === 0}
+          onClick={() => {
+            window.location.href = multiTable
+              ? `/api/resumes/download-all?table=${tableNumber}`
+              : "/api/resumes/download-all";
+          }}
+        >
+          {multiTable
+            ? `Download Table ${tableNumber} resumes`
+            : "Download resumes"}
+        </Button>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {slots.length === 0 ? (
+          <p className="text-sm text-steel">No interview times yet.</p>
+        ) : (
+          slots.map((slot) => {
+            if (slot.isBreak) {
+              return (
+                <span
+                  key={slot.id}
+                  className="inline-block rounded-full bg-mist px-3 py-1.5 text-sm font-medium text-steel"
+                >
+                  {slot.label}
+                </span>
+              );
+            }
+            if (slot.studentName) {
+              return (
+                <span
+                  key={slot.id}
+                  className="inline-block rounded-full bg-[#2f9e44]/15 px-3 py-1.5 text-sm font-semibold text-[#2f9e44]"
+                  title={slot.studentName}
+                >
+                  {slot.label} · {slot.studentName}
+                </span>
+              );
+            }
+            return (
+              <span
+                key={slot.id}
+                className="inline-block rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium text-steel"
+              >
+                {slot.label}
+              </span>
+            );
+          })
+        )}
+      </div>
+      {tableResumes.length > 0 && (
+        <ul className="mt-4 divide-y divide-line border-t border-line pt-3">
+          {tableResumes.map((r) => (
+            <li
+              key={`${tableNumber}-${r.id}`}
+              className="flex flex-wrap items-center justify-between gap-3 py-3"
+            >
+              <div>
+                <p className="font-semibold text-steel-dark">{r.fullName}</p>
+                <p className="text-sm text-steel">
+                  {[r.major, r.gradYear, r.timeSlotLabel]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  window.location.href = `/api/resumes/${r.id}`;
+                }}
+              >
+                Download
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function useCountdown(expiresAt: string | Date | null | undefined) {
   const [now, setNow] = useState(() => Date.now());
 
@@ -57,6 +184,14 @@ export default function EmployerDashboardPage() {
   const resumes = api.sponsorship.listResumes.useQuery(undefined, {
     enabled: isEmployer && !!dash.data?.sponsorship,
   });
+
+  const interviewSchedule = api.sponsorship.getInterviewSchedule.useQuery(
+    undefined,
+    {
+      enabled: isEmployer && !!dash.data?.sponsorship,
+      refetchInterval: 15_000,
+    },
+  );
 
   const selectTier = api.sponsorship.selectTier.useMutation({
     onSuccess: async () => {
@@ -187,142 +322,79 @@ export default function EmployerDashboardPage() {
               <strong>{sponsorship.tables}</strong>
             </p>
 
-            <H3>Resumes</H3>
+            <H3>Interview schedule</H3>
             <p className="mb-4 text-steel">
-              {sponsorship.tier === "SILVER"
-                ? "Showing students who preferred your company."
-                : "Showing all student resumes for this event."}
+              Timeslots for your company
+              {(sponsorship.tables ?? 1) > 1
+                ? " — each table is listed separately"
+                : ""}
+              . Booked student names appear on each pill.
             </p>
 
-            {resumes.isPending && <p>Loading resumes…</p>}
+            {(interviewSchedule.isPending || resumes.isPending) && (
+              <p className="mb-4 text-steel">Loading schedule…</p>
+            )}
+            {interviewSchedule.isError && (
+              <p className="mb-4 text-csa-red">
+                {interviewSchedule.error.message}
+              </p>
+            )}
             {resumes.isError && (
-              <p className="text-csa-red">{resumes.error.message}</p>
+              <p className="mb-4 text-csa-red">{resumes.error.message}</p>
             )}
 
-            {resumes.data && (() => {
-              const resumeData = resumes.data;
-              const tableCount = resumeData.tableCount ?? 1;
-              const tableNumbers = Array.from(
-                { length: tableCount },
-                (_, i) => i + 1,
-              );
-              return (
-              <>
-                <div className="mb-4 flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    disabled={resumeData.resumes.length === 0}
-                    onClick={() => {
-                      window.location.href = "/api/resumes/download-all";
-                    }}
-                  >
-                    Download all resumes
-                  </Button>
-                  {tableCount > 1 &&
-                    tableNumbers.map((tableNumber) => (
-                      <Button
-                        key={tableNumber}
-                        type="button"
-                        size="sm"
-                        variant="ghost"
-                        disabled={
-                          resumeData.resumes.filter((r) =>
-                            r.tableNumbers.includes(tableNumber),
-                          ).length === 0
-                        }
-                        onClick={() => {
-                          window.location.href = `/api/resumes/download-all?table=${tableNumber}`;
-                        }}
-                      >
-                        Table {tableNumber} (ZIP)
-                      </Button>
-                    ))}
-                </div>
+            {resumes.data && (
+              <div className="mb-6">
+                <Button
+                  type="button"
+                  disabled={resumes.data.resumes.length === 0}
+                  onClick={() => {
+                    window.location.href = "/api/resumes/download-all";
+                  }}
+                >
+                  Download all resumes
+                </Button>
+              </div>
+            )}
 
-                {resumeData.resumes.length === 0 ? (
-                  <p className="text-steel">No resumes available yet.</p>
-                ) : tableCount > 1 ? (
-                  <div className="flex flex-col gap-8">
-                    {tableNumbers.map((tableNumber) => {
-                      const tableResumes = resumeData.resumes.filter((r) =>
-                        r.tableNumbers.includes(tableNumber),
-                      );
-                      return (
-                        <div key={tableNumber}>
-                          <H3>Table {tableNumber}</H3>
-                          {tableResumes.length === 0 ? (
-                            <p className="mt-2 text-sm text-steel">
-                              No students booked at this table yet.
-                            </p>
-                          ) : (
-                            <ul className="mt-2 divide-y divide-line">
-                              {tableResumes.map((r) => (
-                                <li
-                                  key={`${tableNumber}-${r.id}`}
-                                  className="flex flex-wrap items-center justify-between gap-3 py-3"
-                                >
-                                  <div>
-                                    <p className="font-semibold text-steel-dark">
-                                      {r.fullName}
-                                    </p>
-                                    <p className="text-sm text-steel">
-                                      {[r.major, r.gradYear, r.timeSlotLabel]
-                                        .filter(Boolean)
-                                        .join(" · ")}
-                                    </p>
-                                  </div>
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    onClick={() => {
-                                      window.location.href = `/api/resumes/${r.id}`;
-                                    }}
-                                  >
-                                    Download
-                                  </Button>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <ul className="divide-y divide-line">
-                    {resumeData.resumes.map((r) => (
-                      <li
-                        key={r.id}
-                        className="flex flex-wrap items-center justify-between gap-3 py-3"
-                      >
-                        <div>
-                          <p className="font-semibold text-steel-dark">
-                            {r.fullName}
-                          </p>
-                          <p className="text-sm text-steel">
-                            {[r.major, r.gradYear, r.timeSlotLabel]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </p>
-                        </div>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => {
-                            window.location.href = `/api/resumes/${r.id}`;
-                          }}
-                        >
-                          Download
-                        </Button>
-                      </li>
+            {interviewSchedule.data &&
+              (() => {
+                const tables = interviewSchedule.data.tables;
+                const resumeData = resumes.data;
+                const split = tables.length > 1;
+
+                if (tables.length === 0) {
+                  return (
+                    <p className="text-steel">
+                      Your interview grid will appear after slots are set up.
+                    </p>
+                  );
+                }
+
+                return (
+                  <div
+                    className={
+                      split ? "flex flex-col gap-8 lg:gap-10" : undefined
+                    }
+                  >
+                    {tables.map((table) => (
+                      <EmployerTableSchedule
+                        key={table.tableNumber}
+                        tableNumber={table.tableNumber}
+                        name={table.name}
+                        slots={table.slots}
+                        tableResumes={
+                          resumeData?.resumes.filter((r) =>
+                            r.tableNumbers.includes(table.tableNumber),
+                          ) ?? []
+                        }
+                        showTableHeading={split}
+                        multiTable={split}
+                      />
                     ))}
-                  </ul>
-                )}
-              </>
-              );
-            })()}
+                  </div>
+                );
+              })()}
           </Card>
         ) : hold ? (
           <Card>
@@ -340,7 +412,7 @@ export default function EmployerDashboardPage() {
               <Button
                 type="button"
                 variant="ghost"
-                disabled={cancelHold.isPending}
+                loading={cancelHold.isPending}
                 onClick={() => cancelHold.mutate()}
               >
                 Cancel hold
@@ -397,15 +469,15 @@ export default function EmployerDashboardPage() {
               <div className="mt-4">
                 <Button
                   type="button"
-                  disabled={!tier || selectTier.isPending}
+                  disabled={!tier}
+                  loading={selectTier.isPending}
+                  loadingLabel="Loading…"
                   onClick={() => {
                     if (!tier) return;
                     selectTier.mutate({ tier });
                   }}
                 >
-                  {selectTier.isPending
-                    ? "Reserving…"
-                    : "Reserve tables & pay"}
+                  Reserve tables & pay
                 </Button>
               </div>
             </div>

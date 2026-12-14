@@ -137,7 +137,7 @@ export default function AdminInterviewSlotSection({
       <Button
         type="button"
         size="sm"
-        disabled={saveTemplatePending}
+        loading={saveTemplatePending}
         onClick={saveSlotTemplateOnly}
       >
         Save slot template settings
@@ -156,7 +156,7 @@ export default function AdminInterviewSlotSection({
               type="button"
               size="sm"
               className="mt-3"
-              disabled={applySlotSmart.isPending}
+              loading={applySlotSmart.isPending}
               onClick={() => applySlotSmart.mutate({ mode: "extend" })}
             >
               Add new slots (keep bookings)
@@ -168,7 +168,7 @@ export default function AdminInterviewSlotSection({
               size="sm"
               variant="ghost"
               className="mt-3"
-              disabled={applySlotSmart.isPending}
+              loading={applySlotSmart.isPending}
               onClick={() => {
                 if (
                   !window.confirm(
