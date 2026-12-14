@@ -128,9 +128,9 @@ export default function StudentSignupPage() {
             </label>
             {error && <p className="text-csa-red">{error}</p>}
             <div className="flex flex-wrap gap-3">
-              <Button type="submit" disabled={register.isPending}>
-                {register.isPending ? "Creating account…" : "Create account"}
-              </Button>
+                <Button type="submit" loading={register.isPending}>
+                  Create account
+                </Button>
             </div>
           </form>
           <p className="mt-4">

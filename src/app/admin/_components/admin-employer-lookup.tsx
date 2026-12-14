@@ -95,7 +95,7 @@ function EmployerCard({
             <Button
               type="button"
               size="sm"
-              disabled={approvePending}
+              loading={approvePending}
               onClick={onApprove}
             >
               Approve
@@ -105,7 +105,7 @@ function EmployerCard({
             type="button"
             size="sm"
             variant="ghost"
-            disabled={denyPending}
+            loading={denyPending}
             onClick={onDeny}
           >
             {row.approvalStatus === "PENDING" ? "Deny" : "Delete"}
@@ -155,7 +155,7 @@ function EmployerCard({
             <Button
               type="button"
               size="sm"
-              disabled={savePending}
+              loading={savePending}
               onClick={onSaveAccount}
             >
               Save

@@ -237,15 +237,15 @@ export default function EmployerProfileForm({ onDone }: Props) {
           <div className="flex flex-wrap gap-3">
             <Button
               type="submit"
+              loading={update.isPending}
               disabled={
-                update.isPending ||
                 !logoObjectKey ||
                 descStatus.tooShort ||
                 descStatus.tooLong ||
                 descStatus.chars < COMPANY_DESCRIPTION_MIN_CHARS
               }
             >
-              {update.isPending ? "Saving…" : "Save changes"}
+              Save changes
             </Button>
             <Button type="button" variant="ghost" onClick={onDone}>
               Cancel

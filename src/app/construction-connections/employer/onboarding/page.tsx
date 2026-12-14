@@ -245,15 +245,15 @@ export default function EmployerOnboardingPage() {
 
             <Button
               type="submit"
+              loading={complete.isPending}
               disabled={
-                complete.isPending ||
                 !logoObjectKey ||
                 descStatus.tooShort ||
                 descStatus.tooLong ||
                 descStatus.chars < COMPANY_DESCRIPTION_MIN_CHARS
               }
             >
-              {complete.isPending ? "Saving…" : "Continue to sponsorship"}
+              Continue to sponsorship
             </Button>
           </form>
         </Card>

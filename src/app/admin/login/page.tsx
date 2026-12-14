@@ -79,8 +79,8 @@ export default function AdminLoginPage() {
                 />
               </label>
               {error && <p className="text-csa-red">{error}</p>}
-              <Button type="submit" disabled={pending}>
-                {pending ? "Signing in…" : "Log in"}
+              <Button type="submit" loading={pending}>
+                Log in
               </Button>
             </form>
             <p className="mt-4 text-sm">

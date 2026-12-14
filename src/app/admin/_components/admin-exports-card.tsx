@@ -20,7 +20,7 @@ export default function AdminExportsCard({ embedded }: { embedded?: boolean }) {
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button href="/api/admin/export/event" size="sm">
-          Full event bookings
+          Master Schedule
         </Button>
       </div>
       {companies.isPending && (

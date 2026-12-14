@@ -280,12 +280,8 @@ export default function StudentProfileForm({
             {error && <p className="text-csa-red">{error}</p>}
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button type="submit" disabled={submitting}>
-                {submitting
-                  ? "Saving…"
-                  : isEdit
-                    ? "Save changes"
-                    : "Save and view employers"}
+              <Button type="submit" loading={submitting}>
+                {isEdit ? "Save changes" : "Save and view employers"}
               </Button>
               {isEdit && (
                 <Button type="button" variant="ghost" onClick={onDone}>

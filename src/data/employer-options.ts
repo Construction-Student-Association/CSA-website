@@ -18,6 +18,14 @@ export function normalizeSeekingMajor(raw: string | null | undefined) {
   return "unknown";
 }
 
+/** Full display name for stored major values (never show short keys like "const"). */
+export function labelForSeekingMajor(raw: string | null | undefined) {
+  if (!raw?.trim()) return "";
+  const key = normalizeSeekingMajor(raw);
+  if (key === "unknown") return raw.trim();
+  return SEEKING_MAJORS.find((m) => m.value === key)?.label ?? raw.trim();
+}
+
 export const SEEKING_FOR = [
   { value: "full_time", label: "Full-time" },
   { value: "co_op", label: "Co-op" },

@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 
-import {
-  buildEventBookingsCsv,
-} from "@/server/api/admin-export";
-import { fetchEventBookingsExportRows } from "@/server/api/admin-export-data";
+import { buildMasterScheduleCsv } from "@/server/api/admin-export";
+import { fetchMasterScheduleExport } from "@/server/api/admin-export-data";
 import { requireAdminSession } from "@/server/api/admin-auth";
 import { db } from "@/server/db";
 
@@ -13,9 +11,9 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const rows = await fetchEventBookingsExportRows(db);
-  const csv = buildEventBookingsCsv(rows);
-  const filename = "construction-connections-bookings.csv";
+  const sections = await fetchMasterScheduleExport(db);
+  const csv = buildMasterScheduleCsv(sections);
+  const filename = "master-schedule.csv";
 
   return new NextResponse(csv, {
     headers: {

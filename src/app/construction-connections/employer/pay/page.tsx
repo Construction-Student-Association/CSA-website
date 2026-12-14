@@ -292,7 +292,8 @@ export default function EmployerPayPage() {
           <div className="flex flex-wrap gap-3">
             <Button
               type="button"
-              disabled={!squareReady || busy || expired}
+              loading={busy}
+              disabled={!squareReady || expired}
               onClick={() => {
                 void (async () => {
                   setUiError(null);
