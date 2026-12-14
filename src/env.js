@@ -8,7 +8,6 @@ export const env = createEnv({
         ? z.string()
         : z.string().optional(),
     DATABASE_URL: z.string().url(),
-    DATABASE_PROVIDER: z.enum(["postgresql", "mysql", "sqlite"]).optional().default("postgresql"),
     SQUARE_ACCESS_TOKEN: z.string(),
     SQUARE_LOCATION_ID: z.string(),
     NODE_ENV: z
@@ -24,7 +23,6 @@ export const env = createEnv({
   runtimeEnv: {
     AUTH_SECRET: process.env.AUTH_SECRET,
     DATABASE_URL: process.env.DATABASE_URL,
-    DATABASE_PROVIDER: process.env.DATABASE_PROVIDER || "postgresql",
     SQUARE_ACCESS_TOKEN: process.env.SQUARE_ACCESS_TOKEN,
     SQUARE_LOCATION_ID: process.env.SQUARE_LOCATION_ID,
     NEXT_PUBLIC_SQUARE_APPLICATION_ID:
