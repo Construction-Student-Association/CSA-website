@@ -21,7 +21,7 @@ const ways = [
   },
   {
     title: "Find your people",
-    body: "SWIC supports women in construction through college and beyond. Sigma Lambda Chi honors the top students in the major.",
+    body: "SWIC supports women in construction through college and beyond. Social events to help you find your community.",
   },
 ];
 
