@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
+import { bufferAsResponseBody } from "@/server/file-storage-backend";
 import {
   logoContentType,
   readCompanyLogo,
@@ -40,7 +41,7 @@ export async function GET(
 
   try {
     const bytes = await readCompanyLogo(company.logoObjectKey);
-    return new NextResponse(bytes, {
+    return new NextResponse(bufferAsResponseBody(bytes), {
       headers: {
         "Content-Type": logoContentType(company.logoObjectKey),
         "Cache-Control": "public, max-age=3600",
