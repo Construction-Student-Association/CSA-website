@@ -256,10 +256,9 @@ export const sponsorshipRouter = createTRPCRouter({
 
       let paymentId: string;
       try {
-        const buyerEmail =
-          employer.contactEmail?.trim() ||
-          ctx.session.user.email?.trim().toLowerCase() ||
-          undefined;
+        const buyerEmail = [employer.contactEmail, ctx.session.user.email]
+          .map((value) => value?.trim().toLowerCase())
+          .find((value) => value !== undefined && value.length > 0);
 
         const payment = await square.payments.create({
           sourceId: input.sourceId,

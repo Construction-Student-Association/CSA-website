@@ -95,6 +95,7 @@ function EmployerSquareCardInner({
       return;
     }
 
+    const mountEl = mountRef.current;
     let cancelled = false;
 
     void (async () => {
@@ -103,10 +104,10 @@ function EmployerSquareCardInner({
         onReadyRef.current(false);
 
         await loadSquareScript(env.NEXT_PUBLIC_SQUARE_APPLICATION_ID);
-        if (cancelled || !window.Square || !mountRef.current) return;
+        if (cancelled || !window.Square || !mountEl) return;
 
         const selector = `#${containerId}`;
-        mountRef.current.innerHTML = "";
+        mountEl.innerHTML = "";
 
         const payments = await window.Square.payments(
           env.NEXT_PUBLIC_SQUARE_APPLICATION_ID,
@@ -139,7 +140,7 @@ function EmployerSquareCardInner({
       onReadyRef.current(false);
       void (async () => {
         await card?.destroy?.();
-        if (mountRef.current) mountRef.current.innerHTML = "";
+        if (mountEl) mountEl.innerHTML = "";
       })();
     };
   }, [holdId, disabled, containerId, cardRef]);
