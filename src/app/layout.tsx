@@ -1,7 +1,6 @@
 import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Public_Sans, Rajdhani } from "next/font/google";
 import localFont from "next/font/local";
 
 import Footer from "@/app/_components/footer";
@@ -18,16 +17,19 @@ const bigShoulders = localFont({
   ],
 });
 
-const publicSans = Public_Sans({
+const publicSans = localFont({
   variable: "--font-public-sans",
-  subsets: ["latin"],
-  weight: ["400", "600"],
+  src: "./fonts/public-sans-latin-normal.woff2",
+  weight: "400 600",
 });
 
-const rajdhani = Rajdhani({
+const rajdhani = localFont({
   variable: "--font-rajdhani",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  src: [
+    { path: "./fonts/rajdhani-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/rajdhani-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/rajdhani-latin-700-normal.woff2", weight: "700" },
+  ],
 });
 
 export const metadata: Metadata = {
