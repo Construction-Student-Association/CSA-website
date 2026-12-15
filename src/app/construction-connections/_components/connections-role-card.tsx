@@ -25,7 +25,9 @@ export default function ConnectionsRoleCard({
       </h2>
       <div className="mt-5 flex flex-wrap gap-3">
         {signupOpen ? (
-          <Button href={signupHref}>Create account</Button>
+          <Button href={signupHref} prefetch={false}>
+            Create account
+          </Button>
         ) : (
           <span className={closedSignupClass} role="status">
             Registration closed

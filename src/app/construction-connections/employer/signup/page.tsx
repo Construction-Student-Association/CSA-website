@@ -49,6 +49,28 @@ export default function EmployerSignupPage() {
     );
   }
 
+  if (landing.isError) {
+    return (
+      <>
+        <PageHero title="Create employer account" />
+        <Section>
+          <Card>
+            <H2>Couldn&apos;t load registration status</H2>
+            <p className="mt-2 text-csa-red">{landing.error.message}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button type="button" onClick={() => void landing.refetch()}>
+                Try again
+              </Button>
+              <Button href="/construction-connections" variant="ghost">
+                Back
+              </Button>
+            </div>
+          </Card>
+        </Section>
+      </>
+    );
+  }
+
   if (!signupOpen) {
     return (
       <>
@@ -132,14 +154,17 @@ export default function EmployerSignupPage() {
             </label>
             {error && <p className="text-csa-red">{error}</p>}
             <div className="flex flex-wrap gap-3">
-                <Button type="submit" loading={register.isPending}>
-                  Create account
-                </Button>
+              <Button type="submit" loading={register.isPending}>
+                Create account
+              </Button>
             </div>
           </form>
           <p className="mt-4">
             Already have an account?{" "}
-            <Link href="/construction-connections/employer/login" className={textLink}>
+            <Link
+              href="/construction-connections/employer/login"
+              className={textLink}
+            >
               Log in
             </Link>
           </p>

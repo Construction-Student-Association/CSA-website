@@ -28,6 +28,8 @@ type SharedProps = {
   /** When true, disables the control and shows loadingLabel (default: Loading…). */
   loading?: boolean;
   loadingLabel?: string;
+  /** Next.js `<Link>` only (internal `href`). */
+  prefetch?: boolean;
 };
 
 type ButtonProps = SharedProps &
@@ -51,6 +53,7 @@ export default function Button({
   href,
   loading = false,
   loadingLabel = "Loading…",
+  prefetch,
   ...rest
 }: ButtonProps) {
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`.trim();
@@ -70,7 +73,12 @@ export default function Button({
     }
     if (href.startsWith("/")) {
       return (
-        <Link className={cls} href={href} {...anchorProps}>
+        <Link
+          className={cls}
+          href={href}
+          prefetch={prefetch}
+          {...anchorProps}
+        >
           {label}
         </Link>
       );
