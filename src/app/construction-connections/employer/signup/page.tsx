@@ -19,10 +19,10 @@ export default function EmployerSignupPage() {
   const [error, setError] = useState<string | null>(null);
 
   const register = api.employer.register.useMutation({
-    onSuccess: async () => {
+    onSuccess: async (_data, variables) => {
       const res = await signIn("credentials", {
-        email,
-        password,
+        email: variables.email,
+        password: variables.password,
         redirect: false,
       });
       if (res?.error) {
@@ -82,7 +82,10 @@ export default function EmployerSignupPage() {
       setError("Passwords do not match.");
       return;
     }
-    register.mutate({ email, password });
+    register.mutate({
+      email: email.trim().toLowerCase(),
+      password,
+    });
   }
 
   return (

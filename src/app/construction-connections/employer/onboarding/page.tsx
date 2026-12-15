@@ -93,6 +93,7 @@ export default function EmployerOnboardingPage() {
               e.preventDefault();
               if (!logoObjectKey) return;
               if (descStatus.tooShort || descStatus.tooLong) return;
+              if (seekingMajors.length === 0 || seekingFor.length === 0) return;
               complete.mutate({
                 companyName,
                 website,
@@ -250,7 +251,9 @@ export default function EmployerOnboardingPage() {
                 !logoObjectKey ||
                 descStatus.tooShort ||
                 descStatus.tooLong ||
-                descStatus.chars < COMPANY_DESCRIPTION_MIN_CHARS
+                descStatus.chars < COMPANY_DESCRIPTION_MIN_CHARS ||
+                seekingMajors.length === 0 ||
+                seekingFor.length === 0
               }
             >
               Continue to sponsorship

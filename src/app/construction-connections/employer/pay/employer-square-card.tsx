@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { env } from "@/env";
+import { squareWebPaymentsScriptUrl } from "@/lib/square-environment";
 
 export type SquareCard = {
   attach: (selector: string) => Promise<void>;
@@ -31,12 +32,6 @@ declare global {
       }>;
     };
   }
-}
-
-function squareScriptUrl(applicationId: string) {
-  return applicationId.startsWith("sandbox-")
-    ? "https://sandbox.web.squarecdn.com/v1/square.js"
-    : "https://web.squarecdn.com/v1/square.js";
 }
 
 async function loadSquareScript(applicationId: string) {
@@ -63,7 +58,7 @@ async function loadSquareScript(applicationId: string) {
 
   await new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = squareScriptUrl(applicationId);
+    script.src = squareWebPaymentsScriptUrl(applicationId);
     script.async = true;
     script.dataset.squareWebPayments = "true";
     script.onload = () => resolve();

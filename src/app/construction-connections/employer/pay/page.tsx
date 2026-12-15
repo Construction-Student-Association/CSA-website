@@ -181,9 +181,8 @@ export default function EmployerPayPage() {
             {hold.tables === 1 ? "" : "s"}
           </p>
 
-          <p className="mb-4 text-steel">
-            Sandbox test card: 4111 1111 1111 1111 · any future expiry · any CVV
-            · any ZIP
+          <p className="mb-4 text-sm text-steel">
+            Card payments are processed securely by Square.
           </p>
 
           <EmployerSquareCard
