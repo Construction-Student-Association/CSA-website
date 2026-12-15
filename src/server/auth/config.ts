@@ -49,6 +49,7 @@ async function resolveDisplayName(
 }
 
 export const authConfig = {
+  trustHost: true,
   providers: [
     Credentials({
       credentials: {

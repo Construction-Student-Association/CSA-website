@@ -17,6 +17,12 @@ function roleLabel(role: string | undefined) {
   return "user";
 }
 
+function logoutToHome() {
+  void signOut({ redirect: false }).then(() => {
+    window.location.assign("/");
+  });
+}
+
 function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
   const { data: session, status } = useSession();
 
@@ -29,7 +35,7 @@ function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
         <Button
           type="button"
           size={size}
-          onClick={() => void signOut({ callbackUrl: "/" })}
+          onClick={logoutToHome}
         >
           Log out
         </Button>
@@ -46,7 +52,7 @@ function AuthNavButton({ size = "md" }: AuthNavButtonProps) {
         <Button
           type="button"
           size={size}
-          onClick={() => void signOut({ callbackUrl: "/" })}
+          onClick={logoutToHome}
         >
           Log out
         </Button>
