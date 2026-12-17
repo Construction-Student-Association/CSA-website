@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import AdminSlotTools from "@/app/admin/_components/admin-slot-tools";
 import Button from "@/app/_components/button";
+import ConfirmDialog from "@/app/_components/confirm-dialog";
 import { H3 } from "@/app/_components/ui";
 import { api } from "@/trpc/react";
 
@@ -54,6 +55,7 @@ export default function AdminInterviewSlotSection({
     newSlotCount: number;
     bookingCount: number;
   } | null>(null);
+  const [confirmFullRegen, setConfirmFullRegen] = useState(false);
 
   useEffect(() => {
     if (!settings.data || slotBaseline) return;
@@ -169,22 +171,32 @@ export default function AdminInterviewSlotSection({
               variant="ghost"
               className="mt-3"
               loading={applySlotSmart.isPending}
-              onClick={() => {
-                if (
-                  !window.confirm(
-                    "Full regen deletes all slots and clears every student booking. Continue?",
-                  )
-                ) {
-                  return;
-                }
-                applySlotSmart.mutate({ mode: "full_regen" });
-              }}
+              onClick={() => setConfirmFullRegen(true)}
             >
               Full regen (clear bookings)
             </Button>
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmFullRegen}
+        title="Full slot regen"
+        danger
+        confirmLabel="Clear bookings"
+        loading={applySlotSmart.isPending}
+        message="Full regen deletes all slots and clears every student booking. Continue?"
+        onCancel={() => {
+          if (applySlotSmart.isPending) return;
+          setConfirmFullRegen(false);
+        }}
+        onConfirm={() => {
+          applySlotSmart.mutate(
+            { mode: "full_regen" },
+            { onSettled: () => setConfirmFullRegen(false) },
+          );
+        }}
+      />
 
       <AdminSlotTools />
     </div>

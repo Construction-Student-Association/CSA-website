@@ -3,8 +3,11 @@
 import { useState } from "react";
 
 import Button from "@/app/_components/button";
+import ConfirmDialog from "@/app/_components/confirm-dialog";
 import { Card, H2, H3 } from "@/app/_components/ui";
 import { api } from "@/trpc/react";
+
+type SponsorshipTier = "SILVER" | "GOLD" | "PLATINUM";
 
 type EmployerRow = {
   userId: string;
@@ -19,8 +22,24 @@ type EmployerRow = {
   tier?: string | null;
   tables?: number | null;
   paidAt?: Date | null;
+  paymentStatus: "paid" | "registered";
   holdExpiresAt?: Date | null;
+  holdTier?: string | null;
 };
+
+const TIER_OPTIONS: { value: "" | SponsorshipTier; label: string }[] = [
+  { value: "", label: "No tier (registered)" },
+  { value: "SILVER", label: "Silver" },
+  { value: "GOLD", label: "Gold" },
+  { value: "PLATINUM", label: "Platinum" },
+];
+
+function tierSelectValue(row: EmployerRow): "" | SponsorshipTier {
+  if (row.paymentStatus === "paid" && row.tier) {
+    return row.tier as SponsorshipTier;
+  }
+  return "";
+}
 
 function EmployerCard({
   row,
@@ -40,6 +59,8 @@ function EmployerCard({
   onSaveAccount,
   onCancelEdit,
   savePending,
+  onTierChange,
+  tierChangePending,
 }: {
   row: EmployerRow;
   onApprove: () => void;
@@ -58,15 +79,19 @@ function EmployerCard({
   onSaveAccount: () => void;
   onCancelEdit: () => void;
   savePending: boolean;
+  onTierChange: (tier: "" | SponsorshipTier) => void;
+  tierChangePending: boolean;
 }) {
   const statusLabel =
     row.approvalStatus === "PENDING"
-      ? row.paidAt
+      ? row.paymentStatus === "paid"
         ? "Paid · pending exec review"
-        : "Registered · not paid yet"
-      : row.paidAt
+        : row.holdTier
+          ? `Registered · hold (${row.holdTier})`
+          : "Registered · not paid yet"
+      : row.paymentStatus === "paid"
         ? "Approved · paid"
-        : "Approved";
+        : "Approved · registered only";
 
   return (
     <li className="rounded-xl border border-line bg-mist/20 p-4">
@@ -81,16 +106,37 @@ function EmployerCard({
           <p className="text-sm text-steel">{row.seekingLabel}</p>
           <p className="mt-1 text-sm">
             <strong>{statusLabel}</strong>
-            {row.tier && (
+            {row.paymentStatus === "paid" && row.tier && (
               <>
                 {" "}
                 · {row.tier}
-                {row.tables ? ` (${row.tables} table${row.tables > 1 ? "s" : ""})` : ""}
+                {row.tables
+                  ? ` (${row.tables} table${row.tables > 1 ? "s" : ""})`
+                  : ""}
               </>
             )}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex flex-col gap-0.5 text-xs text-steel">
+            Sponsorship
+            <select
+              key={`${row.companyId}-${tierSelectValue(row)}`}
+              className="min-w-[11rem] rounded border border-steel bg-white px-2 py-1.5 text-sm text-steel-dark disabled:opacity-60"
+              value={tierSelectValue(row)}
+              disabled={tierChangePending}
+              onChange={(e) => {
+                const v = e.target.value as "" | SponsorshipTier;
+                onTierChange(v);
+              }}
+            >
+              {TIER_OPTIONS.map((opt) => (
+                <option key={opt.value || "none"} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </label>
           {row.approvalStatus === "PENDING" && (
             <Button
               type="button"
@@ -170,6 +216,19 @@ function EmployerCard({
   );
 }
 
+type ListView = "pending" | "paid" | "registered";
+
+type EmployerConfirmState =
+  | {
+      kind: "deny";
+      row: EmployerRow;
+    }
+  | {
+      kind: "tier";
+      row: EmployerRow;
+      nextTier: "" | SponsorshipTier;
+    };
+
 export default function AdminEmployerLookup() {
   const utils = api.useUtils();
   const list = api.admin.listRegisteredEmployers.useQuery();
@@ -194,27 +253,46 @@ export default function AdminEmployerLookup() {
     },
   });
   const updateAccount = api.admin.updateEmployerAccount.useMutation();
+  const setTier = api.admin.setEmployerSponsorshipTier.useMutation({
+    onSuccess: async () => {
+      await utils.admin.listRegisteredEmployers.invalidate();
+      await utils.admin.employerDashboardMetrics.invalidate();
+      await utils.admin.searchRegisteredEmployers.invalidate();
+      await utils.cc.publicSponsors.invalidate();
+    },
+  });
 
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [editEmail, setEditEmail] = useState("");
   const [editPassword, setEditPassword] = useState("");
   const [editConfirm, setEditConfirm] = useState("");
   const [accountError, setAccountError] = useState<string | null>(null);
-  const [showApproved, setShowApproved] = useState(false);
+  const [listView, setListView] = useState<ListView>("pending");
+  const [tierError, setTierError] = useState<string | null>(null);
+  const [tierChangingCompanyId, setTierChangingCompanyId] = useState<
+    string | null
+  >(null);
+  const [confirmState, setConfirmState] = useState<EmployerConfirmState | null>(
+    null,
+  );
 
   const allRows: EmployerRow[] =
-    query.trim().length >= 2
-      ? (search.data ?? [])
-      : (list.data ?? []);
+    query.trim().length >= 2 ? (search.data ?? []) : (list.data ?? []);
 
   const isSearching = query.trim().length >= 2;
   const pendingRows = allRows.filter((r) => r.approvalStatus === "PENDING");
-  const approvedRows = allRows.filter((r) => r.approvalStatus === "APPROVED");
+  const paidRows = allRows.filter((r) => r.paymentStatus === "paid");
+  const registeredRows = allRows.filter(
+    (r) => r.paymentStatus === "registered",
+  );
+
   const rows = isSearching
     ? allRows
-    : showApproved
-      ? allRows
-      : pendingRows;
+    : listView === "paid"
+      ? paidRows
+      : listView === "registered"
+        ? registeredRows
+        : pendingRows;
 
   function startEdit(row: EmployerRow) {
     setEditingUserId(row.userId);
@@ -244,43 +322,118 @@ export default function AdminEmployerLookup() {
     );
   }
 
-  function confirmDeny(row: EmployerRow) {
-    const action =
-      row.approvalStatus === "PENDING" ? "Deny and remove" : "Delete";
-    const paidNote = row.paidAt
-      ? "\n\nThis company has a recorded payment. You must process any refund yourself (e.g. in Square); this tool only removes their account and event data."
-      : "";
-    if (
-      !window.confirm(
-        `${action} ${row.companyName}? This deletes their account and frees any held tables.${paidNote}`,
-      )
-    ) {
+  function requestDeny(row: EmployerRow) {
+    setConfirmState({ kind: "deny", row });
+  }
+
+  function requestTierChange(row: EmployerRow, value: "" | SponsorshipTier) {
+    const current = tierSelectValue(row);
+    if (value === current) return;
+    setConfirmState({ kind: "tier", row, nextTier: value });
+  }
+
+  function runConfirmedAction() {
+    if (!confirmState) return;
+    if (confirmState.kind === "deny") {
+      deny.mutate(
+        { companyId: confirmState.row.companyId },
+        { onSettled: () => setConfirmState(null) },
+      );
       return;
     }
-    deny.mutate({ companyId: row.companyId });
+
+    const { row, nextTier } = confirmState;
+    setTierError(null);
+    setTierChangingCompanyId(row.companyId);
+    setTier.mutate(
+      { companyId: row.companyId, tier: nextTier === "" ? null : nextTier },
+      {
+        onSuccess: () => setConfirmState(null),
+        onError: (e) => {
+          setTierError(e.message);
+          setConfirmState(null);
+        },
+        onSettled: () => setTierChangingCompanyId(null),
+      },
+    );
   }
+
+  const confirmCopy = (() => {
+    if (!confirmState) return null;
+    if (confirmState.kind === "deny") {
+      const row = confirmState.row;
+      const action =
+        row.approvalStatus === "PENDING" ? "Deny and remove" : "Delete";
+      const paidNote =
+        row.paymentStatus === "paid"
+          ? "\n\nThis company has a recorded payment. You must process any refund yourself (e.g. in Square); this tool only removes their account and event data."
+          : "";
+      return {
+        title: action === "Delete" ? "Delete employer" : "Deny employer",
+        message: `${action} ${row.companyName}? This deletes their account and frees any held tables.${paidNote}`,
+        danger: true,
+        confirmLabel: action,
+      };
+    }
+    const { row, nextTier } = confirmState;
+    const label =
+      nextTier === ""
+        ? "remove sponsorship (registered only)"
+        : `set tier to ${nextTier}`;
+    return {
+      title: "Change sponsorship tier",
+      message: `${row.companyName}: ${label}?\n\nThis updates paid status, tables, and the public sponsors list when approved.`,
+      danger: false,
+      confirmLabel: "Save tier",
+    };
+  })();
+
+  const listHeading =
+    isSearching
+      ? "Search results"
+      : listView === "paid"
+        ? "Paid employers"
+        : listView === "registered"
+          ? "Registered employers (no tier)"
+          : "Employers awaiting review";
 
   return (
     <Card>
-      <H2>Employers awaiting review</H2>
+      <H2>{listHeading}</H2>
       <p className="mt-2 text-sm text-steel">
-        Employers can sign up and pay on their own. After payment, review each
-        company and approve or deny. Approve to keep them on the schedule and
-        resume list; deny removes their account and event data. The system does{" "}
+        Employers can sign up and pay on their own, or stay registered without a
+        tier. Use the sponsorship dropdown to move companies between paid tiers
+        or back to registered-only. After payment, review each company and
+        approve or deny. Approve to keep them on the schedule and resume list;
+        deny removes their account and event data. The system does{" "}
         <strong>not</strong> issue refunds — handle Square/refunds yourself
         when denying a paid company.
       </p>
-      {!isSearching && approvedRows.length > 0 && (
-        <div className="mt-4">
+      {!isSearching && (
+        <div className="mt-4 flex flex-wrap gap-2">
           <Button
             type="button"
             size="sm"
-            variant="ghost"
-            onClick={() => setShowApproved((v) => !v)}
+            variant={listView === "pending" ? "solid" : "ghost"}
+            onClick={() => setListView("pending")}
           >
-            {showApproved
-              ? "Hide approved companies"
-              : `View all approved (${approvedRows.length})`}
+            Awaiting review ({pendingRows.length})
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={listView === "paid" ? "solid" : "ghost"}
+            onClick={() => setListView("paid")}
+          >
+            View all paid employers ({paidRows.length})
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={listView === "registered" ? "solid" : "ghost"}
+            onClick={() => setListView("registered")}
+          >
+            View all registered employers ({registeredRows.length})
           </Button>
         </div>
       )}
@@ -294,13 +447,16 @@ export default function AdminEmployerLookup() {
           className="rounded border border-steel px-3 py-2"
         />
       </label>
+      {tierError && (
+        <p className="mt-3 text-sm text-crimson">{tierError}</p>
+      )}
       <ul className="mt-4 flex flex-col gap-3">
         {rows.map((row) => (
           <EmployerCard
             key={row.companyId}
             row={row}
             onApprove={() => approve.mutate({ companyId: row.companyId })}
-            onDeny={() => confirmDeny(row)}
+            onDeny={() => requestDeny(row)}
             approvePending={approve.isPending}
             denyPending={deny.isPending}
             editingUserId={editingUserId}
@@ -315,6 +471,10 @@ export default function AdminEmployerLookup() {
             onSaveAccount={() => saveAccount(row.userId)}
             onCancelEdit={() => setEditingUserId(null)}
             savePending={updateAccount.isPending}
+            onTierChange={(tier) => requestTierChange(row, tier)}
+            tierChangePending={
+              setTier.isPending && tierChangingCompanyId === row.companyId
+            }
           />
         ))}
       </ul>
@@ -322,11 +482,31 @@ export default function AdminEmployerLookup() {
         <p className="mt-4 text-sm text-steel">
           {isSearching
             ? "No matches."
-            : showApproved
-              ? "No employers on file."
-              : "No employers awaiting review."}
+            : listView === "paid"
+              ? "No paid employers yet."
+              : listView === "registered"
+                ? "No registered-only employers."
+                : "No employers awaiting review."}
         </p>
       )}
+
+      <ConfirmDialog
+        open={confirmState !== null}
+        title={confirmCopy?.title ?? "Confirm"}
+        message={confirmCopy?.message ?? ""}
+        confirmLabel={confirmCopy?.confirmLabel}
+        danger={confirmCopy?.danger}
+        loading={
+          confirmState?.kind === "deny"
+            ? deny.isPending
+            : setTier.isPending
+        }
+        onCancel={() => {
+          if (deny.isPending || setTier.isPending) return;
+          setConfirmState(null);
+        }}
+        onConfirm={runConfirmedAction}
+      />
     </Card>
   );
 }

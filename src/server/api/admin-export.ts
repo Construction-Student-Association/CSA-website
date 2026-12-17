@@ -100,6 +100,7 @@ export function buildEmployersRosterCsv(
     seekingMajors: string;
     seekingFor: string;
     sponsorshipTier: string;
+    paidAtLabel: string;
     companyDescription: string;
   }[],
 ) {
@@ -118,6 +119,7 @@ export function buildEmployersRosterCsv(
       "Seeking majors",
       "Hiring for",
       "Sponsorship tier",
+      "Paid at",
       "Company description",
     ]),
   ];
@@ -137,6 +139,7 @@ export function buildEmployersRosterCsv(
         r.seekingMajors,
         r.seekingFor,
         r.sponsorshipTier,
+        r.paidAtLabel,
         r.companyDescription,
       ]),
     );
