@@ -10,7 +10,7 @@ export async function tablesUsed(db: Db, eventId: string) {
       select: { tables: true },
     }),
     db.sponsorship.findMany({
-      where: { eventId },
+      where: { eventId, paidAt: { not: null } },
       select: { tables: true },
     }),
   ]);

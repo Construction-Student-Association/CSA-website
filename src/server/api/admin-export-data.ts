@@ -8,8 +8,10 @@ import {
   getCompanyTableCountForEvent,
   getCompanyTableCountsForEvent,
 } from "@/server/api/company-tables";
+import { formatEventDateTime } from "@/lib/event-timezone";
 import type { PrismaDbClient } from "@/server/api/event";
 import { buildSlotDefinitionsForEvent, getOrCreateEvent, mapCompanySlotsToTemplate } from "@/server/api/event";
+import { isPaidEmployerSponsorship } from "@/server/api/employer-payment";
 
 export type MasterScheduleSection = {
   companyName: string;
@@ -160,11 +162,6 @@ export async function fetchEmployersRosterExportRows(db: PrismaDbClient) {
       company: {
         include: {
           sponsorships: { where: { eventId: event.id } },
-          holds: {
-            where: { eventId: event.id, status: "HOLD" },
-            orderBy: { expiresAt: "desc" },
-            take: 1,
-          },
         },
       },
     },
@@ -172,8 +169,8 @@ export async function fetchEmployersRosterExportRows(db: PrismaDbClient) {
 
   return employers.map((ep) => {
     const sponsorship = ep.company.sponsorships[0] ?? null;
-    const hold = ep.company.holds[0] ?? null;
-    const tier = sponsorship?.tier ?? hold?.tier ?? null;
+    const paid = isPaidEmployerSponsorship(sponsorship);
+    const tier = paid ? (sponsorship?.tier ?? "") : "";
 
     return {
       companyName: ep.company.name,
@@ -188,7 +185,11 @@ export async function fetchEmployersRosterExportRows(db: PrismaDbClient) {
       phone: ep.phone ?? "",
       seekingMajors: formatSeekingMajorsForExport(ep.seekingMajors),
       seekingFor: formatSeekingForExport(ep.seekingFor),
-      sponsorshipTier: tier ?? "",
+      sponsorshipTier: tier,
+      paidAtLabel:
+        paid && sponsorship?.paidAt
+          ? (formatEventDateTime(sponsorship.paidAt) ?? "")
+          : "",
       companyDescription: ep.company.description ?? "",
     };
   });

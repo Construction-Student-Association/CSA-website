@@ -19,6 +19,7 @@ import {
   eventTierConfig,
   formatUsd,
 } from "@/server/api/sponsorship";
+import { isPaidEmployerSponsorship } from "@/server/api/employer-payment";
 import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { square, squareLocationId } from "@/server/square";
@@ -55,7 +56,7 @@ export const sponsorshipRouter = createTRPCRouter({
     const event = await getOrCreateEvent(ctx.db);
     await expireStaleHolds(ctx.db, event.id);
 
-    const [used, hold, sponsorship] = await Promise.all([
+    const [used, hold, sponsorshipRecord] = await Promise.all([
       tablesUsed(ctx.db, event.id),
       ctx.db.sponsorshipHold.findFirst({
         where: {
@@ -74,6 +75,10 @@ export const sponsorshipRouter = createTRPCRouter({
         },
       }),
     ]);
+
+    const sponsorship = isPaidEmployerSponsorship(sponsorshipRecord)
+      ? sponsorshipRecord
+      : null;
 
     const tierMap = eventTierConfig(event);
     const tiers = (
@@ -118,7 +123,7 @@ export const sponsorshipRouter = createTRPCRouter({
           },
         },
       });
-      if (existingPaid) {
+      if (existingPaid && isPaidEmployerSponsorship(existingPaid)) {
         throw new TRPCError({
           code: "CONFLICT",
           message: "Your company is already registered for this event.",
@@ -245,7 +250,7 @@ export const sponsorshipRouter = createTRPCRouter({
           },
         },
       });
-      if (existingPaid) {
+      if (existingPaid && isPaidEmployerSponsorship(existingPaid)) {
         throw new TRPCError({
           code: "CONFLICT",
           message: "Already paid for this event.",
@@ -335,7 +340,11 @@ export const sponsorshipRouter = createTRPCRouter({
         },
       },
     });
-    if (!sponsorship || employer.company.approvalStatus !== "APPROVED") {
+    if (
+      !sponsorship ||
+      !isPaidEmployerSponsorship(sponsorship) ||
+      employer.company.approvalStatus !== "APPROVED"
+    ) {
       return {
         tier: sponsorship?.tier ?? null,
         tableCount: sponsorship ? normalizeTableCount(sponsorship.tables) : 1,
@@ -401,7 +410,11 @@ export const sponsorshipRouter = createTRPCRouter({
         },
       },
     });
-    if (!sponsorship || employer.company.approvalStatus !== "APPROVED") {
+    if (
+      !sponsorship ||
+      !isPaidEmployerSponsorship(sponsorship) ||
+      employer.company.approvalStatus !== "APPROVED"
+    ) {
       return { tableCount: 1, tables: [] as const };
     }
 

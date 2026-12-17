@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import Button from "@/app/_components/button";
+import ConfirmDialog from "@/app/_components/confirm-dialog";
 import { Card, H2, H3 } from "@/app/_components/ui";
 import { api } from "@/trpc/react";
 
@@ -162,6 +163,9 @@ export default function AdminStudentLookup() {
   const [editPassword, setEditPassword] = useState("");
   const [editConfirm, setEditConfirm] = useState("");
   const [accountError, setAccountError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<StudentListItem | null>(
+    null,
+  );
 
   const trimmed = query.trim();
   const results = api.admin.searchRegisteredStudents.useQuery(
@@ -191,12 +195,8 @@ export default function AdminStudentLookup() {
     },
   });
 
-  function confirmDeleteStudent(s: StudentListItem) {
-    const ok = window.confirm(
-      `Delete student ${s.fullName} (${s.email ?? "no email"})?\n\nThis permanently removes their account, event registration, resume, and interview bookings. This cannot be undone.`,
-    );
-    if (!ok) return;
-    deleteStudent.mutate({ userId: s.userId });
+  function requestDeleteStudent(s: StudentListItem) {
+    setDeleteTarget(s);
   }
 
   function startEdit(userId: string, email: string | null) {
@@ -329,7 +329,7 @@ export default function AdminStudentLookup() {
               onSave={() => saveAccount(s.userId)}
               onCancel={() => setEditingUserId(null)}
               savePending={updateAccount.isPending}
-              onDelete={() => confirmDeleteStudent(s)}
+              onDelete={() => requestDeleteStudent(s)}
               deletePending={deleteStudent.isPending}
             />
           ))}
@@ -355,12 +355,36 @@ export default function AdminStudentLookup() {
               onSave={() => saveAccount(s.userId)}
               onCancel={() => setEditingUserId(null)}
               savePending={updateAccount.isPending}
-              onDelete={() => confirmDeleteStudent(s)}
+              onDelete={() => requestDeleteStudent(s)}
               deletePending={deleteStudent.isPending}
             />
           ))}
         </ul>
       )}
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        title="Delete student"
+        danger
+        confirmLabel="Delete"
+        loading={deleteStudent.isPending}
+        message={
+          deleteTarget
+            ? `Delete student ${deleteTarget.fullName} (${deleteTarget.email ?? "no email"})?\n\nThis permanently removes their account, event registration, resume, and interview bookings. This cannot be undone.`
+            : ""
+        }
+        onCancel={() => {
+          if (deleteStudent.isPending) return;
+          setDeleteTarget(null);
+        }}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          deleteStudent.mutate(
+            { userId: deleteTarget.userId },
+            { onSettled: () => setDeleteTarget(null) },
+          );
+        }}
+      />
     </Card>
   );
 }

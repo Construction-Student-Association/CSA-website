@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 
 import { getOrCreateEvent } from "@/server/api/event";
+import { isPaidEmployerSponsorship } from "@/server/api/employer-payment";
 import type { Prisma, PrismaClient, SponsorshipTier } from "../../../generated/prisma";
 
 export async function requirePaidEmployer(db: PrismaClient, userId: string) {
@@ -24,7 +25,7 @@ export async function requirePaidEmployer(db: PrismaClient, userId: string) {
       },
     },
   });
-  if (!sponsorship) {
+  if (!sponsorship || !isPaidEmployerSponsorship(sponsorship)) {
     throw new TRPCError({
       code: "FORBIDDEN",
       message: "Pay for a sponsorship to access resumes.",

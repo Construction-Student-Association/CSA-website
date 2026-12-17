@@ -20,6 +20,7 @@ export const ccRouter = createTRPCRouter({
     const sponsorships = await ctx.db.sponsorship.findMany({
       where: {
         eventId: event.id,
+        paidAt: { not: null },
         company: {
           approvalStatus: "APPROVED",
           logoObjectKey: { not: null },

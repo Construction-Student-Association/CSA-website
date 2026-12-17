@@ -20,9 +20,13 @@ import {
   encodeScheduleUnitId,
   formatCompanyScheduleName,
   getCompanyTableCountsForEvent,
+  normalizeTableCount,
 } from "@/server/api/company-tables";
+import type { PrismaDbClient } from "@/server/api/event";
 import { scheduleCompanyWhere } from "@/server/api/employer-companies";
+import { isPaidEmployerSponsorship } from "@/server/api/employer-payment";
 import { removeEmployerCompany } from "@/server/api/employer-removal";
+import { eventTierConfig } from "@/server/api/sponsorship";
 import { removeStudentAccount } from "@/server/api/student-removal";
 import {
   isEmployerRegistrationScheduledOpen,
@@ -31,6 +35,38 @@ import {
   isStudentRegistrationScheduledOpen,
 } from "@/server/api/registration";
 import { tablesRemaining, tablesUsed } from "@/server/api/table-inventory";
+
+async function trimCompanyTablesAboveCount(
+  db: PrismaDbClient,
+  eventId: string,
+  companyId: string,
+  maxTableNumber: number,
+) {
+  const excess = await db.companyTimeSlot.findMany({
+    where: {
+      eventId,
+      companyId,
+      tableNumber: { gt: maxTableNumber },
+    },
+    include: { booking: { select: { id: true } } },
+  });
+  const booked = excess.find((s) => s.booking);
+  if (booked) {
+    throw new TRPCError({
+      code: "PRECONDITION_FAILED",
+      message: `Cannot reduce tables: table ${booked.tableNumber} still has a student booked. Clear that slot first.`,
+    });
+  }
+  if (excess.length > 0) {
+    await db.companyTimeSlot.deleteMany({
+      where: {
+        eventId,
+        companyId,
+        tableNumber: { gt: maxTableNumber },
+      },
+    });
+  }
+}
 import { formatRegistrationWindowLabel } from "@/lib/event-timezone";
 import { adminProcedure, createTRPCRouter } from "@/server/api/trpc";
 
@@ -1071,6 +1107,7 @@ export const adminRouter = createTRPCRouter({
     return employers.map((ep) => {
       const sponsorship = ep.company.sponsorships[0] ?? null;
       const hold = ep.company.holds[0] ?? null;
+      const paid = isPaidEmployerSponsorship(sponsorship);
       return {
         userId: ep.user.id,
         companyId: ep.company.id,
@@ -1083,10 +1120,12 @@ export const adminRouter = createTRPCRouter({
         seekingLabel: ep.seekingMajors
           .map((v) => majorLabel[v] ?? v)
           .join(", "),
-        tier: sponsorship?.tier ?? hold?.tier ?? null,
-        tables: sponsorship?.tables ?? hold?.tables ?? null,
+        tier: paid ? (sponsorship?.tier ?? null) : null,
+        tables: paid ? (sponsorship?.tables ?? null) : null,
         paidAt: sponsorship?.paidAt ?? null,
+        paymentStatus: paid ? ("paid" as const) : ("registered" as const),
         holdExpiresAt: hold?.expiresAt ?? null,
+        holdTier: hold?.tier ?? null,
       };
     });
   }),
@@ -1127,6 +1166,7 @@ export const adminRouter = createTRPCRouter({
       return employers.map((ep) => {
         const sponsorship = ep.company.sponsorships[0] ?? null;
         const hold = ep.company.holds[0] ?? null;
+        const paid = isPaidEmployerSponsorship(sponsorship);
         return {
           userId: ep.user.id,
           companyId: ep.company.id,
@@ -1137,10 +1177,148 @@ export const adminRouter = createTRPCRouter({
           seekingLabel: ep.seekingMajors
             .map((v) => majorLabel[v] ?? v)
             .join(", "),
-          tier: sponsorship?.tier ?? hold?.tier ?? null,
+          tier: paid ? (sponsorship?.tier ?? null) : null,
           paidAt: sponsorship?.paidAt ?? null,
+          paymentStatus: paid ? ("paid" as const) : ("registered" as const),
+          holdTier: hold?.tier ?? null,
         };
       });
+    }),
+
+  setEmployerSponsorshipTier: adminProcedure
+    .input(
+      z.object({
+        companyId: z.string().min(1),
+        tier: z.union([
+          z.enum(["SILVER", "GOLD", "PLATINUM"]),
+          z.null(),
+        ]),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const event = await getOrCreateEvent(ctx.db);
+      const employer = await ctx.db.employerProfile.findFirst({
+        where: { companyId: input.companyId },
+        include: { company: true },
+      });
+      if (!employer) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Employer not found.",
+        });
+      }
+
+      await ctx.db.sponsorshipHold.updateMany({
+        where: {
+          eventId: event.id,
+          companyId: input.companyId,
+          status: "HOLD",
+        },
+        data: { status: "EXPIRED" },
+      });
+
+      const existing = await ctx.db.sponsorship.findUnique({
+        where: {
+          eventId_companyId: {
+            eventId: event.id,
+            companyId: input.companyId,
+          },
+        },
+      });
+
+      if (input.tier === null) {
+        const priorTables =
+          existing && isPaidEmployerSponsorship(existing)
+            ? normalizeTableCount(existing.tables)
+            : 0;
+        if (existing) {
+          await ctx.db.sponsorship.delete({
+            where: { id: existing.id },
+          });
+        }
+        if (priorTables > 1) {
+          await trimCompanyTablesAboveCount(
+            ctx.db,
+            event.id,
+            input.companyId,
+            1,
+          );
+        }
+        if (employer.company.approvalStatus === "APPROVED") {
+          await ensureCompanySlotsForEvent(
+            ctx.db,
+            event.id,
+            [input.companyId],
+            event,
+          );
+        }
+        return { ok: true };
+      }
+
+      const tierMap = eventTierConfig(event);
+      const config = tierMap[input.tier];
+
+      if (
+        existing &&
+        isPaidEmployerSponsorship(existing) &&
+        existing.tier === input.tier &&
+        normalizeTableCount(existing.tables) === config.tables
+      ) {
+        return { ok: true };
+      }
+
+      const currentTables =
+        existing && isPaidEmployerSponsorship(existing)
+          ? normalizeTableCount(existing.tables)
+          : 0;
+      const needed = normalizeTableCount(config.tables);
+      const tableDelta = needed - currentTables;
+      if (tableDelta > 0) {
+        const remaining = await tablesRemaining(ctx.db, event);
+        if (tableDelta > remaining) {
+          throw new TRPCError({
+            code: "PRECONDITION_FAILED",
+            message: `Not enough tables left (need ${needed} total, only ${remaining} available).`,
+          });
+        }
+      } else if (tableDelta < 0) {
+        await trimCompanyTablesAboveCount(
+          ctx.db,
+          event.id,
+          input.companyId,
+          needed,
+        );
+      }
+
+      await ctx.db.sponsorship.upsert({
+        where: {
+          eventId_companyId: {
+            eventId: event.id,
+            companyId: input.companyId,
+          },
+        },
+        create: {
+          eventId: event.id,
+          companyId: input.companyId,
+          tier: input.tier,
+          tables: needed,
+          paidAt: new Date(),
+        },
+        update: {
+          tier: input.tier,
+          tables: needed,
+          paidAt: existing?.paidAt ?? new Date(),
+        },
+      });
+
+      await ensureCompanySlotsForEvent(
+        ctx.db,
+        event.id,
+        [input.companyId],
+        event,
+      );
+
+      return { ok: true };
     }),
 
   approveEmployerCompany: adminProcedure
